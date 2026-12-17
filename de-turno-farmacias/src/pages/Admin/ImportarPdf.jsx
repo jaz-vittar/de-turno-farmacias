@@ -185,7 +185,7 @@ export default function ImportarPdf() {
           </Aviso>
 
           <div className="admin-tabla__contenedor">
-            <table className="admin-tabla">
+            <table className="admin-tabla admin-tabla--importar">
               <thead>
                 <tr>
                   <th scope="col">Fecha</th>

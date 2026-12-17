@@ -206,45 +206,67 @@
     white-space: nowrap;
 }
 
-/* En pantallas chicas la barra pasa arriba y los links quedan en fila */
-@media (max-width: 900px) {
+/* Barra de arriba del celular (en computadora no se ve) */
+.panel-admin__barra {
+    display: none;
+}
+
+/* Tablet: barra lateral más angosta */
+@media (max-width: 1000px) {
     .panel-admin {
-        grid-template-columns: 1fr;
+        grid-template-columns: 228px minmax(0, 1fr);
+    }
+}
+
+/* ===== Celular: barra oscura arriba, pestañas abajo ===== */
+@media (max-width: 767px) {
+    .panel-admin {
+        display: block;
+        padding-bottom: calc(68px + env(safe-area-inset-bottom));
     }
 
     .panel-admin__lateral {
-        position: static;
-        height: auto;
-        gap: 18px;
-        padding: 18px 16px;
+        display: none;
     }
 
-    .panel-admin__nav ul {
-        flex-direction: row;
-        overflow-x: auto;
-    }
-
-    .panel-admin__enlace {
-        white-space: nowrap;
-    }
-
-    .panel-admin__pie {
-        flex-direction: row;
-        flex-wrap: wrap;
+    .panel-admin__barra {
+        position: sticky;
+        top: 0;
+        z-index: 90;
+        display: flex;
         align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 16px;
+        background: var(--texto);
+        color: var(--superficie);
     }
 
-    .panel-admin__sitio {
+    .panel-admin__barra .panel-admin__logo {
+        margin-left: 0;
+    }
+
+    .panel-admin__barra-sitio {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 40px;
         padding: 0 14px;
+        border: 1px solid rgb(255 255 255 / 0.3);
+        border-radius: var(--radio-chico);
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--superficie);
+        text-decoration: none;
     }
 
-    .panel-admin__usuario {
-        flex: 1;
-        padding: 6px 10px;
+    .panel-admin__barra :focus-visible {
+        outline: 2px solid var(--lima);
+        outline-offset: 2px;
     }
 
     .panel-admin__principal {
-        padding-top: 28px;
+        padding: 24px 16px 32px;
     }
 }
 
@@ -607,6 +629,188 @@
     gap: 10px;
 }
 
+/* ===== Páginas del panel en el celular ===== */
+@media (max-width: 767px) {
+    .admin-pagina {
+        gap: 18px;
+    }
+
+    /* Botones del título a lo ancho, uno al lado del otro */
+    .admin-pagina > .titular .titular__acciones {
+        width: 100%;
+    }
+
+    .admin-pagina > .titular .titular__acciones .boton {
+        flex: 1;
+    }
+
+    /* Cifras de la semana: dos arriba, la del feriado abajo a lo ancho */
+    .admin-datos {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .admin-datos > :last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+
+    .admin-datos .tarjeta-dato {
+        padding: 14px 16px;
+    }
+
+    .admin-datos .tarjeta-dato__valor {
+        font-size: 28px;
+    }
+
+    .admin-datos .tarjeta-dato__valor--texto {
+        font-size: 20px;
+    }
+
+    .admin-tarjeta {
+        padding: 18px 16px;
+        border-radius: 20px;
+    }
+
+    .admin-tarjeta__busqueda {
+        width: 100%;
+    }
+
+    .admin-formulario__botones--fila .boton {
+        flex: 1;
+    }
+
+    .admin-formulario__eliminar {
+        flex-basis: 100%;
+        margin-left: 0;
+    }
+
+    /* Tablas → tarjetas: cada fila es un bloque y cada celda se ubica en su lugar */
+    .admin-tabla__contenedor {
+        overflow: visible;
+        margin: 0;
+        padding: 0;
+    }
+
+    .admin-tabla,
+    .admin-tabla tbody {
+        display: block;
+    }
+
+    .admin-tabla thead {
+        display: none;
+    }
+
+    .admin-tabla tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 6px 12px;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--borde);
+    }
+
+    .admin-tabla tbody tr:last-child {
+        border-bottom: 0;
+    }
+
+    .admin-tabla td,
+    .admin-tabla td:first-child {
+        padding: 0;
+        border: 0;
+        background: none;
+    }
+
+    .admin-tabla__fila--activa,
+    .admin-tabla__fila--editando {
+        margin: 0 -10px;
+        padding: 14px 10px !important;
+        border-radius: 14px;
+    }
+
+    .admin-tabla__fila--activa {
+        background: var(--exito-bg);
+    }
+
+    .admin-tabla__fila--editando {
+        background: color-mix(in srgb, var(--flor-palida) 65%, var(--superficie));
+    }
+
+    .admin-tabla__fila--activa td,
+    .admin-tabla__fila--editando td {
+        background: none;
+    }
+
+    .admin-tabla__acciones {
+        justify-content: stretch;
+        gap: 8px;
+        margin-top: 4px;
+    }
+
+    .admin-tabla__accion {
+        flex: 1;
+        min-height: 40px;
+    }
+
+    /* Turnos: fecha y horario / farmacia / zona / botones */
+    .admin-tabla--turnos tr {
+        grid-template-areas:
+            'fecha horario'
+            'farmacia farmacia'
+            'zona zona'
+            'acciones acciones';
+    }
+
+    .admin-tabla--turnos td:nth-child(1) { grid-area: fecha; }
+    .admin-tabla--turnos td:nth-child(2) { grid-area: farmacia; font-size: 16px; font-weight: 600; color: var(--texto); }
+    .admin-tabla--turnos td:nth-child(3) { grid-area: zona; }
+    .admin-tabla--turnos td:nth-child(4) { grid-area: horario; }
+    .admin-tabla--turnos td:nth-child(5) { grid-area: acciones; }
+
+    /* Farmacias: nombre y estado / dirección / teléfono / horario / botón */
+    .admin-tabla--farmacias tr {
+        grid-template-areas:
+            'nombre estado'
+            'direccion direccion'
+            'telefono telefono'
+            'horario horario'
+            'acciones acciones';
+    }
+
+    .admin-tabla--farmacias td:nth-child(1) { grid-area: nombre; font-size: 16px; }
+    .admin-tabla--farmacias td:nth-child(2) { grid-area: direccion; }
+    .admin-tabla--farmacias td:nth-child(3) { grid-area: telefono; }
+    .admin-tabla--farmacias td:nth-child(4) { grid-area: horario; font-size: 13px; color: var(--texto-3); }
+    .admin-tabla--farmacias td:nth-child(5) { grid-area: estado; }
+    .admin-tabla--farmacias td:nth-child(6) { grid-area: acciones; }
+
+    /* Importar: fecha y estado / farmacia / zona y horario */
+    .admin-tabla--importar tr {
+        grid-template-areas:
+            'fecha estado'
+            'farmacia farmacia'
+            'zona horario';
+    }
+
+    .admin-tabla--importar td:nth-child(1) { grid-area: fecha; }
+    .admin-tabla--importar td:nth-child(2) { grid-area: farmacia; font-size: 16px; font-weight: 600; color: var(--texto); }
+    .admin-tabla--importar td:nth-child(3) { grid-area: zona; }
+    .admin-tabla--importar td:nth-child(4) { grid-area: horario; text-align: right; }
+    .admin-tabla--importar td:nth-child(5) { grid-area: estado; }
+
+    /* Importar PDF */
+    .admin-zona-archivo {
+        padding: 40px 20px;
+    }
+
+    .admin-archivo__botones {
+        width: 100%;
+    }
+
+    .admin-archivo__botones .boton {
+        flex: 1;
+    }
+}
+
 /* ===== Mi perfil ===== */
 .perfil__cabecera {
     display: flex;
@@ -817,4 +1021,34 @@
 
 .perfil__quitar {
     margin-left: auto;
+}
+
+/* Mi perfil en el celular */
+@media (max-width: 767px) {
+    .perfil__cabecera {
+        gap: 14px;
+    }
+
+    .perfil__avatar {
+        width: 60px;
+        height: 60px;
+        font-size: 22px;
+    }
+
+    .perfil__salir {
+        width: 100%;
+    }
+
+    .perfil__titulo {
+        font-size: 22px;
+    }
+
+    .perfil__panel-botones .boton {
+        flex: 1;
+    }
+
+    .perfil__quitar {
+        flex-basis: 100%;
+        margin-left: 0;
+    }
 }

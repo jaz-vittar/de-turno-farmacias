@@ -215,7 +215,7 @@ export default function TurnosAdmin() {
           {proximos.length ? (
             <>
               <div className="admin-tabla__contenedor">
-                <table className="admin-tabla">
+                <table className="admin-tabla admin-tabla--turnos">
                   <thead>
                     <tr>
                       <th scope="col">Fecha</th>

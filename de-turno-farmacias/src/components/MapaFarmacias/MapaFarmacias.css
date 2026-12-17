@@ -87,6 +87,26 @@
     outline-offset: 3px;
 }
 
+/* Google Maps: el tamaño del pin lo pone el código, con el borde incluido */
+.mapa-farmacias--google .mapa-farmacias__pin {
+    box-sizing: border-box;
+}
+
+.mapa-farmacias__error {
+    position: absolute;
+    inset: 50% 16px auto;
+    z-index: 1;
+    margin: 0;
+    padding: 14px 16px;
+    border-radius: var(--radio);
+    background: var(--superficie);
+    box-shadow: 0 4px 16px rgb(31 42 34 / 0.15);
+    font-size: 14px;
+    text-align: center;
+    color: var(--texto-2);
+    transform: translateY(-50%);
+}
+
 .mapa-farmacias__superpuesto {
     position: absolute;
     right: 16px;

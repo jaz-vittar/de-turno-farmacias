@@ -75,6 +75,8 @@ export default function Mapa() {
         seleccionadaId={seleccionada?.farmacia.id}
         onSeleccionar={elegir}
         referencia={referencia.punto}
+        gestos="greedy"
+        posicionZoom="RIGHT_CENTER"
       />
 
       <ChipsFiltro

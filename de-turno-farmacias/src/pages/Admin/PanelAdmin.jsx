@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { Link, Navigate, NavLink, Outlet, useLocation, useNavigate } from 'react-router'
-import { Icono, Logo } from '../../components'
+import { Icono, Logo, NavInferior } from '../../components'
 import { rutas } from '../../datos/navegacion.js'
 import useAlmacen from '../../hooks/useAlmacen.js'
 import useSesion from '../../hooks/useSesion.js'
@@ -11,6 +11,7 @@ import './Admin.css'
 
 /**
  * Marco del panel de administración: barra lateral oscura y la página elegida a la derecha.
+ * En el celular: barra oscura arriba y pestañas abajo (Turnos, Farmacias, Importar, Perfil).
  * Sin sesión iniciada manda al ingreso.
  */
 export default function PanelAdmin() {
@@ -91,9 +92,32 @@ export default function PanelAdmin() {
         </div>
       </aside>
 
+      {/* Celular: barra oscura arriba (la lateral se oculta) */}
+      <header className="panel-admin__barra">
+        <Link to={rutas.adminTurnos} className="panel-admin__logo" aria-label="de turno, administración: ir a turnos">
+          <Logo variante="oscuro" sobreOscuro lugar="Administración" tamano={30} />
+        </Link>
+        <a href={rutas.hoy} target="_blank" rel="noreferrer" className="panel-admin__barra-sitio">
+          Ver sitio
+          <Icono nombre="externo" tamano={16} />
+          <span className="panel-admin__oculto">(se abre en otra pestaña)</span>
+        </a>
+      </header>
+
       <main className="panel-admin__principal">
         <Outlet />
       </main>
+
+      {/* Celular: pestañas abajo, como en el sitio público */}
+      <NavInferior
+        className="panel-admin__nav-inferior"
+        items={[
+          { etiqueta: 'Turnos', icono: 'calendario', ruta: rutas.adminTurnos },
+          { etiqueta: 'Farmacias', icono: 'tienda', ruta: rutas.adminFarmacias },
+          { etiqueta: 'Importar', icono: 'subir', ruta: rutas.adminImportar },
+          { etiqueta: 'Perfil', icono: 'persona', ruta: rutas.adminPerfil },
+        ]}
+      />
     </div>
   )
 }

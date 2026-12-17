@@ -151,6 +151,12 @@ const trazos = {
   ),
   flechaDerecha: <path d="M5 12h14M13 6l6 6-6 6" />,
   chevronAbajo: <path d="M6 9l6 6 6-6" />,
+  persona: (
+    <>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4.5 20a7.5 7.5 0 0 1 15 0" />
+    </>
+  ),
 }
 
 /**

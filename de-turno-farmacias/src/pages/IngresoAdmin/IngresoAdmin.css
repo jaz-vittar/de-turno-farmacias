@@ -184,6 +184,54 @@
     color: var(--texto-3);
 }
 
+/* Celular: franja verde compacta arriba (logo y "Volver" en una fila, lema más chico) */
+@media (max-width: 899px) {
+    .ingreso-admin {
+        align-content: start;
+    }
+
+    .ingreso-admin__lado {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 20px 12px;
+        padding: 18px 20px 26px;
+        border-radius: 0 0 28px 28px;
+    }
+
+    .ingreso-admin__presentacion {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .ingreso-admin__volver {
+        grid-column: 2;
+        grid-row: 1;
+        align-self: center;
+        min-height: 40px;
+        padding: 0 14px 0 8px;
+        font-size: 15px;
+    }
+
+    .ingreso-admin__lema {
+        margin-top: 8px;
+        font-size: 30px;
+    }
+
+    .ingreso-admin__lema em {
+        display: inline;
+    }
+
+    .ingreso-admin__texto {
+        display: none;
+    }
+
+    .ingreso-admin__principal {
+        place-items: start center;
+        padding: 28px 20px 40px;
+    }
+}
+
 /* Computadora: dos columnas */
 @media (min-width: 900px) {
     .ingreso-admin {

@@ -267,7 +267,7 @@ export default function FarmaciasAdmin() {
         {filtradas.length ? (
           <>
             <div className="admin-tabla__contenedor">
-              <table className="admin-tabla">
+              <table className="admin-tabla admin-tabla--farmacias">
                 <thead>
                   <tr>
                     <th scope="col">Farmacia</th>
