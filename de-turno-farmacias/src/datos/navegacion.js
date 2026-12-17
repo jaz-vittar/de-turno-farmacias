@@ -7,6 +7,7 @@ export const rutas = {
   consultar: '/#consultar',
   elegirZona: '/elegir-zona',
   admin: '/admin',
+  recuperarAcceso: '/admin/recuperar',
   muestrario: '/muestrario', // TEMPORAL
   // No son páginas: abren una ventana encima de la página actual
   guardadas: '?guardadas=1',

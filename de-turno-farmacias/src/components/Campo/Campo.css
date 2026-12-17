@@ -75,6 +75,22 @@
     cursor: pointer;
 }
 
+/* Campo con un botón adentro (ej: "Mostrar" contraseña) */
+.campo__envoltura {
+    position: relative;
+}
+
+.campo__envoltura .campo__control {
+    padding-right: 92px;
+}
+
+.campo__adorno {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+}
+
 .campo__ayuda {
     margin: 0;
     font-size: 12px;
