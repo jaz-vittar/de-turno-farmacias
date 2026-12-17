@@ -115,7 +115,7 @@ export default function Muestrario() {
         <Logo soloIsotipo tamano={48} variante="oscuro" />
         <Logo soloIsotipo tamano={48} variante="acento" />
         <Logo soloIsotipo tamano={48} variante="una-tinta" />
-        <span className="muestrario__fondo-verde">
+        <span className="muestrario__fondo-oscuro">
           <Logo sobreOscuro variante="oscuro" />
         </span>
       </Bloque>

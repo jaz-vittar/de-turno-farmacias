@@ -29,6 +29,10 @@
     color: var(--tigre-oscuro);
 }
 
+.insignia--abre .insignia__punto {
+    background: var(--tigre);
+}
+
 .insignia--cerrada {
     background: var(--superficie-2);
     color: var(--texto-3);

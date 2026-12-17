@@ -73,10 +73,10 @@
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
 }
 
-.muestrario__fondo-verde {
+.muestrario__fondo-oscuro {
     padding: 12px 16px;
     border-radius: var(--radio);
-    background: var(--verde);
+    background: var(--texto);
 }
 
 .muestrario__celu {

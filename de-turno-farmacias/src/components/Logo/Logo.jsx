@@ -1,15 +1,20 @@
 import './Logo.css'
 
+// Según la guía de identidad
 const colores = {
-  principal: { fondo: 'var(--verde)', cruz: 'var(--superficie)' },
-  oscuro: { fondo: 'var(--verde-oscuro)', cruz: 'var(--lima)' },
-  acento: { fondo: 'var(--tigre)', cruz: 'var(--superficie)' },
-  'una-tinta': { fondo: 'none', cruz: 'var(--verde)', borde: 'var(--verde)' },
+  principal: { fondo: 'var(--verde)', cruz: 'var(--superficie)' }, // sitio, app y favicon
+  oscuro: { fondo: 'var(--lima)', cruz: 'var(--texto)' }, // sobre oscuro: panel de administración
+  acento: { fondo: 'var(--tigre)', cruz: 'var(--superficie)' }, // solo en la página 404
+  'una-tinta': { fondo: 'var(--superficie)', cruz: 'var(--texto)', borde: 'var(--texto)' }, // impresión y sellos
 }
+
+// Cruz rellena de puntas rectas: ocupa algo más de la mitad del cuadrado
+const CRUZ = 'M19.2 10h9.6v9.2h9.2v9.6h-9.2V38h-9.6v-9.2H10v-9.6h9.2z'
 
 /**
  * variante: color del isotipo (principal | oscuro | acento | una-tinta)
  * sobreOscuro: pone el texto en claro para fondos verdes u oscuros
+ * Por debajo de 16 px usá soloIsotipo (sin el nombre). Dejá libre alrededor al menos media cruz.
  */
 export default function Logo({
   variante = 'principal',
@@ -35,12 +40,12 @@ export default function Logo({
         y="1"
         width="46"
         height="46"
-        rx="13"
+        rx="14.5"
         fill={fondo}
         stroke={borde ?? 'none'}
-        strokeWidth="2"
+        strokeWidth="2.5"
       />
-      <path d="M24 14v20M14 24h20" stroke={cruz} strokeWidth="7" strokeLinecap="round" />
+      <path d={CRUZ} fill={cruz} />
     </svg>
   )
 

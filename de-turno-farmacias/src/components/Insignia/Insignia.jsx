@@ -7,7 +7,7 @@ import './Insignia.css'
 export default function Insignia({ variante = 'zona', children, className = '' }) {
   return (
     <span className={`insignia insignia--${variante} ${className}`.trim()}>
-      {variante === 'abierta' && <span className="insignia__punto" aria-hidden="true" />}
+      {(variante === 'abierta' || variante === 'abre') && <span className="insignia__punto" aria-hidden="true" />}
       {children}
     </span>
   )

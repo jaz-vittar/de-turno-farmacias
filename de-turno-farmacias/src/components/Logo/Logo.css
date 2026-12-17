@@ -3,7 +3,7 @@
     display: inline-flex;
     align-items: center;
     gap: calc(var(--logo-tamano) * 0.28);
-    color: var(--verde);
+    color: var(--texto);
     text-decoration: none;
 }
 
@@ -35,7 +35,7 @@
     margin-top: 3px;
     font-family: var(--font-etiquetas);
     font-size: calc(var(--logo-tamano) * 0.24);
-    letter-spacing: 0.2em;
+    letter-spacing: 0.32em;
     text-transform: uppercase;
     color: var(--texto-3);
 }
