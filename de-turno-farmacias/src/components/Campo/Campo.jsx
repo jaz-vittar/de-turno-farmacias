@@ -4,9 +4,20 @@ import './Campo.css'
 /**
  * Campo de formulario con etiqueta, ayuda y error.
  * como: input | select | textarea  (para select, las <option> van como children)
+ * error: texto del error (pinta el campo en rojo)  ·  valido: borde verde (ej: "Teléfono verificado.")
  * El resto de las props (value, onChange, placeholder, type...) pasan al control.
  */
-export default function Campo({ etiqueta, ayuda, error, como = 'input', id, className = '', children, ...resto }) {
+export default function Campo({
+  etiqueta,
+  ayuda,
+  error,
+  valido = false,
+  como = 'input',
+  id,
+  className = '',
+  children,
+  ...resto
+}) {
   const idAuto = useId()
   const idCampo = id ?? idAuto
   const idAyuda = `${idCampo}-ayuda`
@@ -14,7 +25,7 @@ export default function Campo({ etiqueta, ayuda, error, como = 'input', id, clas
   const Control = como
 
   return (
-    <div className={['campo', error && 'campo--error', className].filter(Boolean).join(' ')}>
+    <div className={['campo', error && 'campo--error', valido && !error && 'campo--valido', className].filter(Boolean).join(' ')}>
       <label htmlFor={idCampo} className="campo__etiqueta">
         {etiqueta}
       </label>

@@ -94,6 +94,16 @@
     box-shadow: 0 0 0 1px var(--verde);
 }
 
+.tarjeta-farmacia__nota {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: var(--texto-3);
+}
+
+.tarjeta-farmacia--atenuada {
+    opacity: 0.55;
+}
+
 /* Compacta: lista al costado del mapa */
 .tarjeta-farmacia--compacta {
     gap: 4px;

@@ -69,7 +69,12 @@
 
 .campo--error .campo__control {
     border-color: var(--tigre);
-    background-color: #FFF9F3;
+    background-color: color-mix(in srgb, var(--flor-palida) 45%, var(--superficie));
+}
+
+.campo--valido .campo__control,
+.campo--valido .campo__control:hover {
+    border-color: var(--verde);
 }
 
 .campo--error .campo__control:focus {

@@ -1,0 +1,35 @@
+.aviso-flotante {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 200;
+    width: min(440px, calc(100% - 32px));
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.aviso-flotante__aviso {
+    pointer-events: auto;
+    box-shadow: 0 8px 24px rgb(31 42 34 / 0.16);
+    animation: aviso-flotante-entrar 0.2s ease-out;
+}
+
+@keyframes aviso-flotante-entrar {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+/* En celular queda arriba de la barra de navegación */
+@media (max-width: 767px) {
+    .aviso-flotante {
+        bottom: calc(84px + env(safe-area-inset-bottom));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .aviso-flotante__aviso {
+        animation: none;
+    }
+}

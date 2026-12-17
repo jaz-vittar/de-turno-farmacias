@@ -1,52 +1,45 @@
 .estado-vacio {
-    --estado-fondo: var(--superficie);
-    --estado-icono-fondo: var(--superficie-2);
-    --estado-icono: var(--texto-2);
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 28px 20px;
-    border: 1px solid var(--borde);
+    padding: 28px 22px;
     border-radius: var(--radio-tarjeta);
-    background: var(--estado-fondo);
+    background: var(--superficie-2);
     text-align: center;
 }
 
 .estado-vacio--error {
-    --estado-fondo: var(--error-bg);
-    --estado-icono-fondo: var(--superficie);
-    --estado-icono: var(--tigre);
-    border-color: transparent;
-}
-
-.estado-vacio--info {
-    --estado-fondo: var(--info-bg);
-    --estado-icono-fondo: var(--superficie);
-    --estado-icono: var(--info);
-    border-color: transparent;
-}
-
-.estado-vacio--atencion {
-    --estado-fondo: var(--atencion-bg);
-    --estado-icono-fondo: var(--superficie);
-    --estado-icono: var(--atencion);
-    border-color: transparent;
+    /* rosado suave: mezcla de flor pálida con el fondo */
+    background: color-mix(in srgb, var(--flor-palida) 55%, var(--fondo));
 }
 
 .estado-vacio__icono {
     display: grid;
     place-items: center;
-    width: 48px;
-    height: 48px;
+    width: 44px;
+    height: 44px;
     margin-bottom: 14px;
     border-radius: 50%;
-    background: var(--estado-icono-fondo);
-    color: var(--estado-icono);
+}
+
+.estado-vacio__icono--verde {
+    background: var(--exito-bg);
+    color: var(--verde);
+}
+
+.estado-vacio__icono--info {
+    background: var(--info-bg);
+    color: var(--info);
+}
+
+.estado-vacio__icono--tigre {
+    background: var(--flor-palida);
+    color: var(--tigre);
 }
 
 .estado-vacio__titulo {
     margin: 0;
-    font-size: 20px;
+    font-size: 21px;
     line-height: 1.2;
 }
 
@@ -63,5 +56,5 @@
     flex-wrap: wrap;
     justify-content: center;
     gap: 8px;
-    margin-top: 18px;
+    margin-top: 16px;
 }

@@ -1,0 +1,40 @@
+.cifra-404 {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.06em;
+    font-size: clamp(96px, 18vw, 150px);
+    color: var(--verde);
+}
+
+.cifra-404--grande {
+    font-size: 150px;
+}
+
+.cifra-404--chico {
+    font-size: 96px;
+}
+
+.cifra-404__digito {
+    font-family: var(--font-titulos);
+    font-weight: 300;
+    font-variation-settings: 'opsz' 144;
+    line-height: 0.8;
+}
+
+.cifra-404__digito--linea {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--verde);
+}
+
+.cifra-404__isotipo .logo {
+    display: block;
+}
+
+.cifra-404__isotipo .logo__isotipo {
+    width: 0.62em;
+    height: 0.62em;
+}
+
+.cifra-404--chico .cifra-404__digito--linea {
+    -webkit-text-stroke-width: 1.2px;
+}

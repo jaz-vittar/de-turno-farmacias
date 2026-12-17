@@ -1,0 +1,18 @@
+.barra-conexion {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: var(--flor-palida);
+    color: var(--tigre-oscuro);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.barra-conexion__punto {
+    flex-shrink: 0;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}

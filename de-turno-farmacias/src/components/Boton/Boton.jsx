@@ -1,8 +1,10 @@
+import { Link } from 'react-router'
 import Icono from '../Icono/Icono.jsx'
 import './Boton.css'
 
 /**
- * Con `href` se dibuja como <a>, si no como <button>.
+ * Con `ruta` se dibuja como <Link> (páginas de la app), con `href` como <a> (links externos,
+ * tel:, wa.me), y si no como <button>.
  * variante: primario | secundario | lima | fantasma
  * tamano: normal | chico
  * soloIcono: el texto (children) queda oculto pero lo leen los lectores de pantalla.
@@ -14,6 +16,7 @@ export default function Boton({
   iconoDerecha,
   soloIcono = false,
   bloque = false,
+  ruta,
   href,
   type = 'button',
   className = '',
@@ -40,6 +43,14 @@ export default function Boton({
       {iconoDerecha && <Icono nombre={iconoDerecha} tamano={tamanoIcono} />}
     </>
   )
+
+  if (ruta) {
+    return (
+      <Link to={ruta} className={clases} {...resto}>
+        {contenido}
+      </Link>
+    )
+  }
 
   if (href) {
     return (

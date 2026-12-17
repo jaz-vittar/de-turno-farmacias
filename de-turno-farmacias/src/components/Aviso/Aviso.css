@@ -5,7 +5,7 @@
     align-items: flex-start;
     gap: 10px;
     padding: 12px 14px;
-    border-radius: var(--radio);
+    border-radius: var(--radio-chico);
     background: var(--aviso-fondo);
     color: var(--aviso-color);
     font-size: 14px;
@@ -27,13 +27,14 @@
     --aviso-color: var(--atencion);
 }
 
+.aviso--neutro {
+    --aviso-fondo: var(--superficie-2);
+    --aviso-color: var(--texto-2);
+}
+
 .aviso__icono {
-    display: grid;
-    place-items: center;
     flex-shrink: 0;
-    width: 22px;
-    height: 22px;
-    margin-top: -1px;
+    margin-top: 0;
 }
 
 .aviso__contenido {
@@ -46,12 +47,9 @@
     font-weight: 600;
 }
 
-.aviso__texto {
-    color: var(--texto-2);
-}
-
 .aviso__titulo + .aviso__texto {
     margin-top: 2px;
+    color: var(--texto-2);
 }
 
 .aviso__accion {
@@ -65,17 +63,18 @@
     flex-shrink: 0;
     width: 28px;
     height: 28px;
-    margin: -3px -4px 0 0;
+    margin: -4px -6px -4px 0;
     padding: 0;
     border: none;
     border-radius: 50%;
     background: none;
-    color: inherit;
+    color: var(--texto-2);
     cursor: pointer;
 }
 
 .aviso__cerrar:hover {
     background: rgb(31 42 34 / 0.08);
+    color: var(--texto);
 }
 
 .aviso__cerrar:focus-visible {

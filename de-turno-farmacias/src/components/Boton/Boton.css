@@ -7,7 +7,7 @@
     min-height: var(--alto-boton);
     padding: 0 20px;
     border: 1px solid transparent;
-    border-radius: 999px;
+    border-radius: var(--radio-chico);
     font-family: var(--font-texto);
     font-size: 15px;
     font-weight: 600;

@@ -1,0 +1,16 @@
+.plantilla {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+}
+
+.plantilla__principal {
+    flex: 1;
+}
+
+/* Lugar para la barra de navegación fija de abajo */
+@media (max-width: 767px) {
+    .plantilla {
+        padding-bottom: calc(68px + env(safe-area-inset-bottom));
+    }
+}

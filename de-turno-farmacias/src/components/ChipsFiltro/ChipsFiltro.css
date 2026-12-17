@@ -8,6 +8,12 @@
     margin: -3px;
 }
 
+.chips-filtro--envolver {
+    flex-wrap: wrap;
+    justify-content: center;
+    overflow: visible;
+}
+
 .chips-filtro::-webkit-scrollbar {
     display: none;
 }

@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import Logo from '../Logo/Logo.jsx'
 import './PiePagina.css'
 
@@ -5,7 +6,7 @@ const avisoPorDefecto =
   'Informamos qué farmacias están de turno según el cronograma oficial. No vendemos medicamentos ni indicamos tratamientos o dosis: ante cualquier duda, consultá a tu médico o farmacéutico.'
 
 /**
- * columnas: [{ titulo, enlaces: [{ texto, href }] }]
+ * columnas: [{ titulo, enlaces: [{ texto, ruta }] }]
  */
 export default function PiePagina({ columnas = [], aviso = avisoPorDefecto, className = '' }) {
   return (
@@ -20,8 +21,8 @@ export default function PiePagina({ columnas = [], aviso = avisoPorDefecto, clas
           <p className="etiqueta pie-pagina__titulo">{columna.titulo}</p>
           <ul>
             {columna.enlaces.map((enlace) => (
-              <li key={enlace.href}>
-                <a href={enlace.href}>{enlace.texto}</a>
+              <li key={enlace.ruta}>
+                <Link to={enlace.ruta}>{enlace.texto}</Link>
               </li>
             ))}
           </ul>

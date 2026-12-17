@@ -12,9 +12,12 @@ const textosEstado = {
 
 /**
  * farmacia: { nombre, direccion, zona, telefono, whatsapp, horario, lat, lng }
- * estado: abierta | abre | cerrada  ·  textoEstado: pisa el texto (ej: "Abre 20:00")
+ * estado: abierta | abre | cerrada | null (sin insignia, ej: datos guardados sin conexión)
+ * textoEstado: pisa el texto de la insignia (ej: "Abre 20:00")
  * distancia: en km
- * compacta: sin botones, para la lista al lado del mapa
+ * compacta: sin botones, para la lista al lado del mapa o sin conexión
+ * nota: línea chica al final (ej: "Llamar funciona sin internet")
+ * atenuada: la muestra apagada (ej: sin datos guardados)
  * onSeleccionar: si viene, toda la tarjeta se puede tocar (ej: para centrar el mapa)
  */
 export default function TarjetaFarmacia({
@@ -24,6 +27,8 @@ export default function TarjetaFarmacia({
   distancia,
   seleccionada = false,
   compacta = false,
+  nota,
+  atenuada = false,
   onSeleccionar,
   className = '',
 }) {
@@ -34,19 +39,24 @@ export default function TarjetaFarmacia({
     compacta && 'tarjeta-farmacia--compacta',
     seleccionada && 'tarjeta-farmacia--seleccionada',
     onSeleccionar && 'tarjeta-farmacia--seleccionable',
+    atenuada && 'tarjeta-farmacia--atenuada',
     className,
   ]
     .filter(Boolean)
     .join(' ')
 
+  const hayCabecera = estado || distancia != null
+
   return (
     <article className={clases}>
-      <div className="tarjeta-farmacia__cabecera">
-        <Insignia variante={estado}>{textoEstado ?? textosEstado[estado]}</Insignia>
-        {distancia != null && (
-          <span className="tarjeta-farmacia__distancia">{formatearDistancia(distancia)}</span>
-        )}
-      </div>
+      {hayCabecera && (
+        <div className="tarjeta-farmacia__cabecera">
+          {estado && <Insignia variante={estado}>{textoEstado ?? textosEstado[estado]}</Insignia>}
+          {distancia != null && (
+            <span className="tarjeta-farmacia__distancia">{formatearDistancia(distancia)}</span>
+          )}
+        </div>
+      )}
 
       <h3 className="tarjeta-farmacia__nombre">
         {onSeleccionar ? (
@@ -77,6 +87,8 @@ export default function TarjetaFarmacia({
           <span>{horario}</span>
         </p>
       )}
+
+      {nota && <p className="tarjeta-farmacia__nota">{nota}</p>}
 
       {!compacta && (
         <div className="tarjeta-farmacia__acciones">
