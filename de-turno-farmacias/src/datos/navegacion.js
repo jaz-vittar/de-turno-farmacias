@@ -6,20 +6,23 @@ export const rutas = {
   calendario: '/#calendario',
   consultar: '/#consultar',
   elegirZona: '/elegir-zona',
-  comoFunciona: '/como-funciona',
-  contacto: '/contacto',
-  reportar: '/reportar',
-  legal: '/legal',
   admin: '/admin',
   muestrario: '/muestrario', // TEMPORAL
   // No son páginas: abren una ventana encima de la página actual
   guardadas: '?guardadas=1',
   sumarFarmacia: '?sumar=1',
+  comoFunciona: '?como-funciona=1',
+  contacto: '?contacto=1',
+  reportar: '?contacto=reportar', // "Escribinos" ya completado con "Un dato está mal"
+  legal: '?legal=1',
 }
 
 /** Parámetros de la URL que abren las ventanas. */
 export const PARAM_SUMAR = 'sumar'
 export const PARAM_GUARDADAS = 'guardadas'
+export const PARAM_COMO_FUNCIONA = 'como-funciona'
+export const PARAM_CONTACTO = 'contacto'
+export const PARAM_LEGAL = 'legal'
 
 /** Ruta para ver una farmacia en el mapa de la página de inicio. */
 export const rutaFarmaciaEnMapa = (id) => `${rutas.hoy}?farmacia=${encodeURIComponent(id)}`

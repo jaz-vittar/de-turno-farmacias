@@ -1,9 +1,10 @@
+/* Todas las ventanas tienen el mismo tamaño: grandes, para que se lean bien */
 .modal {
-    width: min(420px, calc(100% - 32px));
+    width: min(540px, calc(100% - 32px));
     max-height: calc(100dvh - 32px);
     padding: 0;
     border: none;
-    border-radius: var(--radio-tarjeta);
+    border-radius: 28px;
     background: var(--fondo);
     color: var(--texto);
     box-shadow: 0 24px 60px rgb(31 42 34 / 0.25);
@@ -27,17 +28,17 @@
 
 .modal__caja {
     position: relative;
-    padding: 28px 24px 24px;
+    padding: 36px 36px 32px;
 }
 
 .modal__cerrar {
     position: absolute;
-    top: 16px;
-    right: 16px;
+    top: 20px;
+    right: 20px;
     display: grid;
     place-items: center;
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
     padding: 0;
     border: none;
     border-radius: 50%;
@@ -57,20 +58,72 @@
 
 .modal__titulo {
     margin: 0;
-    padding-right: 44px;
-    font-size: 28px;
+    padding-right: 48px;
+    font-size: 34px;
     line-height: 1.1;
 }
 
 .modal__descripcion {
-    margin: 10px 0 0;
-    font-size: 14px;
+    margin: 12px 0 0;
+    font-size: 16px;
     line-height: 1.5;
     color: var(--texto-2);
 }
 
 .modal__cuerpo {
-    margin-top: 20px;
+    margin-top: 24px;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Texto corrido dentro de una ventana (Cómo funciona, Aviso legal...) */
+.modal-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    color: var(--texto-2);
+}
+
+.modal-texto p,
+.modal-texto li {
+    margin: 0;
+}
+
+.modal-texto strong {
+    color: var(--texto);
+    font-weight: 700;
+}
+
+ol.modal-texto {
+    list-style: none;
+    counter-reset: paso;
+}
+
+ol.modal-texto li {
+    counter-increment: paso;
+}
+
+ol.modal-texto li::before {
+    content: counter(paso) '. ';
+    font-weight: 700;
+    color: var(--texto);
+}
+
+@media (max-width: 767px) {
+    .modal__caja {
+        padding: 28px 22px 24px;
+    }
+
+    .modal__cerrar {
+        top: 16px;
+        right: 16px;
+    }
+
+    .modal__titulo {
+        font-size: 28px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {

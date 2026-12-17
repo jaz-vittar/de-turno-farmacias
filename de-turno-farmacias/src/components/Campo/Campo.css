@@ -11,6 +11,11 @@
     color: var(--texto-2);
 }
 
+.campo__opcional {
+    font-weight: 400;
+    color: var(--texto-3);
+}
+
 .campo__etiqueta--oculta {
     position: absolute;
     width: 1px;
