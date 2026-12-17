@@ -8,6 +8,10 @@ export const rutas = {
   elegirZona: '/elegir-zona',
   admin: '/admin',
   recuperarAcceso: '/admin/recuperar',
+  // Panel de administración (piden sesión iniciada)
+  adminTurnos: '/admin/turnos',
+  adminFarmacias: '/admin/farmacias',
+  adminImportar: '/admin/importar',
   muestrario: '/muestrario', // TEMPORAL
   // No son páginas: abren una ventana encima de la página actual
   guardadas: '?guardadas=1',

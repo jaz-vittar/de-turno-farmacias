@@ -12,6 +12,7 @@ const colores = {
 /**
  * variante: color del isotipo (principal | oscuro | acento | una-tinta)
  * sobreOscuro: pone el texto en claro para fondos verdes u oscuros
+ * lugar: texto chico debajo del nombre (ej: "Administración" en el panel)
  * Por debajo de 16 px usá soloIsotipo (sin el nombre). Dejá libre alrededor al menos media cruz.
  */
 export default function Logo({
@@ -19,6 +20,7 @@ export default function Logo({
   tamano = 36,
   soloIsotipo = false,
   mostrarLugar = true,
+  lugar = 'Tucumán',
   sobreOscuro = false,
   className = '',
 }) {
@@ -65,7 +67,7 @@ export default function Logo({
         <span className="logo__marca">
           de <em>turno</em>
         </span>
-        {mostrarLugar && <span className="logo__lugar">Tucumán</span>}
+        {mostrarLugar && <span className="logo__lugar">{lugar}</span>}
       </span>
     </span>
   )

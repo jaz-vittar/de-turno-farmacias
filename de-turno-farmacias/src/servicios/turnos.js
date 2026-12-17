@@ -1,24 +1,28 @@
-// Acceso a datos de farmacias y turnos.
-// Por ahora devuelve datos de ejemplo; cuando esté el backend, estas funciones hacen fetch a la API
-// y el resto del front no cambia (mientras la forma de los datos sea la misma).
-import { farmaciasEjemplo, turnosEjemplo } from '../datos/ejemplo.js'
+// Acceso a datos de farmacias y turnos para el sitio público.
+// Por ahora lee del almacén en memoria del prototipo; cuando esté el backend, estas funciones
+// hacen fetch a la API y el resto del front no cambia (mientras la forma de los datos sea la misma).
+import { leerAlmacen, suscribirAlmacen } from './almacen.js'
 
 const esperar = (ms) => new Promise((resolver) => setTimeout(resolver, ms))
 
 async function cargarTurnos() {
   await esperar(250) // simula la demora de la red
-  const ayer = new Date()
-  ayer.setDate(ayer.getDate() - 1)
-  return { farmacias: farmaciasEjemplo, turnos: turnosEjemplo(ayer) }
+  const { farmacias, turnos } = leerAlmacen()
+  return { farmacias, turnos }
 }
 
 // Se pide una sola vez aunque lo usen varias partes de la página (inicio, "Tus guardadas"...)
 let pedidoEnCurso = null
 
+// Si el panel cambia algo, la próxima vez se vuelve a pedir
+suscribirAlmacen(() => {
+  pedidoEnCurso = null
+})
+
 /**
- * Devuelve { farmacias, turnos } desde ayer (por los turnos que siguen de madrugada) hasta 7 días adelante.
- * farmacia: { id, nombre, direccion, barrio, zona, telefono, whatsapp?, horarioHabitual, lat, lng }
- * turno: { farmaciaId, fecha: 'AAAA-MM-DD', desde: 'HH:MM', hasta: 'HH:MM' }
+ * Devuelve { farmacias, turnos } desde ayer (por los turnos que siguen de madrugada) en adelante.
+ * farmacia: { id, nombre, direccion, barrio, zona, telefono, whatsapp?, horarioHabitual, lat?, lng?, verificada }
+ * turno: { id, farmaciaId, fecha: 'AAAA-MM-DD', desde: 'HH:MM', hasta: 'HH:MM' }
  * forzar: vuelve a pedir aunque ya haya datos (ej: botón Reintentar).
  */
 export function obtenerTurnos({ forzar = false } = {}) {

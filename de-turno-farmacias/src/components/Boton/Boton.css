@@ -68,6 +68,18 @@
     background: var(--exito-bg);
 }
 
+/* Acciones que borran algo: borde suave y texto tigre */
+.boton--peligro {
+    background: var(--superficie);
+    border-color: var(--borde-input);
+    color: var(--tigre-oscuro);
+}
+
+.boton--peligro:hover:not(:disabled) {
+    border-color: var(--tigre);
+    background: var(--flor-palida);
+}
+
 /* Tamaños */
 .boton--chico {
     min-height: 36px;

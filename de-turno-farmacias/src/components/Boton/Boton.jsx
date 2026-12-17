@@ -5,7 +5,7 @@ import './Boton.css'
 /**
  * Con `ruta` se dibuja como <Link> (páginas de la app), con `href` como <a> (links externos,
  * tel:, wa.me), y si no como <button>.
- * variante: primario | secundario | lima | fantasma
+ * variante: primario | secundario | lima | fantasma | peligro
  * tamano: normal | chico
  * soloIcono: el texto (children) queda oculto pero lo leen los lectores de pantalla.
  */

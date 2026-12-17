@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import { Link } from 'react-router'
+import { Link, Navigate, useNavigate } from 'react-router'
 import { Aviso, Boton, Campo } from '../../components'
 import { rutas } from '../../datos/navegacion.js'
-import { iniciarSesion } from '../../servicios/auth.js'
+import useSesion from '../../hooks/useSesion.js'
+import { guardarSesion, iniciarSesion } from '../../servicios/auth.js'
 import MarcoAdmin from './MarcoAdmin.jsx'
 
 function validar({ email, contrasena }) {
@@ -24,12 +25,14 @@ const mensajesError = {
 
 /** Ingreso al panel de administración (solo para el equipo de De Turno). Va sin encabezado ni pie. */
 export default function IngresoAdmin() {
+  const sesion = useSesion()
+  const navegar = useNavigate()
   const [email, setEmail] = useState('')
   const [contrasena, setContrasena] = useState('')
   const [mostrarContrasena, setMostrarContrasena] = useState(false)
   const [recordar, setRecordar] = useState(true)
   const [errores, setErrores] = useState({})
-  const [estado, setEstado] = useState('editando') // editando | enviando | ingresado
+  const [estado, setEstado] = useState('editando') // editando | enviando
   const [problema, setProblema] = useState(null) // credenciales | sin-permiso | red
 
   async function ingresar(evento) {
@@ -46,8 +49,8 @@ export default function IngresoAdmin() {
     try {
       const respuesta = await iniciarSesion({ email, contrasena, recordar })
       if (respuesta.ok) {
-        // TODO: cuando exista el panel, redirigir ahí (ej: navigate('/admin/panel'))
-        setEstado('ingresado')
+        guardarSesion(respuesta.usuario, recordar)
+        navegar(rutas.adminTurnos, { replace: true })
         return
       }
       setProblema(respuesta.motivo)
@@ -57,20 +60,9 @@ export default function IngresoAdmin() {
     setEstado('editando')
   }
 
-  if (estado === 'ingresado') {
-    return (
-      <MarcoAdmin titulo="Ingresá" tituloPestana="Ingreso administradores">
-        <div className="ingreso-admin__formulario">
-          <Aviso tipo="exito" titulo="¡Ingresaste!">
-            Entraste como {email.trim().toLowerCase()}. El panel para cargar turnos llega en la próxima etapa.
-          </Aviso>
-          <Boton ruta={rutas.hoy} bloque>
-            Volver al sitio
-          </Boton>
-        </div>
-      </MarcoAdmin>
-    )
-  }
+  // Si ya tiene la sesión iniciada, directo al panel
+  if (sesion && estado !== 'enviando') return <Navigate to={rutas.adminTurnos} replace />
+
 
   return (
     <MarcoAdmin

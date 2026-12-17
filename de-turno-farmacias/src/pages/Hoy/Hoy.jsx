@@ -80,7 +80,7 @@ function armarFarmaciasDeTurno(datos, ahora, punto) {
   }
 
   const cerrada = (fila) => (fila.estado === 'cerrada' ? 1 : 0)
-  return [...resultado.values()].sort((a, b) => cerrada(a) - cerrada(b) || (a.distancia ?? 0) - (b.distancia ?? 0))
+  return [...resultado.values()].sort((a, b) => cerrada(a) - cerrada(b) || (a.distancia ?? Infinity) - (b.distancia ?? Infinity) || 0)
 }
 
 export default function Hoy() {
@@ -134,6 +134,8 @@ export default function Hoy() {
     lng: f.farmacia.lng,
     estado: f.estado,
   }))
+    // Las farmacias recién cargadas en el panel todavía no tienen ubicación en el mapa
+    .filter((p) => p.lat != null && p.lng != null)
 
   // Al llegar con una sección en la URL (/#calendario), bajar hasta ella cuando ya se dibujó
   useEffect(() => {

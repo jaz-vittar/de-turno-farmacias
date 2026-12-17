@@ -95,6 +95,21 @@ const trazos = {
   subir: <path d="M12 16V4M7 9l5-5 5 5M4 20h16" />,
   chevronDerecha: <path d="M9 6l6 6-6 6" />,
   chevronIzquierda: <path d="M15 6l-6 6 6 6" />,
+  externo: <path d="M8 16L17 7M9 7h8v8" />,
+  salir: (
+    <>
+      <path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4" />
+      <path d="M10 8l-4 4 4 4M6 12h10" />
+    </>
+  ),
+  archivoSubir: (
+    <>
+      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+      <path d="M14 3v5h5M12 18v-6M9.5 14.5L12 12l2.5 2.5" />
+    </>
+  ),
+  editar: <path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4" />,
+  mas: <path d="M12 5v14M5 12h14" />,
 }
 
 /**

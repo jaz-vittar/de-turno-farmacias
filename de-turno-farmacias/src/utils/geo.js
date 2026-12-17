@@ -1,8 +1,10 @@
 const RADIO_TIERRA_KM = 6371
 
-/** Distancia en km entre dos puntos { lat, lng } (fórmula de haversine). */
+const tieneUbicacion = (p) => p?.lat != null && p?.lng != null
+
+/** Distancia en km entre dos puntos { lat, lng } (fórmula de haversine). null si a alguno le falta la ubicación. */
 export function distanciaKm(a, b) {
-  if (!a || !b) return null
+  if (!tieneUbicacion(a) || !tieneUbicacion(b)) return null
   const rad = (grados) => (grados * Math.PI) / 180
   const dLat = rad(b.lat - a.lat)
   const dLng = rad(b.lng - a.lng)

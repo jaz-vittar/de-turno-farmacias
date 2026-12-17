@@ -52,3 +52,9 @@
     background: var(--exito-bg);
     color: var(--exito);
 }
+
+/* Lima pálido: zona Banda del Río Salí y "Verificada" en el panel */
+.insignia--lima {
+    background: color-mix(in srgb, var(--lima) 38%, var(--superficie));
+    color: var(--verde-oscuro);
+}

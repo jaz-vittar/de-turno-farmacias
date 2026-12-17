@@ -1,0 +1,593 @@
+/* ===== Marco: barra lateral oscura + contenido ===== */
+.panel-admin {
+    display: grid;
+    grid-template-columns: 264px minmax(0, 1fr);
+    min-height: 100dvh;
+    background: var(--fondo);
+}
+
+.panel-admin__lateral {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    height: 100dvh;
+    box-sizing: border-box;
+    padding: 28px 18px 22px;
+    overflow-y: auto;
+    background: var(--texto);
+    color: var(--superficie);
+}
+
+.panel-admin__logo {
+    align-self: flex-start;
+    margin-left: 6px;
+    border-radius: var(--radio-chico);
+    text-decoration: none;
+}
+
+.panel-admin__logo .logo__lugar {
+    color: color-mix(in srgb, var(--superficie) 65%, transparent);
+}
+
+.panel-admin__nav ul {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.panel-admin__enlace {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 46px;
+    padding: 0 14px;
+    border-radius: var(--radio-chico);
+    font-size: 15px;
+    font-weight: 600;
+    color: color-mix(in srgb, var(--superficie) 78%, transparent);
+    text-decoration: none;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+.panel-admin__enlace:hover {
+    background: rgb(255 255 255 / 0.08);
+    color: var(--superficie);
+}
+
+.panel-admin__enlace.active {
+    background: var(--superficie);
+    color: var(--texto);
+}
+
+.panel-admin__enlace-texto {
+    flex: 1;
+}
+
+.panel-admin__cantidad {
+    min-width: 26px;
+    padding: 3px 8px;
+    box-sizing: border-box;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.12);
+    font-size: 12px;
+    text-align: center;
+}
+
+.panel-admin__enlace.active .panel-admin__cantidad {
+    background: var(--lima);
+    color: var(--verde-oscuro);
+}
+
+.panel-admin__pie {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: auto;
+}
+
+.panel-admin__sitio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    border: 1px solid rgb(255 255 255 / 0.3);
+    border-radius: var(--radio-chico);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--superficie);
+    text-decoration: none;
+    transition: border-color 0.15s, background-color 0.15s;
+}
+
+.panel-admin__sitio:hover {
+    border-color: var(--lima);
+    background: rgb(255 255 255 / 0.06);
+}
+
+.panel-admin__usuario {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: var(--radio);
+    background: rgb(255 255 255 / 0.07);
+}
+
+.panel-admin__avatar {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--tigre);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--superficie);
+}
+
+.panel-admin__usuario-textos {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.panel-admin__usuario-nombre {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.panel-admin__usuario-email {
+    overflow: hidden;
+    font-size: 12px;
+    color: color-mix(in srgb, var(--superficie) 62%, transparent);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.panel-admin__salir {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: var(--radio-chico);
+    background: none;
+    font-family: var(--font-texto);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--tigre);
+    cursor: pointer;
+}
+
+.panel-admin__salir:hover {
+    background: rgb(255 255 255 / 0.06);
+}
+
+.panel-admin__lateral :focus-visible {
+    outline: 2px solid var(--lima);
+    outline-offset: 2px;
+}
+
+.panel-admin__principal {
+    min-width: 0;
+    padding: 40px clamp(20px, 4vw, 48px) 64px;
+}
+
+.panel-admin__oculto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* En pantallas chicas la barra pasa arriba y los links quedan en fila */
+@media (max-width: 900px) {
+    .panel-admin {
+        grid-template-columns: 1fr;
+    }
+
+    .panel-admin__lateral {
+        position: static;
+        height: auto;
+        gap: 18px;
+        padding: 18px 16px;
+    }
+
+    .panel-admin__nav ul {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    .panel-admin__enlace {
+        white-space: nowrap;
+    }
+
+    .panel-admin__pie {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .panel-admin__sitio {
+        padding: 0 14px;
+    }
+
+    .panel-admin__usuario {
+        flex: 1;
+        padding: 6px 10px;
+    }
+
+    .panel-admin__principal {
+        padding-top: 28px;
+    }
+}
+
+/* ===== Páginas ===== */
+.admin-pagina {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 1180px;
+}
+
+.admin-pagina--angosta {
+    max-width: 860px;
+}
+
+.admin-datos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+}
+
+.admin-columnas {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    align-items: start;
+    gap: 20px;
+}
+
+@media (max-width: 1100px) {
+    .admin-columnas {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Tarjetas */
+.admin-tarjeta {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 22px;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-tarjeta);
+    background: var(--superficie);
+}
+
+.admin-tarjeta__cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.admin-tarjeta__titulo {
+    margin: 0;
+    font-size: 22px;
+    color: var(--verde-oscuro);
+}
+
+.admin-tarjeta__titulo em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--tigre-texto);
+}
+
+.admin-tarjeta__bajada {
+    margin: 6px 0 0;
+    font-size: 14px;
+    color: var(--texto-2);
+}
+
+.admin-tarjeta__busqueda {
+    width: min(320px, 100%);
+}
+
+.admin-tarjeta__paginacion {
+    padding-top: 4px;
+}
+
+/* Tablas */
+.admin-tabla__contenedor {
+    overflow-x: auto;
+    margin: 0 -22px;
+    padding: 0 22px;
+}
+
+.admin-tabla {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.admin-tabla th {
+    padding: 0 12px 10px;
+    border-bottom: 1px solid var(--borde);
+    font-family: var(--font-etiquetas);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-align: left;
+    color: var(--texto-3);
+    white-space: nowrap;
+}
+
+.admin-tabla td {
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--borde);
+    color: var(--texto-2);
+    vertical-align: middle;
+}
+
+.admin-tabla tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.admin-tabla th:first-child,
+.admin-tabla td:first-child {
+    padding-left: 0;
+}
+
+.admin-tabla__fila--activa td {
+    background: var(--exito-bg);
+}
+
+/* Turno que se está editando */
+.admin-tabla__fila--editando td {
+    background: color-mix(in srgb, var(--flor-palida) 65%, var(--superficie));
+}
+
+.admin-tabla__fila--activa td:first-child,
+.admin-tabla__fila--editando td:first-child {
+    padding-left: 10px;
+    border-radius: 10px 0 0 10px;
+}
+
+.admin-tabla__fila--activa td:last-child,
+.admin-tabla__fila--editando td:last-child {
+    border-radius: 0 10px 10px 0;
+}
+
+.admin-tabla__fecha {
+    font-weight: 700;
+    color: var(--texto) !important;
+    white-space: nowrap;
+}
+
+.admin-tabla__horario {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.admin-tabla__acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 4px;
+}
+
+.admin-tabla__accion {
+    min-height: 34px;
+    padding: 0 12px;
+    border: 1px solid var(--borde-input);
+    border-radius: 10px;
+    background: var(--superficie);
+    font-family: var(--font-texto);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--texto);
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+}
+
+.admin-tabla__accion:hover {
+    border-color: var(--verde);
+    color: var(--verde);
+}
+
+.admin-tabla__accion--peligro {
+    color: var(--tigre-texto);
+}
+
+.admin-tabla__accion--peligro:hover {
+    border-color: var(--tigre);
+    background: var(--flor-palida);
+    color: var(--tigre-oscuro);
+}
+
+.admin-tabla__accion:focus-visible {
+    outline: 2px solid var(--tigre);
+    outline-offset: 1px;
+}
+
+/* Formularios */
+.admin-formulario {
+    --lima-palido: rgb(214 241 150); /* igual que en hooks/useDestello.js */
+    gap: 16px;
+    scroll-margin-top: 24px;
+}
+
+/* El de "Cargar turno" queda a la vista mientras se recorre la tabla */
+@media (min-width: 1101px) {
+    .admin-formulario--fijo {
+        position: sticky;
+        top: 24px;
+    }
+}
+
+/* Mientras se edita un turno: el mismo borde lima pálido del destello, pero fijo */
+.admin-formulario--editando {
+    border-color: var(--lima-palido);
+    box-shadow: 0 0 0 3px var(--lima-palido);
+}
+
+.admin-formulario__ayuda {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--texto-2);
+}
+
+.admin-formulario--destacado {
+    border: 2px solid var(--verde);
+}
+
+.admin-formulario__grilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px 20px;
+}
+
+.admin-formulario__interruptor {
+    align-self: end;
+    min-height: var(--alto-boton);
+}
+
+.admin-formulario__botones {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.admin-formulario__botones--fila {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.admin-formulario__eliminar {
+    margin-left: auto;
+}
+
+.admin-nota {
+    margin: 0;
+    max-width: 70ch;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--texto-3);
+}
+
+.admin-enlace {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-weight: 600;
+    color: var(--verde);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* Importar PDF */
+.admin-zona-archivo {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 56px 24px;
+    border: 2px dashed var(--borde-input);
+    border-radius: var(--radio-tarjeta);
+    background: var(--superficie);
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.15s, background-color 0.15s;
+}
+
+.admin-zona-archivo:hover,
+.admin-zona-archivo--arrastrando {
+    border-color: var(--verde);
+    background: var(--exito-bg);
+}
+
+.admin-zona-archivo:focus-within {
+    outline: 2px solid var(--tigre);
+    outline-offset: 2px;
+}
+
+.admin-zona-archivo__icono,
+.admin-archivo__icono {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 18px;
+    background: var(--exito-bg);
+    color: var(--verde);
+}
+
+.admin-zona-archivo__titulo {
+    font-family: var(--font-titulos);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--verde-oscuro);
+}
+
+.admin-zona-archivo__ayuda {
+    font-size: 14px;
+    color: var(--texto-3);
+}
+
+.admin-zona-archivo__entrada {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.admin-archivo {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.admin-archivo__icono {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+}
+
+.admin-archivo__textos {
+    flex: 1;
+    min-width: 180px;
+}
+
+.admin-archivo__nombre {
+    margin: 0;
+    font-weight: 600;
+    color: var(--texto);
+    overflow-wrap: anywhere;
+}
+
+.admin-archivo__tamano {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--texto-3);
+}
+
+.admin-archivo__botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
