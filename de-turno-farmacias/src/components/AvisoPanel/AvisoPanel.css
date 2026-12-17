@@ -8,7 +8,7 @@
 
 .aviso-panel__titulo {
     margin: 0;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 700;
     color: var(--texto);
 }
@@ -19,7 +19,7 @@
 
 .aviso-panel__texto {
     margin-top: 6px;
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.5;
     color: var(--texto-2);
 }

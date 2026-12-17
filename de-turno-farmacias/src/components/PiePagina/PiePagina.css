@@ -1,8 +1,8 @@
 .pie-pagina {
     padding: 44px 20px 24px;
     background: var(--texto);
-    color: #D9DED5;
-    font-size: 14px;
+    color: #DCDAEE;
+    font-size: 15px;
 }
 
 .pie-pagina__contenido {
@@ -27,7 +27,7 @@
     max-width: 310px;
     margin-top: 20px;
     padding: 12px 12px 12px 14px;
-    border: 1px solid rgb(255 254 248 / 0.16);
+    border: 1px solid rgb(255 255 255 / 0.16);
     border-radius: var(--radio);
 }
 
@@ -41,7 +41,7 @@
 }
 
 .pie-pagina__emergencia-texto {
-    font-size: 13px;
+    font-size: 14px;
 }
 
 .pie-pagina__emergencia-numero {
@@ -59,7 +59,7 @@
 }
 
 .pie-pagina__emergencia-numero:hover {
-    background: #E5764E;
+    background: #14CACB;
 }
 
 /* Columnas de links */
@@ -105,8 +105,8 @@
     max-width: 1100px;
     margin: 36px auto 0;
     padding-top: 20px;
-    border-top: 1px solid rgb(255 254 248 / 0.14);
-    font-size: 12px;
+    border-top: 1px solid rgb(255 255 255 / 0.14);
+    font-size: 13px;
     color: var(--ceniza);
 }
 

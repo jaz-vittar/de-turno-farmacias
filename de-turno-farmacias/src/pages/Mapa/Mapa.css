@@ -34,7 +34,7 @@
 }
 
 .pagina-mapa__chips .chips-filtro__chip {
-    box-shadow: 0 2px 8px rgb(31 42 34 / 0.12);
+    box-shadow: 0 2px 8px rgb(30 24 56 / 0.12);
 }
 
 .pagina-mapa__botones {
@@ -56,7 +56,7 @@
     border-radius: 16px;
     background: var(--superficie);
     color: var(--texto);
-    box-shadow: 0 4px 12px rgb(31 42 34 / 0.15);
+    box-shadow: 0 4px 12px rgb(30 24 56 / 0.15);
     cursor: pointer;
 }
 
@@ -93,8 +93,8 @@
     padding: 16px 20px;
     border-radius: var(--radio-tarjeta);
     background: var(--superficie);
-    box-shadow: 0 4px 16px rgb(31 42 34 / 0.15);
-    font-size: 16px;
+    box-shadow: 0 4px 16px rgb(30 24 56 / 0.15);
+    font-size: 17px;
     line-height: 1.4;
     color: var(--texto-2);
 }
@@ -119,7 +119,7 @@
     max-height: 60vh;
     overflow-y: auto;
     border-radius: var(--radio-tarjeta);
-    box-shadow: 0 4px 16px rgb(31 42 34 / 0.18);
+    box-shadow: 0 4px 16px rgb(30 24 56 / 0.18);
 }
 
 .pagina-mapa__cerrar {

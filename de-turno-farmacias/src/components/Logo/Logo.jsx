@@ -1,19 +1,19 @@
-import { CRUZ } from '../../datos/marca.js'
+import { CRUZ_BROTE, HOJAS } from '../../datos/marca.js'
 import './Logo.css'
 
-// Según la guía de identidad
+// Colores del isotipo según dónde va: línea (cruz, tallo y borde de las hojas) y relleno de las hojas
 const colores = {
-  principal: { fondo: 'var(--verde)', cruz: 'var(--superficie)' }, // sitio, app y favicon
-  oscuro: { fondo: 'var(--lima)', cruz: 'var(--texto)' }, // sobre oscuro: panel de administración
-  acento: { fondo: 'var(--tigre)', cruz: 'var(--superficie)' }, // solo en la página 404
-  'una-tinta': { fondo: 'var(--superficie)', cruz: 'var(--texto)', borde: 'var(--texto)' }, // impresión y sellos
+  principal: { linea: 'var(--verde)', relleno: 'var(--tigre)' }, // sitio y app
+  oscuro: { linea: 'var(--superficie)', relleno: 'var(--tigre)' }, // sobre violeta u oscuro
+  acento: { linea: 'var(--tigre)', relleno: 'var(--verde)' }, // solo en la página 404
+  'una-tinta': { linea: 'var(--texto)', relleno: 'var(--superficie)' }, // impresión y sellos
 }
 
 /**
- * variante: color del isotipo (principal | oscuro | acento | una-tinta)
- * sobreOscuro: pone el texto en claro para fondos verdes u oscuros
+ * variante: colores del isotipo (principal | oscuro | acento | una-tinta)
+ * sobreOscuro: pone el texto en claro para fondos violetas u oscuros
  * lugar: texto chico debajo del nombre (ej: "Administración" en el panel)
- * Por debajo de 16 px usá soloIsotipo (sin el nombre). Dejá libre alrededor al menos media cruz.
+ * Por debajo de 20 px usá soloIsotipo (sin el nombre).
  */
 export default function Logo({
   variante = 'principal',
@@ -24,7 +24,7 @@ export default function Logo({
   sobreOscuro = false,
   className = '',
 }) {
-  const { fondo, cruz, borde } = colores[variante] ?? colores.principal
+  const { linea, relleno } = colores[variante] ?? colores.principal
 
   const isotipo = (
     <svg
@@ -35,17 +35,17 @@ export default function Logo({
       aria-hidden="true"
       focusable="false"
     >
-      <rect
-        x="1"
-        y="1"
-        width="46"
-        height="46"
-        rx="14.5"
-        fill={fondo}
-        stroke={borde ?? 'none'}
-        strokeWidth="2.5"
+      <path
+        d={CRUZ_BROTE}
+        fill="none"
+        stroke={linea}
+        strokeWidth="3.2"
+        strokeLinejoin="round"
+        strokeLinecap="round"
       />
-      <path d={CRUZ} fill={cruz} />
+      {HOJAS.map((hoja) => (
+        <path key={hoja} d={hoja} fill={relleno} stroke={linea} strokeWidth="1.8" strokeLinejoin="round" />
+      ))}
     </svg>
   )
 
@@ -65,7 +65,7 @@ export default function Logo({
       {isotipo}
       <span className="logo__texto">
         <span className="logo__marca">
-          de <em>turno</em>
+          de <span className="logo__marca-turno">turno</span>
         </span>
         {mostrarLugar && <span className="logo__lugar">{lugar}</span>}
       </span>

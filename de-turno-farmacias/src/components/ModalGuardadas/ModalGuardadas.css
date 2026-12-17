@@ -3,7 +3,7 @@
     padding: 24px 20px;
     border: 1px dashed var(--borde-input);
     border-radius: var(--radio);
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.55;
     text-align: center;
     color: var(--texto-2);
@@ -37,13 +37,13 @@
 }
 
 .modal-guardadas__nombre {
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 600;
 }
 
 .modal-guardadas__hoy {
     margin-top: 2px !important;
-    font-size: 13px;
+    font-size: 14px;
     color: var(--texto-3);
 }
 
@@ -54,7 +54,7 @@
 
 .modal-guardadas__proximo {
     margin-top: 2px !important;
-    font-size: 12px;
+    font-size: 13px;
     color: var(--texto-3);
 }
 

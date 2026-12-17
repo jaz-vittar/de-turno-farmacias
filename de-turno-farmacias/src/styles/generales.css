@@ -1,58 +1,58 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Tenor+Sans&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@300..800&family=Amaranth:ital,wght@0,400;0,700;1,400;1,700&display=swap');
 
 :root {
     /* Marca */
-    --verde: #296135;
-    /* Retrogreen: botones principales, logo */
-    --verde-oscuro: #1E4A28;
-    /* texto sobre lima, hover */
-    --tigre: #DA653B;
+    --verde: #413074;
+    /* violeta: botones principales, logo */
+    --verde-oscuro: #2D2154;
+    /* texto sobre turquesa claro, hover */
+    --tigre: #0FB7B8;
     /* acento: íconos, pines seleccionados, títulos grandes */
-    --tigre-texto: #C2552E;
-    /* tigre para palabras en cursiva */
-    --tigre-oscuro: #9A4322;
+    --tigre-texto: #0A8586;
+    /* turquesa legible para palabras en cursiva */
+    --tigre-oscuro: #A12F3A;
     /* texto de avisos y errores */
-    --lima: #B8EF3F;
+    --lima: #8EE6E3;
     /* "Abierta ahora", etiquetas nuevas */
-    --flor-palida: #F5E7D7;
+    --flor-palida: #E7E5F6;
     /* fondo de avisos y "Abre 20:00" */
-    --ceniza: #A2B9B8;
-    /* Ashgray: mapa, detalles */
+    --ceniza: #736FA1;
+    /* violeta gris: mapa, detalles */
 
     /* Neutros */
-    --fondo: #F6F5EC;
-    /* fondo general (Powder) */
-    --superficie: #FFFEF8;
+    --fondo: #F7F8FA;
+    /* fondo general */
+    --superficie: #FFFFFF;
     /* tarjetas e inputs */
-    --superficie-2: #EFEEE2;
+    --superficie-2: #EEEDF8;
     /* bloques suaves, pie de página */
-    --borde: #E6E4D6;
+    --borde: #E3E2EF;
     /* bordes de tarjetas */
-    --borde-input: #D6D4C4;
+    --borde-input: #CFCDE3;
     /* bordes de inputs y botones secundarios */
-    --texto: #1F2A22;
+    --texto: #1E1838;
     /* texto principal */
-    --texto-2: #4A554D;
+    --texto-2: #48446A;
     /* texto secundario */
-    --texto-3: #566B6A;
+    --texto-3: #5F5B88;
     /* etiquetas y textos chicos */
 
     /* Estados (fondo / texto) */
-    --exito-bg: #E3EEDD;
-    --exito: #1E4A28;
-    --error-bg: #F5E7D7;
-    --error: #9A4322;
-    --info-bg: #E2EAE9;
-    --info: #2F4342;
+    --exito-bg: #DDF4F4;
+    --exito: #07595A;
+    --error-bg: #FBE6E8;
+    --error: #A12F3A;
+    --info-bg: #E7E5F6;
+    --info: #413074;
     --atencion-bg: #F1EBCF;
     --atencion: #5E4B0E;
 
     /* Tipografías */
-    --font-titulos: 'Fraunces', Georgia, serif;
-    /* títulos; cursiva para la palabra clave */
-    --font-texto: 'DM Sans', system-ui, sans-serif;
+    --font-titulos: 'League Spartan', system-ui, sans-serif;
+    /* títulos y logo; la palabra clave va en Amaranth cursiva */
+    --font-texto: 'Amaranth', system-ui, sans-serif;
     /* texto y botones */
-    --font-etiquetas: 'Tenor Sans', 'DM Sans', sans-serif;
+    --font-etiquetas: 'League Spartan', system-ui, sans-serif;
     /* fechas y etiquetas en mayúsculas */
 
     /* Formas */
@@ -80,6 +80,7 @@ h3 {
 h1 em,
 h2 em,
 h3 em {
+    font-family: var(--font-texto);
     font-style: italic;
     font-weight: 400;
     color: var(--tigre-texto);
@@ -87,7 +88,7 @@ h3 em {
 
 .etiqueta {
     font-family: var(--font-etiquetas);
-    font-size: 11px;
+    font-size: 12px;
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--texto-3);

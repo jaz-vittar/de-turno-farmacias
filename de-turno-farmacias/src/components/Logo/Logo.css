@@ -2,8 +2,8 @@
     --logo-tamano: 36px;
     display: inline-flex;
     align-items: center;
-    gap: calc(var(--logo-tamano) * 0.28);
-    color: var(--texto);
+    gap: calc(var(--logo-tamano) * 0.3);
+    color: var(--verde);
     text-decoration: none;
 }
 
@@ -18,33 +18,32 @@
     line-height: 1;
 }
 
+/* "DE TURNO": la primera palabra en violeta y gruesa, la segunda en turquesa */
 .logo__marca {
     font-family: var(--font-titulos);
-    font-weight: 600;
-    font-size: calc(var(--logo-tamano) * 0.62);
-    letter-spacing: -0.02em;
+    font-weight: 700;
+    font-size: calc(var(--logo-tamano) * 0.6);
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    white-space: nowrap;
 }
 
-.logo__marca em {
-    font-style: italic;
-    font-weight: 400;
-    color: var(--tigre-texto);
+.logo__marca-turno {
+    font-weight: 500;
+    color: var(--tigre);
 }
 
 .logo__lugar {
-    margin-top: 3px;
-    font-family: var(--font-etiquetas);
-    font-size: calc(var(--logo-tamano) * 0.24);
-    letter-spacing: 0.32em;
-    text-transform: uppercase;
-    color: var(--texto-3);
+    margin-top: calc(var(--logo-tamano) * 0.04);
+    font-family: var(--font-texto);
+    font-size: calc(var(--logo-tamano) * 0.34);
+    color: var(--tigre-texto);
 }
 
-.logo--sobre-oscuro,
-.logo--sobre-oscuro .logo__lugar {
+.logo--sobre-oscuro {
     color: var(--superficie);
 }
 
-.logo--sobre-oscuro .logo__marca em {
-    color: color-mix(in srgb, var(--tigre) 80%, var(--superficie));
+.logo--sobre-oscuro .logo__lugar {
+    color: var(--lima);
 }

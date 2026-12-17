@@ -22,7 +22,7 @@ export default function Encabezado({ enlaces = [], guardadas, accion, extraCelul
         .join(' ')}
     >
       <EnlaceRuta ruta="/" marcarActivo={false} className="encabezado__inicio" aria-label="de turno, ir al inicio">
-        <Logo tamano={34} />
+        <Logo tamano={44} />
       </EnlaceRuta>
 
       {volver && (

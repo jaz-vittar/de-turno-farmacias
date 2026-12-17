@@ -39,14 +39,14 @@
 
 .estado-vacio__titulo {
     margin: 0;
-    font-size: 21px;
+    font-size: 23px;
     line-height: 1.2;
 }
 
 .estado-vacio__descripcion {
     max-width: 34ch;
     margin: 8px 0 0;
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.5;
     color: var(--texto-2);
 }

@@ -47,7 +47,7 @@
     min-height: 46px;
     padding: 0 14px;
     border-radius: var(--radio-chico);
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 600;
     color: color-mix(in srgb, var(--superficie) 78%, transparent);
     text-decoration: none;
@@ -74,7 +74,7 @@
     box-sizing: border-box;
     border-radius: 999px;
     background: rgb(255 255 255 / 0.12);
-    font-size: 12px;
+    font-size: 13px;
     text-align: center;
 }
 
@@ -98,7 +98,7 @@
     min-height: 44px;
     border: 1px solid rgb(255 255 255 / 0.3);
     border-radius: var(--radio-chico);
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 600;
     color: var(--superficie);
     text-decoration: none;
@@ -145,7 +145,7 @@
     height: 40px;
     border-radius: 50%;
     background: var(--tigre);
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 700;
     color: var(--superficie);
 }
@@ -158,12 +158,12 @@
 }
 
 .panel-admin__usuario-nombre {
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 600;
 }
 
 .panel-admin__usuario-detalle {
-    font-size: 12px;
+    font-size: 13px;
     opacity: 0.65;
 }
 
@@ -177,7 +177,7 @@
     border-radius: var(--radio-chico);
     background: none;
     font-family: var(--font-texto);
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 600;
     color: var(--tigre);
     cursor: pointer;
@@ -254,7 +254,7 @@
         padding: 0 14px;
         border: 1px solid rgb(255 255 255 / 0.3);
         border-radius: var(--radio-chico);
-        font-size: 14px;
+        font-size: 15px;
         font-weight: 600;
         color: var(--superficie);
         text-decoration: none;
@@ -322,11 +322,12 @@
 
 .admin-tarjeta__titulo {
     margin: 0;
-    font-size: 22px;
+    font-size: 24px;
     color: var(--verde-oscuro);
 }
 
 .admin-tarjeta__titulo em {
+    font-family: var(--font-texto); /* Amaranth tiene cursiva real */
     font-style: italic;
     font-weight: 400;
     color: var(--tigre-texto);
@@ -334,7 +335,7 @@
 
 .admin-tarjeta__bajada {
     margin: 6px 0 0;
-    font-size: 14px;
+    font-size: 15px;
     color: var(--texto-2);
 }
 
@@ -356,14 +357,14 @@
 .admin-tabla {
     width: 100%;
     border-collapse: collapse;
-    font-size: 14px;
+    font-size: 15px;
 }
 
 .admin-tabla th {
     padding: 0 12px 10px;
     border-bottom: 1px solid var(--borde);
     font-family: var(--font-etiquetas);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 400;
     letter-spacing: 0.1em;
     text-align: left;
@@ -431,7 +432,7 @@
     border-radius: 10px;
     background: var(--superficie);
     font-family: var(--font-texto);
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 600;
     color: var(--texto);
     cursor: pointer;
@@ -460,7 +461,7 @@
 
 /* Formularios */
 .admin-formulario {
-    --lima-palido: rgb(214 241 150); /* igual que en hooks/useDestello.js */
+    --lima-palido: rgb(170 234 232); /* igual que en hooks/useDestello.js */
     gap: 16px;
     scroll-margin-top: 24px;
 }
@@ -481,7 +482,7 @@
 
 .admin-formulario__ayuda {
     margin: 0;
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.5;
     color: var(--texto-2);
 }
@@ -519,7 +520,7 @@
 .admin-nota {
     margin: 0;
     max-width: 70ch;
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.5;
     color: var(--texto-3);
 }
@@ -576,13 +577,13 @@
 
 .admin-zona-archivo__titulo {
     font-family: var(--font-titulos);
-    font-size: 22px;
+    font-size: 24px;
     font-weight: 600;
     color: var(--verde-oscuro);
 }
 
 .admin-zona-archivo__ayuda {
-    font-size: 14px;
+    font-size: 15px;
     color: var(--texto-3);
 }
 
@@ -619,7 +620,7 @@
 
 .admin-archivo__tamano {
     margin: 4px 0 0;
-    font-size: 13px;
+    font-size: 14px;
     color: var(--texto-3);
 }
 
@@ -659,11 +660,11 @@
     }
 
     .admin-datos .tarjeta-dato__valor {
-        font-size: 28px;
+        font-size: 30px;
     }
 
     .admin-datos .tarjeta-dato__valor--texto {
-        font-size: 20px;
+        font-size: 22px;
     }
 
     .admin-tarjeta {
@@ -761,7 +762,7 @@
     }
 
     .admin-tabla--turnos td:nth-child(1) { grid-area: fecha; }
-    .admin-tabla--turnos td:nth-child(2) { grid-area: farmacia; font-size: 16px; font-weight: 600; color: var(--texto); }
+    .admin-tabla--turnos td:nth-child(2) { grid-area: farmacia; font-size: 17px; font-weight: 600; color: var(--texto); }
     .admin-tabla--turnos td:nth-child(3) { grid-area: zona; }
     .admin-tabla--turnos td:nth-child(4) { grid-area: horario; }
     .admin-tabla--turnos td:nth-child(5) { grid-area: acciones; }
@@ -776,10 +777,10 @@
             'acciones acciones';
     }
 
-    .admin-tabla--farmacias td:nth-child(1) { grid-area: nombre; font-size: 16px; }
+    .admin-tabla--farmacias td:nth-child(1) { grid-area: nombre; font-size: 17px; }
     .admin-tabla--farmacias td:nth-child(2) { grid-area: direccion; }
     .admin-tabla--farmacias td:nth-child(3) { grid-area: telefono; }
-    .admin-tabla--farmacias td:nth-child(4) { grid-area: horario; font-size: 13px; color: var(--texto-3); }
+    .admin-tabla--farmacias td:nth-child(4) { grid-area: horario; font-size: 14px; color: var(--texto-3); }
     .admin-tabla--farmacias td:nth-child(5) { grid-area: estado; }
     .admin-tabla--farmacias td:nth-child(6) { grid-area: acciones; }
 
@@ -792,7 +793,7 @@
     }
 
     .admin-tabla--importar td:nth-child(1) { grid-area: fecha; }
-    .admin-tabla--importar td:nth-child(2) { grid-area: farmacia; font-size: 16px; font-weight: 600; color: var(--texto); }
+    .admin-tabla--importar td:nth-child(2) { grid-area: farmacia; font-size: 17px; font-weight: 600; color: var(--texto); }
     .admin-tabla--importar td:nth-child(3) { grid-area: zona; }
     .admin-tabla--importar td:nth-child(4) { grid-area: horario; text-align: right; }
     .admin-tabla--importar td:nth-child(5) { grid-area: estado; }
@@ -828,7 +829,7 @@
     border-radius: 50%;
     background: var(--tigre);
     font-family: var(--font-titulos);
-    font-size: 28px;
+    font-size: 30px;
     font-weight: 600;
     color: var(--superficie);
 }
@@ -844,7 +845,7 @@
 
 .perfil__nombre {
     margin: 0;
-    font-size: clamp(32px, 5vw, 42px);
+    font-size: clamp(34px, 5vw, 44px);
     line-height: 1.05;
     color: var(--texto);
 }
@@ -855,7 +856,7 @@
     align-items: center;
     gap: 6px 10px;
     margin: 8px 0 0;
-    font-size: 14px;
+    font-size: 15px;
     color: var(--texto-2);
 }
 
@@ -873,7 +874,7 @@
 }
 
 .perfil__titulo {
-    font-size: 24px;
+    font-size: 26px;
     color: var(--texto);
 }
 
@@ -921,13 +922,13 @@
 }
 
 .perfil__item-titulo {
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 600;
     color: var(--texto);
 }
 
 .perfil__item-detalle {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 400;
     color: var(--texto-3);
 }
@@ -945,14 +946,14 @@
 }
 
 .perfil__esta-sesion {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
     color: var(--texto-2);
 }
 
 .perfil__nota {
     margin: 0;
-    font-size: 13px;
+    font-size: 14px;
     color: var(--texto-3);
 }
 
@@ -1032,7 +1033,7 @@
     .perfil__avatar {
         width: 60px;
         height: 60px;
-        font-size: 22px;
+        font-size: 24px;
     }
 
     .perfil__salir {
@@ -1040,7 +1041,7 @@
     }
 
     .perfil__titulo {
-        font-size: 22px;
+        font-size: 24px;
     }
 
     .perfil__panel-botones .boton {

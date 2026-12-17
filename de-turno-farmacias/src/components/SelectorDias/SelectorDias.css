@@ -37,7 +37,7 @@
 
 .selector-dias__semana {
     font-family: var(--font-etiquetas);
-    font-size: 11px;
+    font-size: 12px;
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--texto-3);
@@ -45,13 +45,13 @@
 
 .selector-dias__numero {
     font-family: var(--font-titulos);
-    font-size: 24px;
+    font-size: 26px;
     font-weight: 600;
     line-height: 1;
 }
 
 .selector-dias__nota {
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
     color: var(--tigre-texto);
 }

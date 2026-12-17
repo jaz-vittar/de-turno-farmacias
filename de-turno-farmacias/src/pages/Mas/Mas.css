@@ -9,12 +9,13 @@
 
 .mas__titulo {
     margin: 0;
-    font-size: clamp(36px, 9vw, 46px);
+    font-size: clamp(38px, 9vw, 48px);
     line-height: 1.05;
     color: var(--texto);
 }
 
 .mas__titulo em {
+    font-family: var(--font-texto); /* Amaranth tiene cursiva real */
     font-style: italic;
     font-weight: 400;
     color: var(--tigre-texto);
@@ -22,7 +23,7 @@
 
 .mas__descripcion {
     margin: -8px 0 0;
-    font-size: 16px;
+    font-size: 17px;
     line-height: 1.6;
     color: var(--texto-2);
 }
@@ -95,12 +96,12 @@
 
 .mas__fila-titulo {
     flex: 1;
-    font-size: 17px;
+    font-size: 18px;
     font-weight: 600;
 }
 
 .mas__fila-detalle {
-    font-size: 14px;
+    font-size: 15px;
     color: var(--texto-2);
 }
 
@@ -141,7 +142,7 @@
 
 .mas__vacio p {
     margin: 0;
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.55;
     color: var(--texto-2);
 }
@@ -154,7 +155,7 @@
     padding: 0 20px;
     border: 1.5px dashed var(--borde-input);
     border-radius: var(--radio-tarjeta);
-    font-size: 16px;
+    font-size: 17px;
     font-weight: 500;
     color: var(--texto-2);
     text-decoration: none;
@@ -173,7 +174,7 @@
 .mas__firma {
     margin: 12px 0 0;
     font-family: var(--font-titulos);
-    font-size: 17px;
+    font-size: 18px;
     font-style: italic;
     text-align: center;
     color: var(--texto-2);
@@ -197,10 +198,10 @@
     padding: 16px 20px;
     border-radius: var(--radio);
     background: var(--texto);
-    font-size: 16px;
+    font-size: 17px;
     line-height: 1.45;
     color: var(--superficie);
-    box-shadow: 0 8px 24px rgb(31 42 34 / 0.25);
+    box-shadow: 0 8px 24px rgb(30 24 56 / 0.25);
     animation: mas-aviso-entrar 0.2s ease-out;
 }
 
@@ -229,14 +230,14 @@
     border: 1px solid var(--borde);
     border-radius: var(--radio);
     background: var(--superficie);
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.4;
     color: var(--texto);
 }
 
 .mas__paso-numero {
     font-family: var(--font-titulos);
-    font-size: 28px;
+    font-size: 30px;
     font-weight: 600;
     line-height: 1;
     color: var(--verde);
@@ -270,7 +271,7 @@
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 700;
 }
 
@@ -292,7 +293,7 @@
 .mas__boton-claro {
     min-height: 56px;
     background: transparent;
-    font-size: 16px;
+    font-size: 17px;
 }
 
 /* Aviso legal: bloques */
@@ -306,7 +307,7 @@
 .mas__bloque-titulo {
     margin: 0 0 8px;
     font-family: var(--font-texto);
-    font-size: 19px;
+    font-size: 21px;
     font-weight: 700;
     letter-spacing: 0;
     color: var(--texto);
@@ -314,7 +315,7 @@
 
 .mas__bloque-texto {
     margin: 0;
-    font-size: 16px;
+    font-size: 17px;
     line-height: 1.6;
     color: var(--texto-2);
 }

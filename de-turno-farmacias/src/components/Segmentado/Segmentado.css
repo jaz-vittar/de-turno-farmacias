@@ -8,7 +8,7 @@
 .segmentado__leyenda {
     padding: 0;
     margin-bottom: 8px;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 600;
     color: var(--texto);
 }
@@ -44,7 +44,7 @@
     border: 1px solid var(--borde-input);
     border-radius: var(--radio-chico);
     background: var(--superficie);
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 600;
     text-align: center;
     white-space: nowrap;

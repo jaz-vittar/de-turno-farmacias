@@ -7,14 +7,14 @@
 
 .tarjeta-dato__etiqueta {
     margin: 0;
-    font-size: 14px;
+    font-size: 15px;
     color: var(--texto-2);
 }
 
 .tarjeta-dato__valor {
     margin: 8px 0 0;
     font-family: var(--font-titulos);
-    font-size: 34px;
+    font-size: 36px;
     font-weight: 600;
     line-height: 1;
     letter-spacing: -0.02em;
@@ -29,12 +29,12 @@
 }
 
 .tarjeta-dato__valor--texto {
-    font-size: 24px;
+    font-size: 26px;
     padding-top: 6px;
 }
 
 .tarjeta-dato__detalle {
     margin: 6px 0 0;
-    font-size: 13px;
+    font-size: 14px;
     color: var(--texto-2);
 }

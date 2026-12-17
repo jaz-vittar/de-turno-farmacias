@@ -16,12 +16,13 @@
 
 .consultar__titulo {
     margin: 0;
-    font-size: clamp(34px, 8vw, 48px);
+    font-size: clamp(36px, 8vw, 50px);
     line-height: 1.05;
     color: var(--texto);
 }
 
 .consultar__titulo em {
+    font-family: var(--font-texto); /* Amaranth tiene cursiva real */
     font-style: italic;
     font-weight: 400;
     color: var(--tigre-texto);
@@ -29,7 +30,7 @@
 
 .consultar__descripcion {
     margin: 0;
-    font-size: 16px;
+    font-size: 17px;
     line-height: 1.6;
     color: var(--texto-2);
 }
@@ -69,7 +70,7 @@
     border-radius: 999px;
     background: var(--superficie);
     font-family: var(--font-texto);
-    font-size: 15px;
+    font-size: 16px;
     color: var(--texto);
     cursor: pointer;
 }
@@ -101,20 +102,20 @@
 }
 
 .consultar__avisarme-titulo {
-    font-size: 17px;
+    font-size: 18px;
     font-weight: 600;
     color: var(--texto);
 }
 
 .consultar__avisarme-detalle {
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 400;
     color: var(--texto-2);
 }
 
 .consultar__enviar {
     min-height: 60px;
-    font-size: 17px;
+    font-size: 18px;
 }
 
 /* Deshabilitado: gris como en el mockup, sin transparencia */
@@ -126,7 +127,7 @@
 
 .consultar__legal {
     margin: 0;
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.55;
     color: var(--texto-2);
 }
@@ -152,7 +153,7 @@
 
 .consultar__consulta-titulo {
     margin: 8px 0 14px;
-    font-size: 30px;
+    font-size: 32px;
     line-height: 1.1;
     color: var(--superficie);
 }
@@ -174,7 +175,7 @@
 
 .consultar__progreso {
     margin: 12px 0 0;
-    font-size: 15px;
+    font-size: 16px;
 }
 
 .consultar__lista {
@@ -206,7 +207,7 @@
 .consultar__farmacia-nombre {
     margin: 0;
     font-family: var(--font-texto);
-    font-size: 19px;
+    font-size: 21px;
     font-weight: 600;
     letter-spacing: 0;
     color: var(--texto);
@@ -214,7 +215,7 @@
 
 .consultar__farmacia-detalle {
     margin: 4px 0 0;
-    font-size: 15px;
+    font-size: 16px;
     color: var(--texto-2);
 }
 

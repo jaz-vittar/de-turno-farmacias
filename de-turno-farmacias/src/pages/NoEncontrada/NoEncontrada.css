@@ -16,14 +16,14 @@
 
 .no-encontrada__titulo {
     margin: 28px 0 0;
-    font-size: clamp(28px, 5vw, 34px);
+    font-size: clamp(30px, 5vw, 36px);
     line-height: 1.15;
 }
 
 .no-encontrada__texto {
     max-width: 40ch;
     margin: 10px 0 0;
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.5;
     color: var(--texto-2);
 }

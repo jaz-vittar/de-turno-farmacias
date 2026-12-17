@@ -27,7 +27,7 @@
     background: var(--superficie);
     color: var(--texto-2);
     font-family: var(--font-texto);
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 500;
     white-space: nowrap;
     cursor: pointer;

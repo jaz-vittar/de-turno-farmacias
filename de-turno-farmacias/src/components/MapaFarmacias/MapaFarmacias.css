@@ -21,8 +21,8 @@
 }
 
 .mapa-farmacias .leaflet-control-attribution {
-    font-size: 10px;
-    background: rgb(255 254 248 / 0.8);
+    font-size: 12px;
+    background: rgb(255 255 255 / 0.8);
 }
 
 .mapa-farmacias .leaflet-bar a {
@@ -42,7 +42,7 @@
     height: 100%;
     border: 2px solid var(--superficie);
     border-radius: 50%;
-    box-shadow: 0 2px 6px rgb(31 42 34 / 0.3);
+    box-shadow: 0 2px 6px rgb(30 24 56 / 0.3);
     background: var(--verde);
     cursor: pointer;
 }
@@ -60,7 +60,7 @@
 
 .mapa-farmacias__pin--seleccionada {
     background: var(--tigre);
-    box-shadow: 0 0 0 5px rgb(218 101 59 / 0.25), 0 3px 8px rgb(31 42 34 / 0.3);
+    box-shadow: 0 0 0 5px rgb(15 183 184 / 0.25), 0 3px 8px rgb(30 24 56 / 0.3);
 }
 
 .mapa-farmacias__pin--cerrada {
@@ -75,7 +75,7 @@
     border: 3px solid var(--verde-oscuro);
     border-radius: 50%;
     background: var(--lima);
-    box-shadow: 0 0 0 7px rgb(184 239 63 / 0.35), 0 1px 4px rgb(31 42 34 / 0.35);
+    box-shadow: 0 0 0 7px rgb(15 183 184 / 0.35), 0 1px 4px rgb(30 24 56 / 0.35);
 }
 
 .leaflet-marker-icon:focus-visible {
@@ -100,8 +100,8 @@
     padding: 14px 16px;
     border-radius: var(--radio);
     background: var(--superficie);
-    box-shadow: 0 4px 16px rgb(31 42 34 / 0.15);
-    font-size: 14px;
+    box-shadow: 0 4px 16px rgb(30 24 56 / 0.15);
+    font-size: 15px;
     text-align: center;
     color: var(--texto-2);
     transform: translateY(-50%);

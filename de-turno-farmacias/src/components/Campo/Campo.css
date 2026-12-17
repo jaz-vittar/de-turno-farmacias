@@ -6,7 +6,7 @@
 }
 
 .campo__etiqueta {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
     color: var(--texto-2);
 }
@@ -35,7 +35,7 @@
     background: var(--superficie);
     color: var(--texto);
     font-family: var(--font-texto);
-    font-size: 16px; /* 16px evita el zoom automático en iPhone */
+    font-size: 17px; /* 16px evita el zoom automático en iPhone */
     transition: border-color 0.15s, box-shadow 0.15s;
 }
 
@@ -93,7 +93,7 @@
 
 .campo__ayuda {
     margin: 0;
-    font-size: 12px;
+    font-size: 13px;
     color: var(--texto-3);
 }
 

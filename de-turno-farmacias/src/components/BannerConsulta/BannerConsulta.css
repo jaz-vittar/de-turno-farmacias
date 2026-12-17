@@ -9,20 +9,22 @@
 
 .banner-consulta__titulo {
     margin: 12px 0 0;
-    font-size: clamp(28px, 6vw, 36px);
+    font-size: clamp(30px, 6vw, 38px);
     line-height: 1.05;
 }
 
 .banner-consulta__titulo em {
+    font-family: var(--font-texto); /* Amaranth tiene cursiva real */
+    font-style: italic;
     color: color-mix(in srgb, var(--tigre) 65%, var(--flor-palida));
 }
 
 .banner-consulta__descripcion {
     max-width: 44ch;
     margin: 12px 0 0;
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.5;
-    color: #DDE8DA;
+    color: #E4E2F7;
 }
 
 .banner-consulta__formulario {
@@ -38,7 +40,7 @@
 
 .banner-consulta .campo__control:focus {
     border-color: var(--lima);
-    box-shadow: 0 0 0 3px rgb(184 239 63 / 0.35);
+    box-shadow: 0 0 0 3px rgb(15 183 184 / 0.35);
 }
 
 .banner-consulta .campo--error .campo__ayuda {

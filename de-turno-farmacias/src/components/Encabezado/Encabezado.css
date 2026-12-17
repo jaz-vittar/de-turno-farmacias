@@ -1,8 +1,8 @@
 .encabezado {
     display: flex;
     align-items: center;
-    gap: 24px;
-    padding: 14px 40px;
+    gap: 28px;
+    padding: 16px 40px;
     border-bottom: 1px solid var(--borde);
     background: var(--fondo);
 }
@@ -31,9 +31,9 @@
 
 .encabezado__enlace {
     display: block;
-    padding: 8px 10px;
+    padding: 10px 12px;
     border-radius: var(--radio-chico);
-    font-size: 14px;
+    font-size: 17px;
     font-weight: 500;
     color: var(--texto);
     text-decoration: none;
@@ -69,13 +69,13 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    min-height: 36px;
-    padding: 0 8px 0 12px;
+    min-height: 44px;
+    padding: 0 10px 0 14px;
     border: 1px solid var(--borde-input);
     border-radius: var(--radio-chico);
     background: var(--superficie);
     color: var(--texto);
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 600;
     text-decoration: none;
 }
@@ -96,14 +96,14 @@
 .encabezado__contador {
     display: grid;
     place-items: center;
-    min-width: 20px;
-    height: 20px;
+    min-width: 24px;
+    height: 24px;
     padding: 0 6px;
     box-sizing: border-box;
     border-radius: 999px;
     background: var(--superficie-2);
     color: var(--texto-2);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 700;
 }
 
@@ -120,11 +120,19 @@
 .encabezado__accion {
     border-color: var(--verde);
     background: transparent;
+    font-size: 16px;
 }
 
 @media (max-width: 1000px) {
     .encabezado {
+        gap: 16px;
         padding: 14px 20px;
+    }
+
+    /* En tablets el menú se achica un poco para que entre en una sola línea */
+    .encabezado__enlace {
+        padding: 8px;
+        font-size: 15px;
     }
 }
 
@@ -136,6 +144,16 @@
 
     .encabezado__nav {
         display: none;
+    }
+
+    /* Logo algo más chico para que entre con el selector de lugar */
+    .encabezado .logo {
+        --logo-tamano: 38px;
+    }
+
+    .encabezado .logo__isotipo {
+        width: 38px;
+        height: 38px;
     }
 
     .encabezado__acciones {
