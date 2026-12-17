@@ -1,9 +1,11 @@
 import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router'
-import { BarraConexion, Encabezado, NavInferior, PiePagina } from '../../components'
+import { BarraConexion, Encabezado, NavInferior, PiePagina, SelectorLugar } from '../../components'
+import { lugares, MI_UBICACION } from '../../datos/lugares.js'
 import { accionEncabezado, columnasPie, enlacesEncabezado, itemsNavInferior, rutas } from '../../datos/navegacion.js'
 import useEnLinea from '../../hooks/useEnLinea.js'
 import useGuardadas from '../../hooks/useGuardadas.js'
+import useReferencia from '../../hooks/useReferencia.js'
 import Ventanas from './Ventanas.jsx'
 import './Plantilla.css'
 
@@ -15,6 +17,9 @@ export default function Plantilla() {
   const enLinea = useEnLinea()
   const { guardadas } = useGuardadas()
   const { pathname } = useLocation()
+  const referencia = useReferencia()
+  // Páginas internas de Más (/mas/contacto...): en el celular el logo pasa a ser "‹ Más"
+  const esInternaDeMas = pathname.startsWith(`${rutas.mas}/`)
 
   // Al cambiar de página, arrancar desde arriba (sin animación: es otra página).
   // Dentro de la misma página el desplazamiento lo hace EnlaceRuta, con animación,
@@ -30,6 +35,15 @@ export default function Plantilla() {
         enlaces={enlacesEncabezado}
         guardadas={{ ruta: rutas.guardadas, cantidad: guardadas.length }}
         accion={accionEncabezado}
+        volver={esInternaDeMas ? { texto: 'Más', ruta: rutas.mas } : undefined}
+        extraCelular={
+          <SelectorLugar
+            texto={referencia.corto}
+            valor={referencia.valor}
+            onCambiar={referencia.elegir}
+            opciones={[{ valor: MI_UBICACION, etiqueta: 'Mi ubicación' }, ...lugares]}
+          />
+        }
       />
       <main className="plantilla__principal">
         <Outlet />

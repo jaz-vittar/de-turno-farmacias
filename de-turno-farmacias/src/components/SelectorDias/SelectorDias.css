@@ -56,6 +56,13 @@
     color: var(--tigre-texto);
 }
 
+.selector-dias__feriado {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--tigre);
+}
+
 .selector-dias__dia--activo,
 .selector-dias__dia--activo:hover {
     background: var(--verde);

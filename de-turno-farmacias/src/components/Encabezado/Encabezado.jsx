@@ -10,13 +10,27 @@ import './Encabezado.css'
  * enlaces: [{ texto, ruta }]  (el activo se marca solo según la URL)
  * guardadas: { ruta, cantidad }  botón "Guardadas" con contador
  * accion: { texto, ruta }  (ej: "Sumá tu farmacia")
+ * Solo en celular (en computadora no se ven):
+ *   extraCelular: nodo a la derecha (ej: el selector "Centro"); reemplaza a Guardadas y la acción
+ *   volver: { texto, ruta } pone "‹ Más" en lugar del logo (páginas internas)
  */
-export default function Encabezado({ enlaces = [], guardadas, accion, className = '' }) {
+export default function Encabezado({ enlaces = [], guardadas, accion, extraCelular, volver, className = '' }) {
   return (
-    <header className={`encabezado ${className}`.trim()}>
+    <header
+      className={['encabezado', extraCelular && 'encabezado--con-extra', volver && 'encabezado--con-volver', className]
+        .filter(Boolean)
+        .join(' ')}
+    >
       <EnlaceRuta ruta="/" marcarActivo={false} className="encabezado__inicio" aria-label="de turno, ir al inicio">
         <Logo tamano={34} />
       </EnlaceRuta>
+
+      {volver && (
+        <EnlaceRuta ruta={volver.ruta} marcarActivo={false} className="encabezado__volver">
+          <Icono nombre="chevronIzquierda" tamano={20} />
+          {volver.texto}
+        </EnlaceRuta>
+      )}
 
       {enlaces.length > 0 && (
         <nav className="encabezado__nav" aria-label="Principal">
@@ -53,6 +67,8 @@ export default function Encabezado({ enlaces = [], guardadas, accion, className 
           </Boton>
         )}
       </div>
+
+      {extraCelular && <div className="encabezado__extra">{extraCelular}</div>}
     </header>
   )
 }

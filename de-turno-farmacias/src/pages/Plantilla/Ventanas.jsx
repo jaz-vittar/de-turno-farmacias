@@ -16,6 +16,7 @@ import {
 } from '../../datos/navegacion.js'
 import useAhora from '../../hooks/useAhora.js'
 import useGuardadas from '../../hooks/useGuardadas.js'
+import useMediaQuery from '../../hooks/useMediaQuery.js'
 import useTurnos from '../../hooks/useTurnos.js'
 import { resumirGuardadas } from '../../utils/guardadas.js'
 
@@ -26,6 +27,7 @@ import { resumirGuardadas } from '../../utils/guardadas.js'
  */
 export default function Ventanas() {
   const ahora = useAhora()
+  const esCelular = useMediaQuery('(max-width: 767px)')
   const [parametros, setParametros] = useSearchParams()
   const { guardadas, alternar } = useGuardadas()
   const { datos, estado: estadoTurnos } = useTurnos()
@@ -56,7 +58,7 @@ export default function Ventanas() {
         cargando={guardadas.length > 0 && estadoTurnos === 'cargando'}
         items={resumirGuardadas(datos, guardadas, ahora)}
         onQuitar={alternar}
-        rutaMapa={rutaFarmaciaEnMapa}
+        rutaMapa={(id) => rutaFarmaciaEnMapa(id, esCelular)}
       />
 
       <ModalComoFunciona abierto={parametros.has(PARAM_COMO_FUNCIONA)} onCerrar={() => cerrar(PARAM_COMO_FUNCIONA)} />

@@ -1,4 +1,6 @@
 .plantilla {
+    --alto-encabezado-celular: 69px;
+    --alto-nav-celular: calc(68px + env(safe-area-inset-bottom));
     display: flex;
     flex-direction: column;
     min-height: 100dvh;
@@ -8,9 +10,23 @@
     flex: 1;
 }
 
-/* Lugar para la barra de navegación fija de abajo */
 @media (max-width: 767px) {
+    /* Lugar para la barra de navegación fija de abajo */
     .plantilla {
-        padding-bottom: calc(68px + env(safe-area-inset-bottom));
+        padding-bottom: var(--alto-nav-celular);
+    }
+
+    /* El encabezado queda arriba al bajar */
+    .plantilla > .encabezado {
+        position: sticky;
+        top: 0;
+        z-index: 90;
+        box-sizing: border-box;
+        min-height: var(--alto-encabezado-celular);
+    }
+
+    /* En el celular lo del pie está en la pestaña Más */
+    .plantilla > .pie-pagina {
+        display: none;
     }
 }

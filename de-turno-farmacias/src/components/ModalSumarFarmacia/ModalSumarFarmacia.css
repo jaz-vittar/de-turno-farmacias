@@ -1,9 +1,0 @@
-.modal-sumar {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-}
-
-.modal-sumar .boton[type='submit'] {
-    margin-top: 4px;
-}

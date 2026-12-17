@@ -1,10 +1,18 @@
 /** Rutas de la app. Las que todavía no tienen página caen en el 404. */
 export const rutas = {
   hoy: '/',
-  // Secciones de la página de inicio (cuando tengan página propia, se cambia acá y listo)
+  // Secciones de la página de inicio en computadora (ahí el mapa y el calendario están en el inicio)
   mapa: '/#mapa',
   calendario: '/#calendario',
-  consultar: '/#consultar',
+  // Pestañas del celular (barra de abajo). También funcionan en computadora.
+  paginaMapa: '/mapa',
+  paginaCalendario: '/calendario',
+  consultar: '/consultar',
+  mas: '/mas',
+  masContacto: '/mas/contacto',
+  masSumar: '/mas/sumar',
+  masSobre: '/mas/sobre',
+  masLegal: '/mas/legal',
   elegirZona: '/elegir-zona',
   admin: '/admin',
   recuperarAcceso: '/admin/recuperar',
@@ -30,8 +38,12 @@ export const PARAM_COMO_FUNCIONA = 'como-funciona'
 export const PARAM_CONTACTO = 'contacto'
 export const PARAM_LEGAL = 'legal'
 
-/** Ruta para ver una farmacia en el mapa de la página de inicio. */
-export const rutaFarmaciaEnMapa = (id) => `${rutas.hoy}?farmacia=${encodeURIComponent(id)}`
+/**
+ * Ruta para ver una farmacia en el mapa: en computadora el mapa está en el inicio,
+ * en el celular es la pestaña Mapa.
+ */
+export const rutaFarmaciaEnMapa = (id, celular = false) =>
+  `${celular ? rutas.paginaMapa : rutas.hoy}?farmacia=${encodeURIComponent(id)}`
 
 export const enlacesEncabezado = [
   { texto: 'Turnos de hoy', ruta: rutas.hoy },
@@ -42,12 +54,21 @@ export const enlacesEncabezado = [
 
 export const accionEncabezado = { texto: 'Sumá tu farmacia', ruta: rutas.sumarFarmacia }
 
+// Más queda marcado también en sus páginas internas (/mas/contacto...)
 export const itemsNavInferior = [
-  { etiqueta: 'Hoy', icono: 'inicio', ruta: rutas.hoy },
-  { etiqueta: 'Mapa', icono: 'mapa', ruta: rutas.mapa },
-  { etiqueta: 'Calendario', icono: 'calendario', ruta: rutas.calendario },
-  { etiqueta: 'Consultar', icono: 'pastilla', ruta: rutas.consultar },
-  { etiqueta: 'Guardadas', icono: 'guardado', ruta: rutas.guardadas },
+  { etiqueta: 'Turnos', icono: 'lista', ruta: rutas.hoy },
+  { etiqueta: 'Mapa', icono: 'mapa', ruta: rutas.paginaMapa },
+  { etiqueta: 'Calendario', icono: 'calendario', ruta: rutas.paginaCalendario },
+  { etiqueta: 'Consultar', icono: 'buscar', ruta: rutas.consultar },
+  { etiqueta: 'Más', icono: 'menu', ruta: rutas.mas },
+]
+
+/** Opciones de la pestaña Más en el celular. */
+export const opcionesMas = [
+  { texto: 'Contacto', icono: 'sobre', ruta: rutas.masContacto },
+  { texto: 'Sumá tu farmacia', icono: 'tienda', ruta: rutas.masSumar },
+  { texto: 'Sobre De Turno', icono: 'info', ruta: rutas.masSobre },
+  { texto: 'Aviso legal y privacidad', icono: 'escudo', ruta: rutas.masLegal },
 ]
 
 export const columnasPie = [

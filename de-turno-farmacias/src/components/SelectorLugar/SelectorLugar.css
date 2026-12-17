@@ -1,0 +1,40 @@
+.selector-lugar {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--borde-input);
+    border-radius: 999px;
+    background: var(--superficie);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--texto);
+    white-space: nowrap;
+}
+
+.selector-lugar__icono {
+    color: var(--verde);
+}
+
+.selector-lugar__texto {
+    max-width: 120px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* El select ocupa todo el botón pero no se ve: así se toca en cualquier parte */
+.selector-lugar__select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    opacity: 0;
+    cursor: pointer;
+    font-size: 16px; /* evita que el iPhone haga zoom al tocarlo */
+}
+
+.selector-lugar:has(.selector-lugar__select:focus-visible) {
+    outline: 2px solid var(--tigre);
+    outline-offset: 2px;
+}

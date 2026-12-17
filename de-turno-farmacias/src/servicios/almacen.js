@@ -12,7 +12,8 @@ function crearInicial() {
   ayer.setDate(ayer.getDate() - 1)
   return {
     farmacias: farmaciasEjemplo.map((f) => ({ ...f, verificada: !sinVerificar.has(f.id) })),
-    turnos: turnosEjemplo(ayer).map((t) => ({ ...t, id: `${t.farmaciaId}-${t.fecha}` })),
+    // Ayer + los 14 días del calendario
+    turnos: turnosEjemplo(ayer, 16).map((t) => ({ ...t, id: `${t.farmaciaId}-${t.fecha}` })),
   }
 }
 

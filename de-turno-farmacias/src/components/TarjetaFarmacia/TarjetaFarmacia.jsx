@@ -20,6 +20,7 @@ const textosEstado = {
  * atenuada: la muestra apagada (ej: sin datos guardados)
  * onSeleccionar: si viene, toda la tarjeta se puede tocar (ej: para centrar el mapa)
  * guardada / onAlternarGuardada: el corazón de favoritas (si no viene onAlternarGuardada, no se muestra)
+ * rutaFicha: agrega el botón "Ficha ›" (en el celular lleva a la farmacia en el mapa)
  */
 export default function TarjetaFarmacia({
   farmacia,
@@ -33,6 +34,7 @@ export default function TarjetaFarmacia({
   onSeleccionar,
   guardada = false,
   onAlternarGuardada,
+  rutaFicha,
   id,
   className = '',
 }) {
@@ -116,7 +118,13 @@ export default function TarjetaFarmacia({
               Llamar a {nombre}
             </Boton>
           )}
-          {whatsapp && (
+          {/* Con "Ficha", el WhatsApp queda adentro de la ficha */}
+          {rutaFicha && (
+            <Boton variante="secundario" tamano="chico" iconoDerecha="chevronDerecha" ruta={rutaFicha}>
+              Ficha<span className="tarjeta-farmacia__oculto"> de {nombre}</span>
+            </Boton>
+          )}
+          {whatsapp && !rutaFicha && (
             <Boton
               variante="secundario"
               tamano="chico"

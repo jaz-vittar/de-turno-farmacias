@@ -1,0 +1,339 @@
+.mas {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 32px 20px 48px;
+}
+
+.mas__titulo {
+    margin: 0;
+    font-size: clamp(36px, 9vw, 46px);
+    line-height: 1.05;
+    color: var(--texto);
+}
+
+.mas__titulo em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--tigre-texto);
+}
+
+.mas__descripcion {
+    margin: -8px 0 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--texto-2);
+}
+
+.mas__seccion {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.mas__etiqueta {
+    margin: 0;
+    font-weight: 400;
+}
+
+/* Lista con filas tocables (opciones y guardadas) */
+.mas__lista {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-tarjeta);
+    background: var(--superficie);
+    overflow: hidden;
+}
+
+.mas__lista li + li {
+    border-top: 1px solid var(--borde);
+}
+
+.mas__fila {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    min-height: 64px;
+    box-sizing: border-box;
+    padding: 12px 20px;
+    border: 0;
+    background: none;
+    font-family: var(--font-texto);
+    color: var(--texto);
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+
+.mas__fila:hover {
+    background: var(--fondo);
+}
+
+.mas__fila:focus-visible {
+    outline: 2px solid var(--tigre);
+    outline-offset: -2px;
+}
+
+.mas__icono {
+    flex-shrink: 0;
+    color: var(--verde);
+}
+
+.mas__fila-textos {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.mas__fila-titulo {
+    flex: 1;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.mas__fila-detalle {
+    font-size: 14px;
+    color: var(--texto-2);
+}
+
+.mas__fila-detalle--activo {
+    color: var(--verde);
+    font-weight: 600;
+}
+
+.mas__flecha {
+    flex-shrink: 0;
+    color: var(--texto-3);
+}
+
+.mas__guardada-icono,
+.mas__vacio-icono {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--flor-palida);
+    color: var(--tigre);
+}
+
+.mas__guardada-icono .icono {
+    fill: currentColor;
+}
+
+.mas__vacio {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+    border: 1.5px dashed var(--borde-input);
+    border-radius: var(--radio-tarjeta);
+}
+
+.mas__vacio p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--texto-2);
+}
+
+.mas__admin {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 58px;
+    padding: 0 20px;
+    border: 1.5px dashed var(--borde-input);
+    border-radius: var(--radio-tarjeta);
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--texto-2);
+    text-decoration: none;
+}
+
+.mas__admin:hover {
+    border-color: var(--verde);
+    color: var(--verde);
+}
+
+.mas__admin:focus-visible {
+    outline: 2px solid var(--tigre);
+    outline-offset: 2px;
+}
+
+.mas__firma {
+    margin: 12px 0 0;
+    font-family: var(--font-titulos);
+    font-size: 17px;
+    font-style: italic;
+    text-align: center;
+    color: var(--texto-2);
+}
+
+/* Aviso oscuro de "Instalar en el celular" */
+.mas__aviso-contenedor {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: calc(var(--alto-nav-celular, 0px) + 16px);
+    z-index: 150;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.mas__aviso {
+    max-width: 440px;
+    margin: 0;
+    padding: 16px 20px;
+    border-radius: var(--radio);
+    background: var(--texto);
+    font-size: 16px;
+    line-height: 1.45;
+    color: var(--superficie);
+    box-shadow: 0 8px 24px rgb(31 42 34 / 0.25);
+    animation: mas-aviso-entrar 0.2s ease-out;
+}
+
+@keyframes mas-aviso-entrar {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+}
+
+/* Sumá tu farmacia: los 3 pasos */
+.mas__pasos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.mas__paso {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    background: var(--superficie);
+    font-size: 15px;
+    line-height: 1.4;
+    color: var(--texto);
+}
+
+.mas__paso-numero {
+    font-family: var(--font-titulos);
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--verde);
+}
+
+/* Sobre De Turno: etapas */
+.mas__etapas {
+    margin: 0;
+    padding: 8px 22px;
+    list-style: none;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-tarjeta);
+    background: var(--superficie);
+}
+
+.mas__etapa {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 0;
+}
+
+.mas__etapa + .mas__etapa {
+    border-top: 1px solid var(--borde);
+}
+
+.mas__etapa-numero {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.mas__etapa-numero--lista {
+    background: var(--verde);
+    color: var(--superficie);
+}
+
+.mas__etapa-numero--prueba {
+    background: var(--lima);
+    color: var(--verde-oscuro);
+}
+
+.mas__etapa-numero--proxima {
+    background: var(--info-bg);
+    color: var(--info);
+}
+
+.mas__boton-claro {
+    min-height: 56px;
+    background: transparent;
+    font-size: 16px;
+}
+
+/* Aviso legal: bloques */
+.mas__bloque {
+    padding: 22px;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-tarjeta);
+    background: var(--superficie);
+}
+
+.mas__bloque-titulo {
+    margin: 0 0 8px;
+    font-family: var(--font-texto);
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0;
+    color: var(--texto);
+}
+
+.mas__bloque-texto {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--texto-2);
+}
+
+@media (max-width: 767px) {
+    .mas {
+        gap: 18px;
+        padding: 24px 16px 32px;
+    }
+}
+
+@media (max-width: 380px) {
+    .mas__pasos {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mas__aviso {
+        animation: none;
+    }
+}

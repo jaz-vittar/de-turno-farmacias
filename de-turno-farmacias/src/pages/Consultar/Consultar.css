@@ -1,0 +1,247 @@
+.consultar {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 36px 20px 56px;
+}
+
+.consultar__cabecera {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.consultar__titulo {
+    margin: 0;
+    font-size: clamp(34px, 8vw, 48px);
+    line-height: 1.05;
+    color: var(--texto);
+}
+
+.consultar__titulo em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--tigre-texto);
+}
+
+.consultar__descripcion {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--texto-2);
+}
+
+.consultar__formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.consultar__medicamento {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+/* Sugerencias en una fila que se desliza */
+.consultar__sugerencias {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 -20px;
+    padding: 2px 20px;
+}
+
+.consultar__sugerencias::-webkit-scrollbar {
+    display: none;
+}
+
+.consultar__sugerencia {
+    flex-shrink: 0;
+    min-height: 40px;
+    padding: 0 16px;
+    border: 1px solid var(--borde-input);
+    border-radius: 999px;
+    background: var(--superficie);
+    font-family: var(--font-texto);
+    font-size: 15px;
+    color: var(--texto);
+    cursor: pointer;
+}
+
+.consultar__sugerencia:hover {
+    border-color: var(--verde);
+    color: var(--verde);
+}
+
+.consultar__sugerencia:focus-visible {
+    outline: 2px solid var(--tigre);
+    outline-offset: 2px;
+}
+
+.consultar__avisarme {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 20px;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-tarjeta);
+    background: var(--superficie);
+}
+
+.consultar__avisarme-textos {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.consultar__avisarme-titulo {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--texto);
+}
+
+.consultar__avisarme-detalle {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--texto-2);
+}
+
+.consultar__enviar {
+    min-height: 60px;
+    font-size: 17px;
+}
+
+/* Deshabilitado: gris como en el mockup, sin transparencia */
+.consultar__enviar:disabled {
+    opacity: 1;
+    background: var(--borde);
+    color: var(--texto-3);
+}
+
+.consultar__legal {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--texto-2);
+}
+
+/* Resultados */
+.consultar__resultados {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.consultar__consulta {
+    padding: 24px;
+    border-radius: var(--radio-tarjeta);
+    background: var(--verde);
+    color: var(--superficie);
+}
+
+.consultar__consulta-etiqueta {
+    margin: 0;
+    color: color-mix(in srgb, var(--superficie) 80%, transparent);
+}
+
+.consultar__consulta-titulo {
+    margin: 8px 0 14px;
+    font-size: 30px;
+    line-height: 1.1;
+    color: var(--superficie);
+}
+
+.consultar__barra {
+    height: 6px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.2);
+    overflow: hidden;
+}
+
+.consultar__barra span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--lima);
+    transition: width 0.4s ease-out;
+}
+
+.consultar__progreso {
+    margin: 12px 0 0;
+    font-size: 15px;
+}
+
+.consultar__lista {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.consultar__farmacia {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-tarjeta);
+    background: var(--superficie);
+}
+
+.consultar__farmacia-cabecera {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.consultar__farmacia-nombre {
+    margin: 0;
+    font-family: var(--font-texto);
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--texto);
+}
+
+.consultar__farmacia-detalle {
+    margin: 4px 0 0;
+    font-size: 15px;
+    color: var(--texto-2);
+}
+
+.consultar__farmacia-acciones {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.consultar__otra {
+    background: transparent;
+}
+
+@media (max-width: 767px) {
+    .consultar {
+        gap: 18px;
+        padding: 24px 16px 32px;
+    }
+
+    .consultar__sugerencias {
+        margin: 0 -16px;
+        padding: 2px 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .consultar__barra span {
+        transition: none;
+    }
+}

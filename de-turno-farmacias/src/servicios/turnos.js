@@ -36,7 +36,7 @@ export function obtenerTurnos({ forzar = false } = {}) {
 }
 
 /** Pedido de una farmacia para sumarse. TODO: enviar al backend. */
-export async function enviarSolicitudFarmacia({ nombre, telefono }) {
+export async function enviarSolicitudFarmacia({ nombre, zona, telefono }) {
   await esperar(400)
-  return { ok: true, nombre, telefono }
+  return { ok: true, nombre, zona, telefono }
 }

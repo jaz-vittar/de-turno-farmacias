@@ -109,6 +109,15 @@
     flex: 1;
 }
 
+.tarjeta-farmacia__oculto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
 /* Seleccionable: el botón del nombre cubre toda la tarjeta */
 .tarjeta-farmacia__seleccionar {
     all: unset;

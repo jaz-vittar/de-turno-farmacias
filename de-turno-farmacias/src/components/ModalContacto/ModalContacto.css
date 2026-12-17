@@ -1,9 +1,0 @@
-.modal-contacto {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-}
-
-.modal-contacto .boton[type='submit'] {
-    margin-top: 4px;
-}

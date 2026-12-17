@@ -147,4 +147,44 @@
     .encabezado__guardadas-texto {
         display: none;
     }
+
+    /* Con el selector de lugar, Guardadas y la acción pasan a la pestaña Más */
+    .encabezado--con-extra .encabezado__acciones {
+        display: none;
+    }
+
+    .encabezado__extra {
+        display: flex;
+        margin-left: auto;
+    }
+
+    /* Páginas internas: "‹ Más" en lugar del logo */
+    .encabezado--con-volver .encabezado__inicio {
+        display: none;
+    }
+
+    .encabezado__volver {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 44px;
+        padding-right: 8px;
+        border-radius: var(--radio-chico);
+        font-size: 17px;
+        font-weight: 600;
+        color: var(--texto);
+        text-decoration: none;
+    }
+
+    .encabezado__volver:focus-visible {
+        outline: 2px solid var(--tigre);
+        outline-offset: 2px;
+    }
+}
+
+@media (min-width: 768px) {
+    .encabezado__extra,
+    .encabezado__volver {
+        display: none;
+    }
 }

@@ -72,13 +72,129 @@
     }
 }
 
+.hoy__solo-abiertas-textos {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.hoy__solo-abiertas-titulo {
+    font-weight: 600;
+    color: var(--texto);
+}
+
+/* En computadora el interruptor va al lado de los chips, sin la explicación */
+@media (min-width: 768px) {
+    .hoy__solo-abiertas-detalle {
+        display: none;
+    }
+}
+
 @media (max-width: 767px) {
-    .hoy__referencia {
-        min-width: 0;
+    .hoy {
+        gap: 16px;
+        padding: 24px 16px 32px;
+    }
+
+    /* El selector de lugar está en el encabezado ("Centro ⌄") */
+    .hoy .titular__acciones {
+        display: none;
+    }
+
+    /* Primero la tarjeta "Solo abiertas ahora" y abajo los chips */
+    .hoy__filtros {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        gap: 16px;
+    }
+
+    .hoy__filtros .chips-filtro {
+        flex: none;
         width: 100%;
     }
 
-    .hoy .titular__acciones {
-        width: 100%;
+    .hoy__solo-abiertas {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 20px;
+        border: 1px solid var(--borde);
+        border-radius: var(--radio-tarjeta);
+        background: var(--superficie);
     }
+
+    .hoy__solo-abiertas-titulo {
+        font-size: 17px;
+    }
+
+    .hoy__solo-abiertas-detalle {
+        font-size: 14px;
+        font-weight: 400;
+        color: var(--texto-2);
+    }
+
+    .hoy__lista {
+        gap: 16px;
+    }
+}
+
+/* Tarjeta verde "¿Buscás un medicamento puntual?" (solo celular) */
+.hoy__consulta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 8px;
+    padding: 22px 24px;
+    border-radius: var(--radio-tarjeta);
+    background: var(--verde);
+    color: var(--superficie);
+    text-decoration: none;
+}
+
+.hoy__consulta:focus-visible {
+    outline: 2px solid var(--tigre);
+    outline-offset: 3px;
+}
+
+.hoy__consulta-titulo {
+    font-family: var(--font-titulos);
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+}
+
+.hoy__consulta-titulo em {
+    font-weight: 400;
+}
+
+.hoy__consulta-texto {
+    font-size: 16px;
+    line-height: 1.45;
+    opacity: 0.9;
+}
+
+.hoy__consulta-accion {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.hoy__nota {
+    display: flex;
+    gap: 10px;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--texto-2);
+}
+
+.hoy__nota .icono {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--texto-3);
 }

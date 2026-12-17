@@ -1,0 +1,11 @@
+.formulario-contacto,
+.formulario-sumar {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.formulario-contacto .boton[type='submit'],
+.formulario-sumar .boton[type='submit'] {
+    margin-top: 4px;
+}

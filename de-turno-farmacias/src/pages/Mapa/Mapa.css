@@ -1,0 +1,166 @@
+/* Mapa a pantalla completa entre el encabezado y la barra de abajo */
+.pagina-mapa {
+    position: fixed;
+    inset: var(--alto-encabezado-celular) 0 var(--alto-nav-celular) 0;
+    z-index: 1;
+}
+
+.pagina-mapa__mapa {
+    height: 100%;
+    border-radius: 0;
+}
+
+.pagina-mapa__oculto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Los botones + y − del mapa, debajo de los chips */
+.pagina-mapa .leaflet-top {
+    top: 64px;
+}
+
+.pagina-mapa__chips {
+    position: absolute;
+    top: 14px;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    padding: 0 16px;
+}
+
+.pagina-mapa__chips .chips-filtro__chip {
+    box-shadow: 0 2px 8px rgb(31 42 34 / 0.12);
+}
+
+.pagina-mapa__botones {
+    position: absolute;
+    right: 16px;
+    bottom: 96px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.pagina-mapa__boton {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    background: var(--superficie);
+    color: var(--texto);
+    box-shadow: 0 4px 12px rgb(31 42 34 / 0.15);
+    cursor: pointer;
+}
+
+.pagina-mapa__boton--principal {
+    border-color: var(--verde);
+    background: var(--verde);
+    color: var(--superficie);
+}
+
+.pagina-mapa__boton:focus-visible {
+    outline: 2px solid var(--tigre);
+    outline-offset: 2px;
+}
+
+.pagina-mapa__abajo {
+    position: absolute;
+    left: 16px;
+    right: 88px;
+    bottom: 16px;
+    z-index: 2;
+}
+
+/* Con la ficha abierta, ocupa todo el ancho y los botones suben */
+.pagina-mapa:has(.pagina-mapa__ficha) .pagina-mapa__abajo {
+    right: 16px;
+}
+
+.pagina-mapa:has(.pagina-mapa__ficha) .pagina-mapa__botones {
+    display: none;
+}
+
+.pagina-mapa__resumen {
+    margin: 0;
+    padding: 16px 20px;
+    border-radius: var(--radio-tarjeta);
+    background: var(--superficie);
+    box-shadow: 0 4px 16px rgb(31 42 34 / 0.15);
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--texto-2);
+}
+
+.pagina-mapa__resumen strong {
+    color: var(--texto);
+}
+
+.pagina-mapa__enlace {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-weight: 600;
+    color: var(--verde);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.pagina-mapa__ficha {
+    position: relative;
+    max-height: 60vh;
+    overflow-y: auto;
+    border-radius: var(--radio-tarjeta);
+    box-shadow: 0 4px 16px rgb(31 42 34 / 0.18);
+}
+
+.pagina-mapa__cerrar {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--superficie-2);
+    color: var(--texto);
+    cursor: pointer;
+}
+
+/* Que el corazón de la ficha no quede debajo de la cruz de cerrar */
+.pagina-mapa__ficha .ficha-farmacia__cabecera {
+    padding-right: 36px;
+}
+
+/* En computadora: mapa grande dentro de la página */
+@media (min-width: 768px) {
+    .pagina-mapa {
+        position: relative;
+        inset: auto;
+        height: calc(100dvh - 160px);
+        min-height: 480px;
+        margin: 24px 40px 48px;
+        border-radius: var(--radio-tarjeta);
+        overflow: hidden;
+    }
+
+    .pagina-mapa__abajo {
+        right: auto;
+        width: 380px;
+    }
+
+    .pagina-mapa:has(.pagina-mapa__ficha) .pagina-mapa__abajo {
+        right: auto;
+    }
+}
