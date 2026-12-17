@@ -10,10 +10,17 @@
 const esperar = (ms) => new Promise((resolver) => setTimeout(resolver, ms))
 
 const cuentasDePrueba = {
-  'equipo@ejemplo.com': { nombre: 'María José', permisoPanel: true },
+  'equipo@ejemplo.com': {
+    nombre: 'María José',
+    permisoPanel: true,
+    cargo: 'Administradora',
+    permiso: 'admin',
+    desde: '2026-11-03',
+  },
   'farmacia@ejemplo.com': { nombre: 'Farmacia de prueba', permisoPanel: false },
 }
-const CONTRASENA_DE_PRUEBA = 'turnos2026'
+// Se puede cambiar desde "Mi perfil" (solo mientras la página esté abierta)
+let contrasenaDePrueba = 'turnos2026'
 
 /**
  * Devuelve { ok: true, usuario: { email, nombre } } o { ok: false, motivo: 'credenciales' | 'sin-permiso' }.
@@ -23,9 +30,21 @@ export async function iniciarSesion({ email, contrasena }) {
   await esperar(500)
   const limpio = email.trim().toLowerCase()
   const cuenta = cuentasDePrueba[limpio]
-  if (!cuenta || contrasena !== CONTRASENA_DE_PRUEBA) return { ok: false, motivo: 'credenciales' }
+  if (!cuenta || contrasena !== contrasenaDePrueba) return { ok: false, motivo: 'credenciales' }
   if (!cuenta.permisoPanel) return { ok: false, motivo: 'sin-permiso' }
-  return { ok: true, usuario: { email: limpio, nombre: cuenta.nombre } }
+  const { nombre, cargo, permiso, desde } = cuenta
+  return { ok: true, usuario: { email: limpio, nombre, telefono: '', cargo, permiso, desde } }
+}
+
+/**
+ * Cambia la contraseña. Devuelve { ok: true } o { ok: false, motivo: 'actual' } si la actual no coincide.
+ * TODO: POST /api/auth/contrasena
+ */
+export async function cambiarContrasena({ actual, nueva }) {
+  await esperar(500)
+  if (actual !== contrasenaDePrueba) return { ok: false, motivo: 'actual' }
+  contrasenaDePrueba = nueva
+  return { ok: true }
 }
 
 /**
@@ -79,6 +98,27 @@ export function guardarSesion(usuario, recordar) {
     // sin almacenamiento: la sesión dura mientras esté abierta la página
   }
   sesionActual = usuario
+  avisarCambio()
+}
+
+/** Actualiza los datos de la sesión (ej: después de cambiar el nombre en "Mi perfil"). */
+export function actualizarSesion(cambios) {
+  if (!sesionActual) return
+  const nueva = { ...sesionActual, ...cambios }
+  // Prototipo: si cambió el email, la cuenta de prueba pasa a ingresar con el nuevo
+  const cuenta = cuentasDePrueba[sesionActual.email]
+  if (cuenta) {
+    delete cuentasDePrueba[sesionActual.email]
+    cuentasDePrueba[nueva.email] = { ...cuenta, nombre: nueva.nombre }
+  }
+  for (const almacenamiento of [sessionStorage, localStorage]) {
+    try {
+      if (almacenamiento.getItem(CLAVE_SESION)) almacenamiento.setItem(CLAVE_SESION, JSON.stringify(nueva))
+    } catch {
+      // sin almacenamiento: queda solo en memoria
+    }
+  }
+  sesionActual = nueva
   avisarCambio()
 }
 

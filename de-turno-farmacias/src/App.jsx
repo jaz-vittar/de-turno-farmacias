@@ -3,6 +3,7 @@ import { rutas } from './datos/navegacion.js'
 import FarmaciasAdmin from './pages/Admin/FarmaciasAdmin.jsx'
 import ImportarPdf from './pages/Admin/ImportarPdf.jsx'
 import PanelAdmin from './pages/Admin/PanelAdmin.jsx'
+import PerfilAdmin from './pages/Admin/PerfilAdmin.jsx'
 import TurnosAdmin from './pages/Admin/TurnosAdmin.jsx'
 import ElegirZona from './pages/ElegirZona/ElegirZona.jsx'
 import Hoy from './pages/Hoy/Hoy.jsx'
@@ -25,6 +26,7 @@ function App() {
           <Route path={rutas.adminTurnos} element={<TurnosAdmin />} />
           <Route path={rutas.adminFarmacias} element={<FarmaciasAdmin />} />
           <Route path={rutas.adminImportar} element={<ImportarPdf />} />
+          <Route path={rutas.adminPerfil} element={<PerfilAdmin />} />
         </Route>
 
         <Route element={<Plantilla />}>

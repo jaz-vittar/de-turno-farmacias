@@ -30,9 +30,9 @@ export default function PanelAdmin() {
   const turnosProximos = turnos.filter((t) => t.fecha >= hoy).length
 
   const secciones = [
-    { texto: 'Turnos', ruta: rutas.adminTurnos, icono: 'calendario', cantidad: turnosProximos },
-    { texto: 'Farmacias', ruta: rutas.adminFarmacias, icono: 'cruz', cantidad: farmacias.length },
-    { texto: 'Importar PDF', ruta: rutas.adminImportar, icono: 'subir' },
+    { texto: 'Turnos', ruta: rutas.adminTurnos, cantidad: turnosProximos },
+    { texto: 'Farmacias', ruta: rutas.adminFarmacias, cantidad: farmacias.length },
+    { texto: 'Importar PDF', ruta: rutas.adminImportar },
   ]
 
   function salir() {
@@ -54,7 +54,6 @@ export default function PanelAdmin() {
             {secciones.map((seccion) => (
               <li key={seccion.ruta}>
                 <NavLink to={seccion.ruta} className="panel-admin__enlace">
-                  <Icono nombre={seccion.icono} tamano={18} />
                   <span className="panel-admin__enlace-texto">{seccion.texto}</span>
                   {seccion.cantidad != null && (
                     <span className="panel-admin__cantidad" aria-label={`(${seccion.cantidad})`}>
@@ -74,16 +73,16 @@ export default function PanelAdmin() {
             <span className="panel-admin__oculto">(se abre en otra pestaña)</span>
           </a>
 
-          {/* TODO: página "Mi perfil" (cambiar nombre y contraseña) */}
-          <div className="panel-admin__usuario">
+          <NavLink to={rutas.adminPerfil} className="panel-admin__usuario">
             <span className="panel-admin__avatar" aria-hidden="true">
               {iniciales(sesion.nombre)}
             </span>
             <span className="panel-admin__usuario-textos">
               <span className="panel-admin__usuario-nombre">{sesion.nombre}</span>
-              <span className="panel-admin__usuario-email">{sesion.email}</span>
+              <span className="panel-admin__usuario-detalle">Ver mi perfil</span>
             </span>
-          </div>
+            <Icono nombre="chevronDerecha" tamano={18} className="panel-admin__usuario-flecha" />
+          </NavLink>
 
           <button type="button" className="panel-admin__salir" onClick={salir}>
             <Icono nombre="salir" tamano={18} />
