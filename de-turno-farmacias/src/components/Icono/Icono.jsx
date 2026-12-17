@@ -1,0 +1,102 @@
+const trazos = {
+  cruz: <path d="M12 5v14M5 12h14" />,
+  ubicacion: (
+    <>
+      <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" />
+      <circle cx="12" cy="9.5" r="2.5" />
+    </>
+  ),
+  telefono: (
+    <path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />
+  ),
+  whatsapp: (
+    <>
+      <path d="M4 20l1.3-3.9a8 8 0 1 1 3 2.8z" />
+      <path d="M9.2 9.2c.2 2.6 2.9 5.4 5.6 5.6l1-1.3-1.8-.9-.7.8a5 5 0 0 1-2.5-2.5l.8-.7-.9-1.8z" />
+    </>
+  ),
+  reloj: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </>
+  ),
+  direccion: <path d="M3 11l18-8-8 18-2-8z" />,
+  mapa: (
+    <>
+      <path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z" />
+      <path d="M9 4v14M15 6v14" />
+    </>
+  ),
+  calendario: (
+    <>
+      <rect x="3" y="5" width="18" height="16" rx="2" />
+      <path d="M3 10h18M8 3v4M16 3v4" />
+    </>
+  ),
+  buscar: (
+    <>
+      <circle cx="11" cy="11" r="7" />
+      <path d="M20 20l-4-4" />
+    </>
+  ),
+  inicio: <path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z" />,
+  pastilla: (
+    <>
+      <rect x="2.5" y="8.5" width="19" height="7" rx="3.5" transform="rotate(-45 12 12)" />
+      <path d="M8.5 8.5l7 7" />
+    </>
+  ),
+  guardado: <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />,
+  menu: <path d="M4 6h16M4 12h16M4 18h16" />,
+  info: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 11v5M12 8h.01" />
+    </>
+  ),
+  alerta: (
+    <>
+      <path d="M12 3l10 18H2z" />
+      <path d="M12 10v4M12 17h.01" />
+    </>
+  ),
+  check: <path d="M5 12l5 5 9-10" />,
+  cerrar: <path d="M6 6l12 12M18 6L6 18" />,
+  sinConexion: <path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0M12 19h.01M3 3l18 18" />,
+  recargar: (
+    <>
+      <path d="M20 12a8 8 0 1 1-2.3-5.7L20 8" />
+      <path d="M20 3v5h-5" />
+    </>
+  ),
+  subir: <path d="M12 16V4M7 9l5-5 5 5M4 20h16" />,
+  chevronDerecha: <path d="M9 6l6 6-6 6" />,
+  chevronIzquierda: <path d="M15 6l-6 6 6 6" />,
+}
+
+/**
+ * Íconos de línea propios, sin librería. Heredan el color del texto (currentColor).
+ * Si el ícono es decorativo no pases `titulo`; si es lo único que explica algo, pasalo.
+ */
+export default function Icono({ nombre, tamano = 20, titulo, className = '' }) {
+  return (
+    <svg
+      width={tamano}
+      height={tamano}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={`icono ${className}`.trim()}
+      role={titulo ? 'img' : undefined}
+      aria-hidden={titulo ? undefined : true}
+      focusable="false"
+    >
+      {titulo && <title>{titulo}</title>}
+      {trazos[nombre]}
+    </svg>
+  )
+}

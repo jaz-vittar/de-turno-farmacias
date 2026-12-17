@@ -1,0 +1,14 @@
+import './Insignia.css'
+
+/**
+ * Etiqueta chica de estado.
+ * variante: abierta | abre | cerrada | zona | horario | nueva
+ */
+export default function Insignia({ variante = 'zona', children, className = '' }) {
+  return (
+    <span className={`insignia insignia--${variante} ${className}`.trim()}>
+      {variante === 'abierta' && <span className="insignia__punto" aria-hidden="true" />}
+      {children}
+    </span>
+  )
+}

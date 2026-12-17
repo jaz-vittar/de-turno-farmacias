@@ -1,0 +1,99 @@
+.boton {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: var(--alto-boton);
+    padding: 0 20px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-family: var(--font-texto);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.boton:focus-visible {
+    outline: 2px solid var(--tigre);
+    outline-offset: 2px;
+}
+
+.boton:disabled,
+.boton[aria-disabled='true'] {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Variantes */
+.boton--primario {
+    background: var(--verde);
+    color: var(--superficie);
+}
+
+.boton--primario:hover:not(:disabled) {
+    background: var(--verde-oscuro);
+}
+
+.boton--secundario {
+    background: var(--superficie);
+    border-color: var(--borde-input);
+    color: var(--texto);
+}
+
+.boton--secundario:hover:not(:disabled) {
+    border-color: var(--verde);
+    color: var(--verde);
+}
+
+.boton--lima {
+    background: var(--lima);
+    color: var(--verde-oscuro);
+}
+
+.boton--lima:hover:not(:disabled) {
+    background: #A6DC2E;
+}
+
+.boton--fantasma {
+    background: transparent;
+    color: var(--verde);
+}
+
+.boton--fantasma:hover:not(:disabled) {
+    background: var(--exito-bg);
+}
+
+/* Tamaños */
+.boton--chico {
+    min-height: 36px;
+    padding: 0 14px;
+    font-size: 14px;
+}
+
+.boton--solo-icono {
+    padding: 0;
+    width: var(--alto-boton);
+}
+
+.boton--chico.boton--solo-icono {
+    width: 36px;
+}
+
+.boton--bloque {
+    display: flex;
+    width: 100%;
+}
+
+.boton__texto-oculto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}

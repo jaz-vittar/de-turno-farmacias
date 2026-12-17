@@ -1,0 +1,43 @@
+.titular {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.titular__textos {
+    min-width: 0;
+}
+
+.titular__antetitulo {
+    margin: 0 0 8px;
+}
+
+.titular__titulo {
+    margin: 0;
+    line-height: 1.05;
+    color: var(--verde-oscuro);
+}
+
+.titular--nivel-1 .titular__titulo {
+    font-size: clamp(32px, 7vw, 48px);
+}
+
+.titular--nivel-2 .titular__titulo {
+    font-size: clamp(26px, 5vw, 34px);
+}
+
+.titular__descripcion {
+    max-width: 52ch;
+    margin: 10px 0 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--texto-2);
+}
+
+.titular__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}

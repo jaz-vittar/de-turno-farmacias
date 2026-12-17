@@ -1,0 +1,26 @@
+.tarjeta-dato {
+    padding: 16px 18px;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-tarjeta);
+    background: var(--superficie);
+}
+
+.tarjeta-dato__etiqueta {
+    margin: 0;
+}
+
+.tarjeta-dato__valor {
+    margin: 6px 0 0;
+    font-family: var(--font-titulos);
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--verde);
+}
+
+.tarjeta-dato__detalle {
+    margin: 6px 0 0;
+    font-size: 13px;
+    color: var(--texto-2);
+}

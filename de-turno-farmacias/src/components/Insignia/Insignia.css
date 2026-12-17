@@ -1,0 +1,45 @@
+.insignia {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-family: var(--font-texto);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.insignia__punto {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.insignia--abierta,
+.insignia--nueva {
+    background: var(--lima);
+    color: var(--verde-oscuro);
+}
+
+.insignia--abre {
+    background: var(--flor-palida);
+    color: var(--tigre-oscuro);
+}
+
+.insignia--cerrada {
+    background: var(--superficie-2);
+    color: var(--texto-3);
+}
+
+.insignia--zona {
+    background: var(--info-bg);
+    color: var(--info);
+}
+
+.insignia--horario {
+    background: var(--exito-bg);
+    color: var(--exito);
+}

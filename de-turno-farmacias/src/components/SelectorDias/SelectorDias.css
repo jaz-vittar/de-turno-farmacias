@@ -1,0 +1,72 @@
+.selector-dias {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 3px;
+    margin: -3px;
+}
+
+.selector-dias::-webkit-scrollbar {
+    display: none;
+}
+
+.selector-dias__dia {
+    flex: 1 0 64px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 8px;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    background: var(--superficie);
+    color: var(--texto);
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s;
+}
+
+.selector-dias__dia:hover {
+    border-color: var(--borde-input);
+}
+
+.selector-dias__dia:focus-visible {
+    outline: 2px solid var(--tigre);
+    outline-offset: 2px;
+}
+
+.selector-dias__semana {
+    font-family: var(--font-etiquetas);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--texto-3);
+}
+
+.selector-dias__numero {
+    font-family: var(--font-titulos);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.selector-dias__nota {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--tigre-texto);
+}
+
+.selector-dias__dia--activo,
+.selector-dias__dia--activo:hover {
+    background: var(--verde);
+    border-color: var(--verde);
+    color: var(--superficie);
+}
+
+.selector-dias__dia--activo .selector-dias__semana {
+    color: var(--lima);
+}
+
+.selector-dias__dia--activo .selector-dias__nota {
+    color: var(--flor-palida);
+}

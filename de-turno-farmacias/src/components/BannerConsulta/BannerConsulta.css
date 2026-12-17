@@ -1,0 +1,65 @@
+.banner-consulta {
+    display: grid;
+    gap: 24px;
+    padding: 28px 22px;
+    border-radius: var(--radio-tarjeta);
+    background: var(--verde);
+    color: var(--superficie);
+}
+
+.banner-consulta__titulo {
+    margin: 14px 0 0;
+    font-size: clamp(28px, 6vw, 38px);
+    line-height: 1.05;
+}
+
+.banner-consulta__titulo em {
+    color: var(--lima);
+}
+
+.banner-consulta__descripcion {
+    max-width: 44ch;
+    margin: 12px 0 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #DDE8DA;
+}
+
+.banner-consulta__formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-self: center;
+}
+
+.banner-consulta .campo__etiqueta {
+    color: var(--superficie);
+}
+
+.banner-consulta .campo__control {
+    border-color: transparent;
+}
+
+.banner-consulta .campo__control:focus {
+    border-color: var(--lima);
+    box-shadow: 0 0 0 3px rgb(184 239 63 / 0.35);
+}
+
+.banner-consulta .boton:focus-visible {
+    outline-color: var(--lima);
+}
+
+.banner-consulta__legal {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #C9D8C6;
+}
+
+@media (min-width: 768px) {
+    .banner-consulta {
+        grid-template-columns: 1.1fr 1fr;
+        gap: 40px;
+        padding: 40px;
+    }
+}

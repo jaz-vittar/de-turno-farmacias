@@ -1,0 +1,127 @@
+.tabla-turnos {
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-tarjeta);
+    background: var(--superficie);
+    overflow: hidden;
+}
+
+.tabla-turnos table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.tabla-turnos th {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--borde);
+    background: var(--superficie-2);
+    font-family: var(--font-etiquetas);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    text-align: left;
+    text-transform: uppercase;
+    color: var(--texto-3);
+}
+
+.tabla-turnos td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--borde);
+    color: var(--texto-2);
+    vertical-align: middle;
+}
+
+.tabla-turnos tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.tabla-turnos__farmacia {
+    font-weight: 600;
+    color: var(--texto) !important;
+}
+
+.tabla-turnos__fecha {
+    white-space: nowrap;
+}
+
+.tabla-turnos__acciones {
+    text-align: right;
+}
+
+.tabla-turnos__oculto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.tabla-turnos__vacio {
+    margin: 0;
+    padding: 24px;
+    border: 1px dashed var(--borde-input);
+    border-radius: var(--radio-tarjeta);
+    text-align: center;
+    color: var(--texto-3);
+}
+
+/* Celular: cada fila es una tarjeta */
+@media (max-width: 767px) {
+    .tabla-turnos {
+        border: none;
+        background: none;
+        overflow: visible;
+    }
+
+    .tabla-turnos thead {
+        display: none;
+    }
+
+    .tabla-turnos table,
+    .tabla-turnos tbody,
+    .tabla-turnos tr,
+    .tabla-turnos td {
+        display: block;
+    }
+
+    .tabla-turnos tr {
+        margin-bottom: 10px;
+        padding: 12px 14px;
+        border: 1px solid var(--borde);
+        border-radius: var(--radio);
+        background: var(--superficie);
+    }
+
+    .tabla-turnos td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 5px 0;
+        border: none;
+        text-align: right;
+    }
+
+    .tabla-turnos td[data-etiqueta]::before {
+        content: attr(data-etiqueta);
+        font-family: var(--font-etiquetas);
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--texto-3);
+    }
+
+    .tabla-turnos__farmacia {
+        font-family: var(--font-titulos);
+        font-size: 17px;
+    }
+
+    .tabla-turnos__farmacia::before {
+        display: none;
+    }
+
+    .tabla-turnos__acciones {
+        justify-content: flex-end !important;
+    }
+}

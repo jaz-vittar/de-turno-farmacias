@@ -1,0 +1,67 @@
+.interruptor {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--texto-2);
+    cursor: pointer;
+    user-select: none;
+}
+
+.interruptor__input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.interruptor__pista {
+    position: relative;
+    flex-shrink: 0;
+    width: 44px;
+    height: 26px;
+    border-radius: 999px;
+    background: var(--borde-input);
+    transition: background-color 0.2s;
+}
+
+.interruptor__perilla {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--superficie);
+    box-shadow: 0 1px 2px rgb(31 42 34 / 0.25);
+    transition: transform 0.2s;
+}
+
+.interruptor__input:checked + .interruptor__pista {
+    background: var(--verde);
+}
+
+.interruptor__input:checked + .interruptor__pista .interruptor__perilla {
+    transform: translateX(18px);
+}
+
+.interruptor__input:focus-visible + .interruptor__pista {
+    outline: 2px solid var(--tigre);
+    outline-offset: 2px;
+}
+
+.interruptor__input:disabled + .interruptor__pista {
+    opacity: 0.5;
+}
+
+.interruptor:has(.interruptor__input:disabled) {
+    cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .interruptor__pista,
+    .interruptor__perilla {
+        transition: none;
+    }
+}

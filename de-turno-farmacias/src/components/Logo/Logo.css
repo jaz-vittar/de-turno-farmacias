@@ -1,0 +1,50 @@
+.logo {
+    --logo-tamano: 36px;
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--logo-tamano) * 0.28);
+    color: var(--verde);
+    text-decoration: none;
+}
+
+.logo__isotipo {
+    flex-shrink: 0;
+    display: block;
+}
+
+.logo__texto {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+}
+
+.logo__marca {
+    font-family: var(--font-titulos);
+    font-weight: 600;
+    font-size: calc(var(--logo-tamano) * 0.62);
+    letter-spacing: -0.02em;
+}
+
+.logo__marca em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--tigre-texto);
+}
+
+.logo__lugar {
+    margin-top: 3px;
+    font-family: var(--font-etiquetas);
+    font-size: calc(var(--logo-tamano) * 0.24);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--texto-3);
+}
+
+.logo--sobre-oscuro,
+.logo--sobre-oscuro .logo__lugar {
+    color: var(--superficie);
+}
+
+.logo--sobre-oscuro .logo__marca em {
+    color: var(--lima);
+}

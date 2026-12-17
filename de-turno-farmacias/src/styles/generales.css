@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Tenor+Sans&display=swap');
+
+:root {
+    /* Marca */
+    --verde: #296135;
+    /* Retrogreen: botones principales, logo */
+    --verde-oscuro: #1E4A28;
+    /* texto sobre lima, hover */
+    --tigre: #DA653B;
+    /* acento: íconos, pines seleccionados, títulos grandes */
+    --tigre-texto: #C2552E;
+    /* tigre para palabras en cursiva */
+    --tigre-oscuro: #9A4322;
+    /* texto de avisos y errores */
+    --lima: #B8EF3F;
+    /* "Abierta ahora", etiquetas nuevas */
+    --flor-palida: #F5E7D7;
+    /* fondo de avisos y "Abre 20:00" */
+    --ceniza: #A2B9B8;
+    /* Ashgray: mapa, detalles */
+
+    /* Neutros */
+    --fondo: #F6F5EC;
+    /* fondo general (Powder) */
+    --superficie: #FFFEF8;
+    /* tarjetas e inputs */
+    --superficie-2: #EFEEE2;
+    /* bloques suaves, pie de página */
+    --borde: #E6E4D6;
+    /* bordes de tarjetas */
+    --borde-input: #D6D4C4;
+    /* bordes de inputs y botones secundarios */
+    --texto: #1F2A22;
+    /* texto principal */
+    --texto-2: #4A554D;
+    /* texto secundario */
+    --texto-3: #566B6A;
+    /* etiquetas y textos chicos */
+
+    /* Estados (fondo / texto) */
+    --exito-bg: #E3EEDD;
+    --exito: #1E4A28;
+    --error-bg: #F5E7D7;
+    --error: #9A4322;
+    --info-bg: #E2EAE9;
+    --info: #2F4342;
+    --atencion-bg: #F1EBCF;
+    --atencion: #5E4B0E;
+
+    /* Tipografías */
+    --font-titulos: 'Fraunces', Georgia, serif;
+    /* títulos; cursiva para la palabra clave */
+    --font-texto: 'DM Sans', system-ui, sans-serif;
+    /* texto y botones */
+    --font-etiquetas: 'Tenor Sans', 'DM Sans', sans-serif;
+    /* fechas y etiquetas en mayúsculas */
+
+    /* Formas */
+    --radio-chico: 12px;
+    --radio: 16px;
+    --radio-tarjeta: 22px;
+    --alto-boton: 44px;
+}
+
+body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: var(--font-texto);
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-titulos);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+h1 em,
+h2 em,
+h3 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--tigre-texto);
+}
+
+.etiqueta {
+    font-family: var(--font-etiquetas);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--texto-3);
+}
