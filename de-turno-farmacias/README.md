@@ -1,19 +1,104 @@
-# React + Vite
+# de turno · Farmacias de turno en Tucumán
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Sitio para saber qué farmacia está de turno hoy en San Miguel de Tucumán, Yerba Buena, Tafí Viejo y Banda del
+Río Salí: cuáles están abiertas ahora, cuál queda más cerca, el mapa, el calendario de los próximos días y una
+consulta de medicamentos (prueba piloto). Incluye un panel para que el equipo cargue turnos y farmacias.
 
-Currently, two official plugins are available:
+> **Estado:** el front está completo y funciona con **datos de prueba** (no hay backend todavía). Lo que el front
+> espera del backend está en [`docs/API.md`](docs/API.md).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Cómo correrlo
 
-## React Compiler
+Necesitás Node 20.19 o más nuevo.
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+```bash
+npm install
+npm run dev        # sitio en http://localhost:5173
+```
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+| Comando | Para qué |
+|---|---|
+| `npm run dev` | Servidor de desarrollo con recarga al guardar. |
+| `npm run build` | Arma el sitio para publicar en `dist/`. |
+| `npm run preview` | Sirve `dist/` para probar lo armado. |
+| `npm run lint` | Revisa el código con ESLint. |
 
-## Expanding the ESLint configuration
+## Variables de entorno
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Copiá `.env.example` como **`.env.local`** y completá lo que haga falta. `.env.local` no se sube a git: las
+claves nunca van en el repositorio. Todas son opcionales.
+
+| Variable | Para qué |
+|---|---|
+| `VITE_GOOGLE_MAPS_KEY` | Clave de la Maps JavaScript API. Sin clave, el mapa usa OpenStreetMap. Restringila a los dominios del sitio. |
+| `VITE_GOOGLE_MAPS_MAP_ID` | Map ID de Google. Si falta, se usa `DEMO_MAP_ID`. |
+| `VITE_SITE_URL` | Dirección pública del sitio (ej: `https://deturno.com.ar`), para la imagen al compartir el link. En Vercel no hace falta. |
+
+En Vercel se cargan en *Settings › Environment Variables*.
+
+## Panel de administración
+
+Entrá a [`/admin`](http://localhost:5173/admin) (también hay un link en el pie de página).
+
+| Email | Contraseña | Qué pasa |
+|---|---|---|
+| `equipo@ejemplo.com` | `turnos2026` | Entra al panel con permiso de administración. |
+| `farmacia@ejemplo.com` | `turnos2026` | No entra: muestra el aviso de que la cuenta no tiene permiso. |
+
+Desde el panel se pueden cargar y quitar turnos, agregar y editar farmacias, importar el cronograma en PDF
+(simulado) y editar el perfil y el equipo. Los cambios se ven enseguida en el sitio, pero **se pierden al
+recargar la página**: viven en memoria hasta que esté el backend.
+
+Estas cuentas son solo del prototipo y están escritas en `src/servicios/auth.js`. **Hay que borrarlas al
+conectar el backend.**
+
+## Para el backend
+
+- [`docs/API.md`](docs/API.md): datos, pedidos, respuestas y errores que espera el front, y qué queda por decidir.
+- [`docs/datos-ejemplo/`](docs/datos-ejemplo/): farmacias, turnos, zonas, feriados y cuentas de prueba en JSON,
+  con la misma forma que la API, para cargar en la base.
+
+Conectar el backend es cambiar los archivos de `src/servicios/`: cada función tiene un `TODO` con el pedido real.
+Las pantallas no se tocan.
+
+## Páginas
+
+| Ruta | Página |
+|---|---|
+| `/` | Turnos de hoy: abiertas ahora, más cercanas, mapa y calendario |
+| `/mapa` · `/calendario` | Mapa y calendario a pantalla completa |
+| `/consultar` | Consultar un medicamento (prueba piloto) |
+| `/elegir-zona` | Elegir zona cuando no hay permiso de ubicación |
+| `/mas` | Más: contacto, sumar una farmacia, sobre el proyecto, legales, instalar la app |
+| `/admin` · `/admin/recuperar` | Ingreso y recuperar acceso |
+| `/admin/turnos` · `/admin/farmacias` · `/admin/importar` · `/admin/perfil` | Panel |
+
+Cualquier otra dirección muestra la página 404.
+
+## Carpetas
+
+```
+src/
+├── components/   Piezas reutilizables (cada una con su .jsx y .css)
+├── pages/        Una carpeta por página
+├── servicios/    Pedidos al backend (hoy simulados con datos de prueba)
+├── datos/        Datos fijos: zonas, feriados, lugares, rutas, marca y los de ejemplo
+├── hooks/        Lógica compartida (hora actual, ubicación, guardadas, conexión, sesión…)
+├── utils/        Cálculos: si está abierta, distancias, fechas
+└── styles/       generales.css: colores, tipografías y estilos base
+public/           Íconos, manifest (app instalable) e imagen para compartir
+docs/             Documentación para el backend y datos de ejemplo
+```
+
+## Tecnologías
+
+React 19, Vite, React Router, Leaflet (OpenStreetMap) o Google Maps, CSS propio con variables. Tipografías
+League Spartan y Amaranth.
+
+## Publicar
+
+El proyecto está listo para **Vercel**: `vercel.json` manda todas las rutas a `index.html` para que funcionen al
+recargar. Comando de build `npm run build`, carpeta de salida `dist`.
+
+Si la API se sirve desde el mismo dominio (recomendado, ver `docs/API.md`), el rewrite de `/api/*` tiene que ir
+**antes** del que manda todo a `index.html`.

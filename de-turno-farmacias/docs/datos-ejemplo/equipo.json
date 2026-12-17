@@ -1,0 +1,35 @@
+[
+  {
+    "email": "equipo@ejemplo.com",
+    "nombre": "María José",
+    "telefono": "",
+    "cargo": "Administradora",
+    "permiso": "admin",
+    "estado": "activo",
+    "desde": "2026-11-03",
+    "contrasena": "turnos2026",
+    "puedeEntrarAlPanel": true
+  },
+  {
+    "email": "carga@ejemplo.com",
+    "nombre": "Persona de carga",
+    "telefono": "",
+    "cargo": "Carga de turnos",
+    "permiso": "carga",
+    "estado": "activo",
+    "desde": "2026-11-10",
+    "contrasena": "turnos2026",
+    "puedeEntrarAlPanel": true
+  },
+  {
+    "email": "farmacia@ejemplo.com",
+    "nombre": "Farmacia de prueba",
+    "telefono": "",
+    "cargo": "",
+    "permiso": "farmacia",
+    "estado": "activo",
+    "desde": "2026-11-15",
+    "contrasena": "turnos2026",
+    "puedeEntrarAlPanel": false
+  }
+]

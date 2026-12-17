@@ -1,0 +1,611 @@
+[
+  {
+    "id": "mate-de-luna-2026-12-16",
+    "farmaciaId": "mate-de-luna",
+    "fecha": "2026-12-16",
+    "desde": "20:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "parque-2026-12-16",
+    "farmaciaId": "parque",
+    "fecha": "2026-12-16",
+    "desde": "08:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "aconquija-2026-12-16",
+    "farmaciaId": "aconquija",
+    "fecha": "2026-12-16",
+    "desde": "08:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "san-javier-2026-12-16",
+    "farmaciaId": "san-javier",
+    "fecha": "2026-12-16",
+    "desde": "20:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "la-banda-2026-12-16",
+    "farmaciaId": "la-banda",
+    "fecha": "2026-12-16",
+    "desde": "08:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "plaza-2026-12-17",
+    "farmaciaId": "plaza",
+    "fecha": "2026-12-17",
+    "desde": "08:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "mate-de-luna-2026-12-17",
+    "farmaciaId": "mate-de-luna",
+    "fecha": "2026-12-17",
+    "desde": "20:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "parque-2026-12-17",
+    "farmaciaId": "parque",
+    "fecha": "2026-12-17",
+    "desde": "08:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "norte-2026-12-17",
+    "farmaciaId": "norte",
+    "fecha": "2026-12-17",
+    "desde": "08:00",
+    "hasta": "13:00"
+  },
+  {
+    "id": "aconquija-2026-12-17",
+    "farmaciaId": "aconquija",
+    "fecha": "2026-12-17",
+    "desde": "08:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "san-javier-2026-12-17",
+    "farmaciaId": "san-javier",
+    "fecha": "2026-12-17",
+    "desde": "20:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "tafi-2026-12-17",
+    "farmaciaId": "tafi",
+    "fecha": "2026-12-17",
+    "desde": "08:00",
+    "hasta": "13:00"
+  },
+  {
+    "id": "la-banda-2026-12-17",
+    "farmaciaId": "la-banda",
+    "fecha": "2026-12-17",
+    "desde": "08:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "plaza-2026-12-18",
+    "farmaciaId": "plaza",
+    "fecha": "2026-12-18",
+    "desde": "08:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "parque-2026-12-18",
+    "farmaciaId": "parque",
+    "fecha": "2026-12-18",
+    "desde": "08:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "norte-2026-12-18",
+    "farmaciaId": "norte",
+    "fecha": "2026-12-18",
+    "desde": "08:00",
+    "hasta": "13:00"
+  },
+  {
+    "id": "san-javier-2026-12-18",
+    "farmaciaId": "san-javier",
+    "fecha": "2026-12-18",
+    "desde": "20:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "tafi-2026-12-18",
+    "farmaciaId": "tafi",
+    "fecha": "2026-12-18",
+    "desde": "08:00",
+    "hasta": "13:00"
+  },
+  {
+    "id": "mate-de-luna-2026-12-19",
+    "farmaciaId": "mate-de-luna",
+    "fecha": "2026-12-19",
+    "desde": "20:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "parque-2026-12-19",
+    "farmaciaId": "parque",
+    "fecha": "2026-12-19",
+    "desde": "08:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "aconquija-2026-12-19",
+    "farmaciaId": "aconquija",
+    "fecha": "2026-12-19",
+    "desde": "08:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "san-javier-2026-12-19",
+    "farmaciaId": "san-javier",
+    "fecha": "2026-12-19",
+    "desde": "20:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "la-banda-2026-12-19",
+    "farmaciaId": "la-banda",
+    "fecha": "2026-12-19",
+    "desde": "08:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "plaza-2026-12-20",
+    "farmaciaId": "plaza",
+    "fecha": "2026-12-20",
+    "desde": "08:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "mate-de-luna-2026-12-20",
+    "farmaciaId": "mate-de-luna",
+    "fecha": "2026-12-20",
+    "desde": "20:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "norte-2026-12-20",
+    "farmaciaId": "norte",
+    "fecha": "2026-12-20",
+    "desde": "08:00",
+    "hasta": "13:00"
+  },
+  {
+    "id": "aconquija-2026-12-20",
+    "farmaciaId": "aconquija",
+    "fecha": "2026-12-20",
+    "desde": "08:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "tafi-2026-12-20",
+    "farmaciaId": "tafi",
+    "fecha": "2026-12-20",
+    "desde": "08:00",
+    "hasta": "13:00"
+  },
+  {
+    "id": "la-banda-2026-12-20",
+    "farmaciaId": "la-banda",
+    "fecha": "2026-12-20",
+    "desde": "08:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "plaza-2026-12-21",
+    "farmaciaId": "plaza",
+    "fecha": "2026-12-21",
+    "desde": "08:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "parque-2026-12-21",
+    "farmaciaId": "parque",
+    "fecha": "2026-12-21",
+    "desde": "08:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "norte-2026-12-21",
+    "farmaciaId": "norte",
+    "fecha": "2026-12-21",
+    "desde": "08:00",
+    "hasta": "13:00"
+  },
+  {
+    "id": "san-javier-2026-12-21",
+    "farmaciaId": "san-javier",
+    "fecha": "2026-12-21",
+    "desde": "20:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "tafi-2026-12-21",
+    "farmaciaId": "tafi",
+    "fecha": "2026-12-21",
+    "desde": "08:00",
+    "hasta": "13:00"
+  },
+  {
+    "id": "mate-de-luna-2026-12-22",
+    "farmaciaId": "mate-de-luna",
+    "fecha": "2026-12-22",
+    "desde": "20:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "parque-2026-12-22",
+    "farmaciaId": "parque",
+    "fecha": "2026-12-22",
+    "desde": "08:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "aconquija-2026-12-22",
+    "farmaciaId": "aconquija",
+    "fecha": "2026-12-22",
+    "desde": "08:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "san-javier-2026-12-22",
+    "farmaciaId": "san-javier",
+    "fecha": "2026-12-22",
+    "desde": "20:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "la-banda-2026-12-22",
+    "farmaciaId": "la-banda",
+    "fecha": "2026-12-22",
+    "desde": "08:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "plaza-2026-12-23",
+    "farmaciaId": "plaza",
+    "fecha": "2026-12-23",
+    "desde": "08:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "mate-de-luna-2026-12-23",
+    "farmaciaId": "mate-de-luna",
+    "fecha": "2026-12-23",
+    "desde": "20:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "norte-2026-12-23",
+    "farmaciaId": "norte",
+    "fecha": "2026-12-23",
+    "desde": "08:00",
+    "hasta": "13:00"
+  },
+  {
+    "id": "aconquija-2026-12-23",
+    "farmaciaId": "aconquija",
+    "fecha": "2026-12-23",
+    "desde": "08:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "tafi-2026-12-23",
+    "farmaciaId": "tafi",
+    "fecha": "2026-12-23",
+    "desde": "08:00",
+    "hasta": "13:00"
+  },
+  {
+    "id": "la-banda-2026-12-23",
+    "farmaciaId": "la-banda",
+    "fecha": "2026-12-23",
+    "desde": "08:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "plaza-2026-12-24",
+    "farmaciaId": "plaza",
+    "fecha": "2026-12-24",
+    "desde": "08:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "parque-2026-12-24",
+    "farmaciaId": "parque",
+    "fecha": "2026-12-24",
+    "desde": "08:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "norte-2026-12-24",
+    "farmaciaId": "norte",
+    "fecha": "2026-12-24",
+    "desde": "08:00",
+    "hasta": "13:00"
+  },
+  {
+    "id": "san-javier-2026-12-24",
+    "farmaciaId": "san-javier",
+    "fecha": "2026-12-24",
+    "desde": "20:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "tafi-2026-12-24",
+    "farmaciaId": "tafi",
+    "fecha": "2026-12-24",
+    "desde": "08:00",
+    "hasta": "13:00"
+  },
+  {
+    "id": "mate-de-luna-2026-12-25",
+    "farmaciaId": "mate-de-luna",
+    "fecha": "2026-12-25",
+    "desde": "20:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "parque-2026-12-25",
+    "farmaciaId": "parque",
+    "fecha": "2026-12-25",
+    "desde": "08:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "aconquija-2026-12-25",
+    "farmaciaId": "aconquija",
+    "fecha": "2026-12-25",
+    "desde": "08:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "san-javier-2026-12-25",
+    "farmaciaId": "san-javier",
+    "fecha": "2026-12-25",
+    "desde": "20:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "la-banda-2026-12-25",
+    "farmaciaId": "la-banda",
+    "fecha": "2026-12-25",
+    "desde": "08:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "plaza-2026-12-26",
+    "farmaciaId": "plaza",
+    "fecha": "2026-12-26",
+    "desde": "08:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "mate-de-luna-2026-12-26",
+    "farmaciaId": "mate-de-luna",
+    "fecha": "2026-12-26",
+    "desde": "20:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "norte-2026-12-26",
+    "farmaciaId": "norte",
+    "fecha": "2026-12-26",
+    "desde": "08:00",
+    "hasta": "13:00"
+  },
+  {
+    "id": "aconquija-2026-12-26",
+    "farmaciaId": "aconquija",
+    "fecha": "2026-12-26",
+    "desde": "08:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "tafi-2026-12-26",
+    "farmaciaId": "tafi",
+    "fecha": "2026-12-26",
+    "desde": "08:00",
+    "hasta": "13:00"
+  },
+  {
+    "id": "la-banda-2026-12-26",
+    "farmaciaId": "la-banda",
+    "fecha": "2026-12-26",
+    "desde": "08:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "plaza-2026-12-27",
+    "farmaciaId": "plaza",
+    "fecha": "2026-12-27",
+    "desde": "08:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "parque-2026-12-27",
+    "farmaciaId": "parque",
+    "fecha": "2026-12-27",
+    "desde": "08:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "norte-2026-12-27",
+    "farmaciaId": "norte",
+    "fecha": "2026-12-27",
+    "desde": "08:00",
+    "hasta": "13:00"
+  },
+  {
+    "id": "san-javier-2026-12-27",
+    "farmaciaId": "san-javier",
+    "fecha": "2026-12-27",
+    "desde": "20:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "tafi-2026-12-27",
+    "farmaciaId": "tafi",
+    "fecha": "2026-12-27",
+    "desde": "08:00",
+    "hasta": "13:00"
+  },
+  {
+    "id": "mate-de-luna-2026-12-28",
+    "farmaciaId": "mate-de-luna",
+    "fecha": "2026-12-28",
+    "desde": "20:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "parque-2026-12-28",
+    "farmaciaId": "parque",
+    "fecha": "2026-12-28",
+    "desde": "08:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "aconquija-2026-12-28",
+    "farmaciaId": "aconquija",
+    "fecha": "2026-12-28",
+    "desde": "08:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "san-javier-2026-12-28",
+    "farmaciaId": "san-javier",
+    "fecha": "2026-12-28",
+    "desde": "20:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "la-banda-2026-12-28",
+    "farmaciaId": "la-banda",
+    "fecha": "2026-12-28",
+    "desde": "08:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "plaza-2026-12-29",
+    "farmaciaId": "plaza",
+    "fecha": "2026-12-29",
+    "desde": "08:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "mate-de-luna-2026-12-29",
+    "farmaciaId": "mate-de-luna",
+    "fecha": "2026-12-29",
+    "desde": "20:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "norte-2026-12-29",
+    "farmaciaId": "norte",
+    "fecha": "2026-12-29",
+    "desde": "08:00",
+    "hasta": "13:00"
+  },
+  {
+    "id": "aconquija-2026-12-29",
+    "farmaciaId": "aconquija",
+    "fecha": "2026-12-29",
+    "desde": "08:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "tafi-2026-12-29",
+    "farmaciaId": "tafi",
+    "fecha": "2026-12-29",
+    "desde": "08:00",
+    "hasta": "13:00"
+  },
+  {
+    "id": "la-banda-2026-12-29",
+    "farmaciaId": "la-banda",
+    "fecha": "2026-12-29",
+    "desde": "08:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "plaza-2026-12-30",
+    "farmaciaId": "plaza",
+    "fecha": "2026-12-30",
+    "desde": "08:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "parque-2026-12-30",
+    "farmaciaId": "parque",
+    "fecha": "2026-12-30",
+    "desde": "08:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "norte-2026-12-30",
+    "farmaciaId": "norte",
+    "fecha": "2026-12-30",
+    "desde": "08:00",
+    "hasta": "13:00"
+  },
+  {
+    "id": "san-javier-2026-12-30",
+    "farmaciaId": "san-javier",
+    "fecha": "2026-12-30",
+    "desde": "20:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "tafi-2026-12-30",
+    "farmaciaId": "tafi",
+    "fecha": "2026-12-30",
+    "desde": "08:00",
+    "hasta": "13:00"
+  },
+  {
+    "id": "mate-de-luna-2026-12-31",
+    "farmaciaId": "mate-de-luna",
+    "fecha": "2026-12-31",
+    "desde": "20:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "parque-2026-12-31",
+    "farmaciaId": "parque",
+    "fecha": "2026-12-31",
+    "desde": "08:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "aconquija-2026-12-31",
+    "farmaciaId": "aconquija",
+    "fecha": "2026-12-31",
+    "desde": "08:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "san-javier-2026-12-31",
+    "farmaciaId": "san-javier",
+    "fecha": "2026-12-31",
+    "desde": "20:00",
+    "hasta": "08:00"
+  },
+  {
+    "id": "la-banda-2026-12-31",
+    "farmaciaId": "la-banda",
+    "fecha": "2026-12-31",
+    "desde": "08:00",
+    "hasta": "08:00"
+  }
+]
