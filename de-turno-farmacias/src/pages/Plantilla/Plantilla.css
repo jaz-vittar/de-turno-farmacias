@@ -30,3 +30,8 @@
         display: none;
     }
 }
+
+/* Lugar que ocupa una página mientras se descarga (así el pie no salta hacia arriba) */
+.plantilla__cargando {
+    min-height: 70vh;
+}

@@ -1,0 +1,26 @@
+/* Fuera de la pantalla hasta que recibe el foco con Tab */
+.saltar-contenido {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 1000;
+    padding: 12px 18px;
+    border-radius: var(--radio-chico);
+    background: var(--verde);
+    color: var(--superficie);
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    transform: translateY(-200%);
+}
+
+.saltar-contenido:focus {
+    transform: none;
+    outline: 3px solid var(--lima);
+    outline-offset: 2px;
+}
+
+/* El contenido principal recibe el foco al saltar, sin dibujar un borde alrededor de toda la página */
+#contenido:focus {
+    outline: none;
+}

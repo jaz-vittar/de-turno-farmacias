@@ -1,6 +1,10 @@
+import { lazy, Suspense } from 'react'
 import { hayGoogleMaps } from '../../utils/googleMaps.js'
-import MapaGoogle from './MapaGoogle.jsx'
-import MapaLeaflet from './MapaLeaflet.jsx'
+import './MapaFarmacias.css'
+
+// El mapa es lo más pesado del sitio: se descarga recién cuando hay que mostrarlo
+const MapaGoogle = lazy(() => import('./MapaGoogle.jsx'))
+const MapaLeaflet = lazy(() => import('./MapaLeaflet.jsx'))
 
 /**
  * Mapa de farmacias. Con clave de Google Maps (VITE_GOOGLE_MAPS_KEY en .env.local) usa Google,
@@ -12,5 +16,17 @@ import MapaLeaflet from './MapaLeaflet.jsx'
  * gestos / posicionZoom: solo Google (ver MapaGoogle)
  */
 export default function MapaFarmacias(props) {
-  return hayGoogleMaps ? <MapaGoogle {...props} /> : <MapaLeaflet {...props} />
+  const Mapa = hayGoogleMaps ? MapaGoogle : MapaLeaflet
+
+  return (
+    <Suspense
+      fallback={
+        <div className={`mapa-farmacias mapa-farmacias--cargando ${props.className ?? ''}`.trim()} aria-busy="true">
+          <span className="mapa-farmacias__aviso-carga">Cargando el mapa…</span>
+        </div>
+      }
+    >
+      <Mapa {...props} />
+    </Suspense>
+  )
 }

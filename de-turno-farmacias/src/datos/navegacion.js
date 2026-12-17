@@ -21,7 +21,6 @@ export const rutas = {
   adminFarmacias: '/admin/farmacias',
   adminImportar: '/admin/importar',
   adminPerfil: '/admin/perfil',
-  muestrario: '/muestrario', // TEMPORAL
   // No son páginas: abren una ventana encima de la página actual
   guardadas: '?guardadas=1',
   sumarFarmacia: '?sumar=1',

@@ -6,6 +6,7 @@ import useAhora from '../../hooks/useAhora.js'
 import useGuardadas from '../../hooks/useGuardadas.js'
 import usePaginacion from '../../hooks/usePaginacion.js'
 import useTurnos from '../../hooks/useTurnos.js'
+import { pedirInstalacion } from '../../servicios/instalacion.js'
 import { resumirGuardadas } from '../../utils/guardadas.js'
 import './Mas.css'
 
@@ -27,7 +28,10 @@ export default function Mas() {
     return () => clearTimeout(temporizador)
   }, [aviso])
 
-  function instalar() {
+  async function instalar() {
+    const resultado = await pedirInstalacion()
+    if (resultado === 'instalada') return setAviso('¡Listo! Ya tenés de turno en tu pantalla de inicio.')
+    if (resultado === 'cancelada') return
     setAviso(
       esIphone()
         ? 'En tu iPhone: botón Compartir › “Agregar a inicio”.'

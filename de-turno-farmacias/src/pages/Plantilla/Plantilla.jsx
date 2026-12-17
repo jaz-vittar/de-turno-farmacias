@@ -1,6 +1,6 @@
-import { useEffect } from 'react'
+import { Suspense, useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router'
-import { BarraConexion, Encabezado, NavInferior, PiePagina, SelectorLugar } from '../../components'
+import { BarraConexion, Encabezado, NavInferior, PiePagina, SaltarContenido, SelectorLugar } from '../../components'
 import { lugares, MI_UBICACION } from '../../datos/lugares.js'
 import { accionEncabezado, columnasPie, enlacesEncabezado, itemsNavInferior, rutas } from '../../datos/navegacion.js'
 import useEnLinea from '../../hooks/useEnLinea.js'
@@ -30,6 +30,7 @@ export default function Plantilla() {
 
   return (
     <div className="plantilla">
+      <SaltarContenido />
       {!enLinea && <BarraConexion />}
       <Encabezado
         enlaces={enlacesEncabezado}
@@ -45,8 +46,10 @@ export default function Plantilla() {
           />
         }
       />
-      <main className="plantilla__principal">
-        <Outlet />
+      <main id="contenido" tabIndex={-1} className="plantilla__principal">
+        <Suspense fallback={<div className="plantilla__cargando" aria-busy="true" />}>
+          <Outlet />
+        </Suspense>
       </main>
       <PiePagina
         columnas={columnasPie}

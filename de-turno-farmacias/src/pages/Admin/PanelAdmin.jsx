@@ -1,6 +1,6 @@
-import { useEffect } from 'react'
+import { Suspense, useEffect } from 'react'
 import { Link, Navigate, NavLink, Outlet, useLocation, useNavigate } from 'react-router'
-import { Icono, Logo, NavInferior } from '../../components'
+import { Icono, Logo, NavInferior, SaltarContenido } from '../../components'
 import { rutas } from '../../datos/navegacion.js'
 import useAlmacen from '../../hooks/useAlmacen.js'
 import useSesion from '../../hooks/useSesion.js'
@@ -44,6 +44,7 @@ export default function PanelAdmin() {
   return (
     <div className="panel-admin">
       <meta name="robots" content="noindex" />
+      <SaltarContenido />
 
       <aside className="panel-admin__lateral">
         <Link to={rutas.adminTurnos} className="panel-admin__logo" aria-label="de turno, administración: ir a turnos">
@@ -104,8 +105,10 @@ export default function PanelAdmin() {
         </a>
       </header>
 
-      <main className="panel-admin__principal">
-        <Outlet />
+      <main id="contenido" tabIndex={-1} className="panel-admin__principal">
+        <Suspense fallback={null}>
+          <Outlet />
+        </Suspense>
       </main>
 
       {/* Celular: pestañas abajo, como en el sitio público */}

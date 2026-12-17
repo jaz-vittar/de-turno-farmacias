@@ -12,7 +12,7 @@ function estaActiva(pathname, ruta) {
 /**
  * Barra de navegación de abajo, solo en celular.
  * items: [{ etiqueta, icono, ruta }]  (el activo se marca solo según la URL, incluidas sus páginas internas)
- * fija: false para mostrarla en el lugar (útil en el muestrario)
+ * fija: false para mostrarla en el lugar, sin fijarla abajo de la pantalla
  */
 export default function NavInferior({ items, fija = true, className = '' }) {
   const { pathname } = useLocation()
