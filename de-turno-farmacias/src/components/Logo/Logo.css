@@ -46,5 +46,5 @@
 }
 
 .logo--sobre-oscuro .logo__marca em {
-    color: var(--lima);
+    color: color-mix(in srgb, var(--tigre) 80%, var(--superficie));
 }

@@ -1,58 +1,125 @@
 .pie-pagina {
-    display: grid;
-    gap: 28px;
-    padding: 32px 20px 24px;
-    background: var(--superficie-2);
-    color: var(--texto-2);
+    padding: 44px 20px 24px;
+    background: var(--texto);
+    color: #D9DED5;
     font-size: 14px;
 }
 
-.pie-pagina__aviso {
-    max-width: 42ch;
-    margin: 14px 0 0;
-    line-height: 1.5;
+.pie-pagina__contenido {
+    display: grid;
+    gap: 32px;
+    max-width: 1100px;
+    margin: 0 auto;
 }
 
+.pie-pagina__descripcion {
+    max-width: 38ch;
+    margin: 14px 0 0;
+    line-height: 1.6;
+}
+
+/* Recuadro de emergencias */
+.pie-pagina__emergencia {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    max-width: 310px;
+    margin-top: 20px;
+    padding: 12px 12px 12px 14px;
+    border: 1px solid rgb(255 254 248 / 0.16);
+    border-radius: var(--radio);
+}
+
+.pie-pagina__emergencia p {
+    margin: 0;
+}
+
+.pie-pagina__emergencia-titulo {
+    font-weight: 700;
+    color: var(--superficie);
+}
+
+.pie-pagina__emergencia-texto {
+    font-size: 13px;
+}
+
+.pie-pagina__emergencia-numero {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: var(--radio-chico);
+    background: var(--tigre);
+    color: var(--texto);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.pie-pagina__emergencia-numero:hover {
+    background: #E5764E;
+}
+
+/* Columnas de links */
 .pie-pagina__titulo {
-    margin: 0 0 10px;
+    margin: 0 0 14px;
+    color: var(--ceniza);
 }
 
 .pie-pagina ul {
     display: grid;
-    gap: 8px;
+    gap: 10px;
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
-.pie-pagina a {
-    color: var(--texto-2);
+.pie-pagina__columna a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--superficie);
     text-decoration: none;
 }
 
-.pie-pagina a:hover {
-    color: var(--verde);
+.pie-pagina__columna a:hover {
+    color: var(--lima);
     text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 .pie-pagina a:focus-visible {
-    outline: 2px solid var(--tigre);
-    outline-offset: 2px;
+    outline: 2px solid var(--lima);
+    outline-offset: 3px;
     border-radius: 4px;
 }
 
-.pie-pagina__copy {
-    grid-column: 1 / -1;
-    margin: 0;
-    padding-top: 16px;
-    border-top: 1px solid var(--borde);
+/* Línea final */
+.pie-pagina__final {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    max-width: 1100px;
+    margin: 36px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid rgb(255 254 248 / 0.14);
     font-size: 12px;
-    color: var(--texto-3);
+    color: var(--ceniza);
+}
+
+.pie-pagina__final p {
+    margin: 0;
 }
 
 @media (min-width: 768px) {
     .pie-pagina {
-        grid-template-columns: 2fr repeat(auto-fit, minmax(140px, 1fr));
-        padding: 40px 40px 24px;
+        padding: 56px 40px 28px;
+    }
+
+    .pie-pagina__contenido {
+        grid-template-columns: 1.6fr repeat(3, 1fr);
     }
 }

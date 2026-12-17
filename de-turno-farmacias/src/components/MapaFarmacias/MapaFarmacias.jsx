@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import L from 'leaflet'
-import { CircleMarker, MapContainer, Marker, TileLayer, Tooltip, useMap } from 'react-leaflet'
+import { MapContainer, Marker, TileLayer, Tooltip, useMap } from 'react-leaflet'
 import 'leaflet/dist/leaflet.css'
 import { CRUZ } from '../../datos/marca.js'
 import './MapaFarmacias.css'
@@ -22,6 +22,14 @@ function iconoPin(estado, seleccionada) {
     iconAnchor: [tamano / 2, tamano / 2],
   })
 }
+
+// Puntito del usuario (o del punto de referencia elegido)
+const iconoUsuario = L.divIcon({
+  className: 'mapa-farmacias__marcador',
+  html: '<span class="mapa-farmacias__usuario"></span>',
+  iconSize: [18, 18],
+  iconAnchor: [9, 9],
+})
 
 /** Encuadra todas las farmacias cuando cambia la lista (ej: al filtrar por zona). */
 function AjustarVista({ puntos }) {
@@ -74,16 +82,6 @@ export default function MapaFarmacias({ puntos, seleccionadaId, onSeleccionar, r
           url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
 
-        {referencia && (
-          <CircleMarker
-            center={[referencia.lat, referencia.lng]}
-            radius={7}
-            pathOptions={{ color: '#1E4A28', weight: 3, fillColor: '#B8EF3F', fillOpacity: 1 }}
-          >
-            <Tooltip>{referencia.etiqueta}</Tooltip>
-          </CircleMarker>
-        )}
-
         {puntos.map((punto) => (
           <Marker
             key={punto.id}
@@ -94,6 +92,20 @@ export default function MapaFarmacias({ puntos, seleccionadaId, onSeleccionar, r
             eventHandlers={{ click: () => onSeleccionar?.(punto.id) }}
           />
         ))}
+
+        {/* Va después de los pines y con zIndexOffset alto para que ninguna farmacia lo tape */}
+        {referencia && (
+          <Marker
+            position={[referencia.lat, referencia.lng]}
+            icon={iconoUsuario}
+            keyboard={false}
+            zIndexOffset={5000}
+          >
+            <Tooltip direction="top" offset={[0, -10]}>
+              {referencia.etiqueta}
+            </Tooltip>
+          </Marker>
+        )}
 
         <AjustarVista puntos={puntos} />
         <SeguirSeleccion punto={seleccionada} />

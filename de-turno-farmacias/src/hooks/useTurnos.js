@@ -9,7 +9,7 @@ export default function useTurnos() {
 
   useEffect(() => {
     let cancelado = false
-    obtenerTurnos()
+    obtenerTurnos({ forzar: intento > 0 })
       .then((respuesta) => {
         if (cancelado) return
         setDatos(respuesta)

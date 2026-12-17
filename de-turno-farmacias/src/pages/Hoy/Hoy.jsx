@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { useSearchParams } from 'react-router'
+import { useEffect, useState } from 'react'
+import { useLocation, useSearchParams } from 'react-router'
 import {
   Aviso,
   AvisoFlotante,
@@ -24,6 +24,7 @@ import useTurnos from '../../hooks/useTurnos.js'
 import useUbicacion from '../../hooks/useUbicacion.js'
 import { aISO, desdeISO, fechaLarga } from '../../utils/fechas.js'
 import { distanciaKm } from '../../utils/geo.js'
+import { desplazarA } from '../../utils/rutas.js'
 import { estadoTurno, esNocturno, textoHorarioCorto, textoTurnoLargo, turnosVigentes } from '../../utils/turnos.js'
 import './Hoy.css'
 
@@ -49,7 +50,14 @@ function diaInicial(parametros, hoy) {
   return dia && /^\d{4}-\d{2}-\d{2}$/.test(dia) && dia >= hoy ? dia : hoy
 }
 
-/** Una fila por farmacia de turno ahora, con su estado y distancia. Si hay dos turnos (ayer y hoy), gana el abierto. */
+// Prioridad cuando una farmacia tiene dos turnos (ayer y hoy) y orden de la lista
+const prioridadEstado = { abierta: 0, abre: 1, cerrada: 2 }
+
+/**
+ * Una fila por farmacia de turno hoy, con su estado y distancia.
+ * Si tiene dos turnos (ayer y hoy) se muestra el más útil (abierta > abre > cerrada).
+ * Orden: por distancia, con las cerradas al final.
+ */
 function armarFarmaciasDeTurno(datos, ahora, punto) {
   if (!datos) return []
   const porId = Object.fromEntries(datos.farmacias.map((f) => [f.id, f]))
@@ -59,9 +67,8 @@ function armarFarmaciasDeTurno(datos, ahora, punto) {
     const farmacia = porId[turno.farmaciaId]
     if (!farmacia) continue
     const { estado, texto } = estadoTurno(turno, ahora)
-    if (estado === 'cerrada') continue
     const anterior = resultado.get(farmacia.id)
-    if (anterior?.estado === 'abierta') continue
+    if (anterior && prioridadEstado[anterior.estado] <= prioridadEstado[estado]) continue
     resultado.set(farmacia.id, {
       farmacia,
       turno,
@@ -72,22 +79,23 @@ function armarFarmaciasDeTurno(datos, ahora, punto) {
     })
   }
 
-  return [...resultado.values()].sort((a, b) => (a.distancia ?? 0) - (b.distancia ?? 0))
+  const cerrada = (fila) => (fila.estado === 'cerrada' ? 1 : 0)
+  return [...resultado.values()].sort((a, b) => cerrada(a) - cerrada(b) || (a.distancia ?? 0) - (b.distancia ?? 0))
 }
 
 export default function Hoy() {
   const ahora = useAhora()
   const hoy = aISO(ahora)
-  const [parametros] = useSearchParams()
+  const [parametros, setParametros] = useSearchParams()
+  const { hash } = useLocation()
   const esEscritorio = useMediaQuery('(min-width: 768px)')
   const { datos, estado: estadoCarga, reintentar } = useTurnos()
   const ubicacion = useUbicacion()
-  const { estaGuardada, alternar } = useGuardadas()
+  const { guardadas, estaGuardada, alternar } = useGuardadas()
 
   const [zona, setZona] = useState(() => zonaInicial(parametros))
   const [soloAbiertas, setSoloAbiertas] = useState(false)
   const [referencia, setReferencia] = useState('centro')
-  const [seleccionadaId, setSeleccionadaId] = useState(null)
   const [dia, setDia] = useState(() => diaInicial(parametros, aISO(new Date())))
   const [avisoFlotante, setAvisoFlotante] = useState(null)
 
@@ -100,10 +108,46 @@ export default function Hoy() {
     : { ...lugarElegido, etiqueta: `Referencia: ${lugarElegido.etiqueta}` }
 
   const deTurno = armarFarmaciasDeTurno(datos, ahora, punto)
-  const deLaZona = zona === 'todas' ? deTurno : deTurno.filter((f) => f.farmacia.zona === zona)
+  // Filtro por zona o por guardadas (si se sacan todas las guardadas, vuelve a "Todas")
+  const opcionesFiltro = guardadas.length
+    ? [opcionesZona[0], { valor: 'guardadas', etiqueta: `Guardadas (${guardadas.length})` }, ...opcionesZona.slice(1)]
+    : opcionesZona
+  const filtro = zona === 'guardadas' && !guardadas.length ? 'todas' : zona
+  const deLaZona = deTurno.filter((f) => {
+    if (filtro === 'todas') return true
+    if (filtro === 'guardadas') return guardadas.includes(f.farmacia.id)
+    return f.farmacia.zona === filtro
+  })
   const abiertasEnZona = deLaZona.filter((f) => f.estado === 'abierta')
   const visibles = soloAbiertas ? abiertasEnZona : deLaZona
-  const seleccionada = visibles.find((f) => f.farmacia.id === seleccionadaId) ?? (esEscritorio ? visibles[0] : null)
+  const proximaEnAbrir = deLaZona
+    .filter((f) => f.estado === 'abre')
+    .sort((a, b) => a.turno.desde.localeCompare(b.turno.desde))[0]
+  // La farmacia elegida vive en la URL (?farmacia=id): así "Ver en el mapa" funciona desde cualquier página.
+  // Se busca entre todas las de turno, por si los filtros la ocultan de la lista.
+  const seleccionadaId = parametros.get('farmacia')
+  const seleccionada = deTurno.find((f) => f.farmacia.id === seleccionadaId) ?? (esEscritorio ? visibles[0] : null)
+  const puntosMapa = [...visibles, ...(seleccionada && !visibles.includes(seleccionada) ? [seleccionada] : [])].map((f) => ({
+    id: f.farmacia.id,
+    nombre: f.farmacia.nombre,
+    lat: f.farmacia.lat,
+    lng: f.farmacia.lng,
+    estado: f.estado,
+  }))
+
+  // Al llegar con una sección en la URL (/#calendario), bajar hasta ella cuando ya se dibujó
+  useEffect(() => {
+    if (hash && estadoCarga === 'listo') desplazarA(hash.slice(1))
+  }, [hash, estadoCarga])
+
+  // Al elegir una farmacia (desde el mapa o desde "Tus guardadas"), mostrar su tarjeta en la lista
+  useEffect(() => {
+    if (!seleccionadaId || estadoCarga !== 'listo') return
+    const reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    document
+      .getElementById(`farmacia-${seleccionadaId}`)
+      ?.scrollIntoView({ block: 'nearest', behavior: reducir ? 'auto' : 'smooth' })
+  }, [seleccionadaId, estadoCarga])
 
   // Calendario
   const dias = Array.from({ length: 7 }, (_, i) => {
@@ -130,10 +174,15 @@ export default function Hoy() {
     if (valor === MI_UBICACION) ubicacion.pedir()
   }
 
-  function seleccionarDesdeMapa(id) {
-    setSeleccionadaId(id)
-    const reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    document.getElementById(`farmacia-${id}`)?.scrollIntoView({ block: 'nearest', behavior: reducir ? 'auto' : 'smooth' })
+  function seleccionar(id) {
+    setParametros(
+      (actuales) => {
+        const nuevos = new URLSearchParams(actuales)
+        nuevos.set('farmacia', id)
+        return nuevos
+      },
+      { replace: true },
+    )
   }
 
   function alternarGuardada(farmacia) {
@@ -145,7 +194,7 @@ export default function Hoy() {
   }
 
   async function compartirDia() {
-    const url = `${window.location.origin}/?dia=${dia}`
+    const url = `${window.location.origin}/?dia=${dia}#calendario`
     const texto = `Farmacias de turno del ${fechaLarga(desdeISO(dia))} en Tucumán`
     if (navigator.share) {
       try {
@@ -212,8 +261,8 @@ export default function Hoy() {
         </Aviso>
       )}
 
-      <div className="hoy__filtros">
-        <ChipsFiltro etiqueta="Zona" opciones={opcionesZona} valor={zona} onCambiar={setZona} />
+      <div id="mapa" className="hoy__filtros">
+        <ChipsFiltro etiqueta="Zona" opciones={opcionesFiltro} valor={filtro} onCambiar={setZona} />
         <Interruptor etiqueta="Solo abiertas ahora" marcado={soloAbiertas} onCambiar={setSoloAbiertas} />
       </div>
 
@@ -240,10 +289,12 @@ export default function Hoy() {
         <EstadoVacio
           icono={soloAbiertas && deLaZona.length ? 'luna' : 'info'}
           colorIcono="info"
-          titulo={soloAbiertas && deLaZona.length ? 'Ninguna abierta ahora' : 'Sin turnos en esta zona hoy'}
+          titulo={soloAbiertas && deLaZona.length ? 'Ninguna abierta ahora' : filtro === 'guardadas' ? 'Tus guardadas no están de turno hoy' : 'Sin turnos en esta zona hoy'}
           descripcion={
             soloAbiertas && deLaZona.length
-              ? `Hay ${deLaZona.length} de turno que abren más tarde. ${deLaZona[0].farmacia.nombre}: ${deLaZona[0].textoEstado.toLowerCase()}.`
+              ? proximaEnAbrir
+                ? `La próxima es ${proximaEnAbrir.farmacia.nombre}: ${proximaEnAbrir.textoEstado.toLowerCase()}.`
+                : 'Las de turno de hoy ya cerraron. Mirá el calendario para ver las de mañana.'
               : 'Probá con otra zona: las del Gran Tucumán quedan cerca.'
           }
         >
@@ -271,8 +322,10 @@ export default function Hoy() {
                   textoEstado={fila.textoEstado}
                   distancia={fila.distancia}
                   compacta={esEscritorio}
-                  seleccionada={esEscritorio && seleccionada?.farmacia.id === fila.farmacia.id}
-                  onSeleccionar={esEscritorio ? () => setSeleccionadaId(fila.farmacia.id) : undefined}
+                  seleccionada={seleccionada?.farmacia.id === fila.farmacia.id}
+                  onSeleccionar={esEscritorio ? () => seleccionar(fila.farmacia.id) : undefined}
+                  guardada={estaGuardada(fila.farmacia.id)}
+                  onAlternarGuardada={() => alternarGuardada(fila.farmacia)}
                 />
               </li>
             ))}
@@ -282,9 +335,9 @@ export default function Hoy() {
           {esEscritorio && (
             <MapaFarmacias
               className="hoy__mapa"
-              puntos={visibles.map((f) => ({ id: f.farmacia.id, nombre: f.farmacia.nombre, lat: f.farmacia.lat, lng: f.farmacia.lng, estado: f.estado }))}
+              puntos={puntosMapa}
               seleccionadaId={seleccionada?.farmacia.id}
-              onSeleccionar={seleccionarDesdeMapa}
+              onSeleccionar={seleccionar}
               referencia={punto}
             >
               {seleccionada && (
@@ -315,7 +368,7 @@ export default function Hoy() {
         />
       )}
 
-      <BannerConsulta zonas={zonas} onConsultar={consultarMedicamento} />
+      <BannerConsulta id="consultar" zonas={zonas} onConsultar={consultarMedicamento} />
 
       <AvisoFlotante
         abierto={Boolean(avisoFlotante)}

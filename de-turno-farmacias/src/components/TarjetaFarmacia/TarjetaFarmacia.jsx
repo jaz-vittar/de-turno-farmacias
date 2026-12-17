@@ -19,6 +19,7 @@ const textosEstado = {
  * nota: línea chica al final (ej: "Llamar funciona sin internet")
  * atenuada: la muestra apagada (ej: sin datos guardados)
  * onSeleccionar: si viene, toda la tarjeta se puede tocar (ej: para centrar el mapa)
+ * guardada / onAlternarGuardada: el corazón de favoritas (si no viene onAlternarGuardada, no se muestra)
  */
 export default function TarjetaFarmacia({
   farmacia,
@@ -30,6 +31,8 @@ export default function TarjetaFarmacia({
   nota,
   atenuada = false,
   onSeleccionar,
+  guardada = false,
+  onAlternarGuardada,
   id,
   className = '',
 }) {
@@ -60,35 +63,40 @@ export default function TarjetaFarmacia({
         </div>
       )}
 
-      <h3 className="tarjeta-farmacia__nombre">
-        {onSeleccionar ? (
+      <div className="tarjeta-farmacia__titulo">
+        <h3 className="tarjeta-farmacia__nombre">
+          {onSeleccionar ? (
+            <button
+              type="button"
+              className="tarjeta-farmacia__seleccionar"
+              aria-pressed={seleccionada}
+              onClick={onSeleccionar}
+            >
+              {nombre}
+            </button>
+          ) : (
+            nombre
+          )}
+        </h3>
+        {onAlternarGuardada && (
           <button
             type="button"
-            className="tarjeta-farmacia__seleccionar"
-            aria-pressed={seleccionada}
-            onClick={onSeleccionar}
+            className={`tarjeta-farmacia__guardar${guardada ? ' tarjeta-farmacia__guardar--activa' : ''}`}
+            aria-pressed={guardada}
+            aria-label={`Guardar ${nombre} en favoritas`}
+            onClick={onAlternarGuardada}
           >
-            {nombre}
+            <Icono nombre="guardado" tamano={20} />
           </button>
-        ) : (
-          nombre
         )}
-      </h3>
+      </div>
 
-      <p className="tarjeta-farmacia__dato">
-        <Icono nombre="ubicacion" tamano={16} />
-        <span>
-          {direccion}
-          {lugar && <span className="tarjeta-farmacia__zona"> · {lugar}</span>}
-        </span>
+      <p className="tarjeta-farmacia__direccion">
+        {direccion}
+        {lugar && <span className="tarjeta-farmacia__barrio"> · {lugar}</span>}
       </p>
 
-      {horario && (
-        <p className="tarjeta-farmacia__dato">
-          <Icono nombre="reloj" tamano={16} />
-          <span>{horario}</span>
-        </p>
-      )}
+      {horario && <p className="tarjeta-farmacia__horario">{horario}</p>}
 
       {nota && <p className="tarjeta-farmacia__nota">{nota}</p>}
 

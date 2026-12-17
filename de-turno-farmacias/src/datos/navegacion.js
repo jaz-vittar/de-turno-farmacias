@@ -1,21 +1,28 @@
 /** Rutas de la app. Las que todavía no tienen página caen en el 404. */
 export const rutas = {
   hoy: '/',
-  mapa: '/mapa',
-  calendario: '/calendario',
-  consultar: '/consultar',
-  guardadas: '/guardadas',
+  // Secciones de la página de inicio (cuando tengan página propia, se cambia acá y listo)
+  mapa: '/#mapa',
+  calendario: '/#calendario',
+  consultar: '/#consultar',
   elegirZona: '/elegir-zona',
+  comoFunciona: '/como-funciona',
   contacto: '/contacto',
+  reportar: '/reportar',
   legal: '/legal',
   admin: '/admin',
   muestrario: '/muestrario', // TEMPORAL
-  // No es una página: abre la ventana "Sumá tu farmacia" encima de la página actual
+  // No son páginas: abren una ventana encima de la página actual
+  guardadas: '?guardadas=1',
   sumarFarmacia: '?sumar=1',
 }
 
-/** Parámetro de la URL que abre la ventana "Sumá tu farmacia". */
+/** Parámetros de la URL que abren las ventanas. */
 export const PARAM_SUMAR = 'sumar'
+export const PARAM_GUARDADAS = 'guardadas'
+
+/** Ruta para ver una farmacia en el mapa de la página de inicio. */
+export const rutaFarmaciaEnMapa = (id) => `${rutas.hoy}?farmacia=${encodeURIComponent(id)}`
 
 export const enlacesEncabezado = [
   { texto: 'Turnos de hoy', ruta: rutas.hoy },
@@ -36,9 +43,21 @@ export const itemsNavInferior = [
 
 export const columnasPie = [
   {
+    titulo: 'Buscar',
+    enlaces: [
+      { texto: 'Turnos de hoy', ruta: rutas.hoy },
+      { texto: 'Mapa', ruta: rutas.mapa },
+      { texto: 'Calendario de turnos', ruta: rutas.calendario },
+      { texto: 'Consultar un medicamento', ruta: rutas.consultar },
+      { texto: 'Mis guardadas', ruta: rutas.guardadas },
+    ],
+  },
+  {
     titulo: 'Ayuda',
     enlaces: [
+      { texto: 'Cómo funciona', ruta: rutas.comoFunciona },
       { texto: 'Contacto', ruta: rutas.contacto },
+      { texto: 'Reportar un dato incorrecto', ruta: rutas.reportar },
       { texto: 'Aviso legal y privacidad', ruta: rutas.legal },
     ],
   },
@@ -46,7 +65,7 @@ export const columnasPie = [
     titulo: 'Farmacias',
     enlaces: [
       { texto: 'Sumá tu farmacia', ruta: rutas.sumarFarmacia },
-      { texto: 'Acceso administradores', ruta: rutas.admin },
+      { texto: 'Ingreso administradores', ruta: rutas.admin, icono: 'candado' },
     ],
   },
 ]

@@ -31,15 +31,26 @@ function duracionHoras(turno) {
   return Math.round((fin - inicio) / 3_600_000)
 }
 
-/** true si el turno es solo de noche (no cubre las 24 h). */
-export function esNocturno(turno) {
-  return duracionHoras(turno) < 24
+/** true si el turno cubre las 24 h. */
+export function esCompleto(turno) {
+  return duracionHoras(turno) >= 24
 }
 
-/** "8:00 a 8:00 · 24 h" o "20:00 a 8:00 · noche" */
+/** true si el turno es solo de noche (empieza a las 18:00 o más tarde y no cubre las 24 h). */
+export function esNocturno(turno) {
+  return !esCompleto(turno) && Number(turno.desde.slice(0, 2)) >= 18
+}
+
+/** "24 h", "noche" o "mañana/tarde" según el turno. */
+function tipoTurno(turno) {
+  if (esCompleto(turno)) return '24 h'
+  if (esNocturno(turno)) return 'noche'
+  return Number(turno.desde.slice(0, 2)) < 13 ? 'mañana' : 'tarde'
+}
+
+/** "8:00 a 8:00 · 24 h", "20:00 a 8:00 · noche" o "8:00 a 13:00 · mañana" */
 export function textoHorarioCorto(turno) {
-  const tipo = esNocturno(turno) ? 'noche' : '24 h'
-  return `${horaCorta(turno.desde)} a ${horaCorta(turno.hasta)} · ${tipo}`
+  return `${horaCorta(turno.desde)} a ${horaCorta(turno.hasta)} · ${tipoTurno(turno)}`
 }
 
 /**
@@ -50,7 +61,7 @@ export function estadoTurno(turno, ahora) {
   const { inicio, fin } = intervaloTurno(turno)
   if (ahora >= inicio && ahora < fin) return { estado: 'abierta', texto: 'Abierta ahora' }
   if (ahora < inicio) return { estado: 'abre', texto: `Abre ${horaCorta(turno.desde)}` }
-  return { estado: 'cerrada', texto: 'Turno terminado' }
+  return { estado: 'cerrada', texto: `Cerrada desde las ${horaCorta(turno.hasta)}` }
 }
 
 /** "De turno hoy 8:00 a mañana 8:00 · 24 h" / "Turno noche: hoy 20:00 a mañana 8:00" */
@@ -68,8 +79,13 @@ export function textoTurnoLargo(turno, ahora) {
     if (iso === aISO(ayer)) return 'ayer'
     return fecha.toLocaleDateString('es-AR', { weekday: 'long' })
   }
-  const tramo = `${nombreDia(inicio)} ${horaCorta(turno.desde)} a ${nombreDia(fin)} ${horaCorta(turno.hasta)}`
-  return esNocturno(turno) ? `Turno noche: ${tramo}` : `De turno ${tramo} · 24 h`
+  const finDistintoDia = aISO(inicio) !== aISO(fin)
+  const tramo = finDistintoDia
+    ? `${nombreDia(inicio)} ${horaCorta(turno.desde)} a ${nombreDia(fin)} ${horaCorta(turno.hasta)}`
+    : `${nombreDia(inicio)} de ${horaCorta(turno.desde)} a ${horaCorta(turno.hasta)}`
+  if (esCompleto(turno)) return `De turno ${tramo} · 24 h`
+  if (esNocturno(turno)) return `Turno noche: ${tramo}`
+  return `De turno ${tramo}`
 }
 
 /**

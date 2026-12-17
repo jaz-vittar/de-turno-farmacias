@@ -7,6 +7,11 @@
     padding: 28px 20px 56px;
 }
 
+/* Que las secciones no queden pegadas al borde al bajar con los links */
+.hoy [id] {
+    scroll-margin-top: 16px;
+}
+
 .hoy__referencia {
     min-width: 240px;
 }

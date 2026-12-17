@@ -9,7 +9,7 @@ import './BannerConsulta.css'
  * zonas: [{ valor, nombreCompleto }]
  * onConsultar: ({ medicamento, zona }) => void
  */
-export default function BannerConsulta({ zonas = [], onConsultar, insignia = 'Prueba piloto', className = '' }) {
+export default function BannerConsulta({ zonas = [], onConsultar, insignia = 'Prueba piloto', id, className = '' }) {
   const idTitulo = useId()
   const [medicamento, setMedicamento] = useState('')
   const [zona, setZona] = useState(zonas[0]?.valor ?? '')
@@ -27,7 +27,7 @@ export default function BannerConsulta({ zonas = [], onConsultar, insignia = 'Pr
   }
 
   return (
-    <section className={`banner-consulta ${className}`.trim()} aria-labelledby={idTitulo}>
+    <section id={id} className={`banner-consulta ${className}`.trim()} aria-labelledby={idTitulo}>
       <div className="banner-consulta__textos">
         {insignia && <Insignia variante="nueva">{insignia}</Insignia>}
         <h2 id={idTitulo} className="banner-consulta__titulo">

@@ -12,8 +12,8 @@ export const farmaciasEjemplo = [
     telefono: '0381 555-0101',
     whatsapp: '5493815550101',
     horarioHabitual: 'Lun a sáb · 8:00 a 22:00',
-    lat: -26.8297,
-    lng: -65.2045,
+    lat: -26.8262,
+    lng: -65.2108,
   },
   {
     id: 'mate-de-luna',
@@ -22,6 +22,7 @@ export const farmaciasEjemplo = [
     barrio: 'Barrio Oeste',
     zona: 'capital',
     telefono: '0381 555-0102',
+    whatsapp: '5493815550102',
     horarioHabitual: 'Lun a vie · 8:30 a 21:00',
     lat: -26.8262,
     lng: -65.2235,
@@ -45,6 +46,7 @@ export const farmaciasEjemplo = [
     barrio: 'Barrio Norte',
     zona: 'capital',
     telefono: '0381 555-0104',
+    whatsapp: '5493815550104',
     horarioHabitual: 'Lun a sáb · 8:00 a 22:00',
     lat: -26.8185,
     lng: -65.2052,
@@ -68,6 +70,7 @@ export const farmaciasEjemplo = [
     barrio: 'Yerba Buena',
     zona: 'yerba-buena',
     telefono: '0381 555-0106',
+    whatsapp: '5493815550106',
     horarioHabitual: 'Lun a sáb · 9:00 a 21:00',
     lat: -26.8098,
     lng: -65.2810,
@@ -79,6 +82,7 @@ export const farmaciasEjemplo = [
     barrio: 'Tafí Viejo',
     zona: 'tafi-viejo',
     telefono: '0381 555-0107',
+    whatsapp: '5493815550107',
     horarioHabitual: 'Lun a sáb · 8:00 a 21:00',
     lat: -26.7325,
     lng: -65.2595,
@@ -98,7 +102,16 @@ export const farmaciasEjemplo = [
 ]
 
 const NOCHE = { desde: '20:00', hasta: '08:00' }
+const MANANA = { desde: '08:00', hasta: '13:00' }
 const DIA_COMPLETO = { desde: '08:00', hasta: '08:00' }
+
+// Tipo de turno de cada farmacia de ejemplo (para que se vean todos los estados)
+const horarioPorFarmacia = {
+  'mate-de-luna': NOCHE,
+  'san-javier': NOCHE,
+  norte: MANANA,
+  tafi: MANANA,
+}
 
 /** Arma `dias` días de turnos a partir de `desde`, para que el prototipo siempre tenga datos. */
 export function turnosEjemplo(desde = new Date(), dias = 8) {
@@ -112,8 +125,7 @@ export function turnosEjemplo(desde = new Date(), dias = 8) {
     farmaciasEjemplo.forEach((farmacia, indice) => {
       // Hoy están todas; los otros días rota un grupo
       if (iso !== hoy && (indice + i) % 3 === 0) return
-      const nocturno = farmacia.id === 'mate-de-luna' || farmacia.id === 'san-javier'
-      turnos.push({ farmaciaId: farmacia.id, fecha: iso, ...(nocturno ? NOCHE : DIA_COMPLETO) })
+      turnos.push({ farmaciaId: farmacia.id, fecha: iso, ...(horarioPorFarmacia[farmacia.id] ?? DIA_COMPLETO) })
     })
   }
   return turnos

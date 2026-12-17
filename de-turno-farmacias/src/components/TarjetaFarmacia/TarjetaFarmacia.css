@@ -2,8 +2,8 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    padding: 16px;
+    gap: 4px;
+    padding: 14px 16px;
     border: 1px solid var(--borde);
     border-radius: var(--radio-tarjeta);
     background: var(--superficie);
@@ -15,46 +15,94 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    margin-bottom: 2px;
+    margin-bottom: 4px;
 }
 
 .tarjeta-farmacia__distancia {
-    font-family: var(--font-etiquetas);
     font-size: 12px;
-    letter-spacing: 0.08em;
-    color: var(--texto-3);
+    font-weight: 500;
+    color: var(--texto-2);
+}
+
+.tarjeta-farmacia__titulo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
 }
 
 .tarjeta-farmacia__nombre {
     margin: 0;
-    font-size: 19px;
+    font-size: 20px;
     line-height: 1.2;
 }
 
-.tarjeta-farmacia__dato {
-    display: flex;
-    align-items: flex-start;
-    gap: 6px;
+.tarjeta-farmacia__direccion {
     margin: 0;
-    font-size: 14px;
+    font-size: 13px;
     line-height: 1.4;
     color: var(--texto-2);
 }
 
-.tarjeta-farmacia__dato .icono {
+.tarjeta-farmacia__barrio {
+    color: var(--verde);
+}
+
+.tarjeta-farmacia__horario {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--texto-3);
+}
+
+/* Corazón de favoritas */
+.tarjeta-farmacia__guardar {
+    position: relative;
+    z-index: 1; /* por encima del botón que cubre la tarjeta */
+    display: grid;
+    place-items: center;
     flex-shrink: 0;
-    margin-top: 1px;
+    width: 36px;
+    height: 36px;
+    margin: -6px -8px -6px 0;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: none;
+    color: var(--texto-2);
+    cursor: pointer;
+}
+
+.tarjeta-farmacia__guardar:hover {
+    color: var(--tigre);
+    background: var(--flor-palida);
+}
+
+.tarjeta-farmacia__guardar:focus-visible {
+    outline: 2px solid var(--tigre);
+    outline-offset: 1px;
+}
+
+.tarjeta-farmacia__guardar--activa {
     color: var(--tigre);
 }
 
-.tarjeta-farmacia__zona {
+.tarjeta-farmacia__guardar--activa svg {
+    fill: currentColor;
+}
+
+.tarjeta-farmacia__nota {
+    margin: 2px 0 0;
+    font-size: 12px;
     color: var(--texto-3);
 }
 
 .tarjeta-farmacia__acciones {
+    position: relative;
+    z-index: 1;
     display: flex;
     gap: 8px;
-    margin-top: 8px;
+    margin-top: 10px;
 }
 
 .tarjeta-farmacia__acciones .boton:first-child {
@@ -79,11 +127,6 @@
     outline-offset: 2px;
 }
 
-.tarjeta-farmacia__acciones {
-    position: relative;
-    z-index: 1;
-}
-
 .tarjeta-farmacia--seleccionable:hover {
     border-color: var(--borde-input);
 }
@@ -94,27 +137,16 @@
     box-shadow: 0 0 0 1px var(--verde);
 }
 
-.tarjeta-farmacia__nota {
-    margin: 2px 0 0;
-    font-size: 12px;
-    color: var(--texto-3);
-}
-
 .tarjeta-farmacia--atenuada {
     opacity: 0.55;
 }
 
 /* Compacta: lista al costado del mapa */
 .tarjeta-farmacia--compacta {
-    gap: 4px;
     padding: 12px 14px;
     border-radius: var(--radio);
 }
 
 .tarjeta-farmacia--compacta .tarjeta-farmacia__nombre {
-    font-size: 17px;
-}
-
-.tarjeta-farmacia--compacta .tarjeta-farmacia__dato {
-    font-size: 13px;
+    font-size: 18px;
 }
