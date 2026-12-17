@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { flushSync } from 'react-dom'
 import { Link, Navigate, useNavigate } from 'react-router'
 import { Aviso, Boton, Campo } from '../../components'
 import { rutas } from '../../datos/navegacion.js'
@@ -39,7 +40,8 @@ export default function IngresoAdmin() {
     evento.preventDefault()
     setProblema(null)
     const nuevosErrores = validar({ email, contrasena })
-    setErrores(nuevosErrores)
+    // Se dibujan los errores ya, para poder llevar el cursor al primero
+    flushSync(() => setErrores(nuevosErrores))
     if (Object.keys(nuevosErrores).length) {
       evento.currentTarget.querySelector('[aria-invalid="true"]')?.focus()
       return

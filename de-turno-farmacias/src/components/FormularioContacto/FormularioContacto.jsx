@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { flushSync } from 'react-dom'
 import Aviso from '../Aviso/Aviso.jsx'
 import Boton from '../Boton/Boton.jsx'
 import Campo from '../Campo/Campo.jsx'
@@ -38,7 +39,8 @@ export default function FormularioContacto({ motivoInicial = 'dato', mensajeInic
   async function enviar(evento) {
     evento.preventDefault()
     const nuevosErrores = validar({ mensaje, email })
-    setErrores(nuevosErrores)
+    // Se dibujan los errores ya, para poder llevar el cursor al primero
+    flushSync(() => setErrores(nuevosErrores))
     if (Object.keys(nuevosErrores).length) {
       evento.currentTarget.querySelector('[aria-invalid="true"]')?.focus()
       return

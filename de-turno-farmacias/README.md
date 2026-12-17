@@ -104,6 +104,18 @@ docs/             Documentación para el backend y datos de ejemplo
 React 19, Vite, React Router, Leaflet (OpenStreetMap) o Google Maps, CSS propio con variables. Tipografías
 League Spartan y Amaranth.
 
+## Sin señal
+
+En el sitio publicado (no en `npm run dev`), la primera visita guarda el sitio en el celular y los turnos de las
+próximas dos semanas. Después abre aunque no haya señal y muestra los turnos guardados, con el cartel
+"Sin conexión · turnos guardados de las 16:40". Cuando vuelve la señal, se actualizan solos.
+
+- `src/sw.js`: el *service worker*. Al hacer `npm run build` se copia a `dist/sw.js` con la lista de archivos.
+- `src/servicios/turnos.js`: guarda la última respuesta de los turnos en el navegador.
+
+Para probarlo: `npm run build` y `npm run preview`, abrir el sitio, y en las herramientas del navegador
+(*Application › Service workers › Offline*, o *Network › Offline*) cortar la conexión y recargar.
+
 ## Publicar
 
 El proyecto está listo para **Vercel**: `vercel.json` manda todas las rutas a `index.html` para que funcionen al

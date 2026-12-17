@@ -63,7 +63,7 @@ Los datos de ejemplo para cargar en la base están en [`docs/datos-ejemplo/`](da
 | `barrio` | texto | Se muestra debajo del nombre. Lo puede completar el backend al geocodificar; si no hay, el front usa el nombre de la zona. |
 | `zona` | `capital` \| `yerba-buena` \| `tafi-viejo` \| `banda` | Obligatorio. Ver `zonas.json`. Cada zona tiene su propio cronograma. |
 | `telefono` | texto | Obligatorio, como se muestra (`"0381 555-0101"`). El front arma el link `tel:` sacando todo lo que no es número. |
-| `whatsapp` | texto \| `null` | Opcional. Solo números con código de país (`549…`). Si viene, la tarjeta muestra el botón WhatsApp. **El panel todavía no lo pide** (ver pendientes). |
+| `whatsapp` | texto \| `null` | Opcional. Solo números con código de país (`549…`). Si viene, la tarjeta muestra el botón WhatsApp. El panel lo pide como opcional y ya lo manda en este formato (o `null` si no tiene). |
 | `horarioHabitual` | texto | Libre, para mostrar (`"Lun a sáb · 8:00 a 21:00"`). |
 | `lat`, `lng` | número \| `null` | **Los calcula el backend** a partir de la dirección (geocodificación). Si son `null`, la farmacia sale en las listas pero no en el mapa. Si cambia la dirección, hay que volver a calcularlos. |
 | `verificada` | booleano | `true` si alguien del equipo confirmó los datos por teléfono. |
@@ -280,6 +280,7 @@ Si la farmacia ya tiene turno ese día: `409 { "mensaje": "Farmacia Plaza ya tie
   "direccion": "24 de Septiembre 650",
   "zona": "capital",
   "telefono": "0381 555-0101",
+  "whatsapp": "5493815550101",
   "horarioHabitual": "Lun a sáb · 8:00 a 22:00",
   "verificada": true
 }
@@ -363,12 +364,12 @@ Sin permiso `admin`: `403`.
 - Filtros por zona, "solo abiertas", búsqueda y paginación del panel.
 - **Feriados** del calendario (lista en `src/datos/feriados.js`, ver pendientes).
 - Guardadas y zona elegida (quedan en el navegador de cada persona).
+- **Uso sin señal.** El sitio queda guardado en el celular (service worker en `src/sw.js`) y la última respuesta de `GET /api/turnos` queda en el navegador: sin señal se muestra esa, con el cartel "Sin conexión · turnos guardados de las 16:40". Por eso conviene que ese pedido traiga las dos semanas completas. El service worker no guarda nada de `/api/*`.
 
 ## 9. Pendientes y decisiones abiertas
 
 | Tema | Detalle |
 |---|---|
-| WhatsApp de la farmacia | El sitio lo muestra si viene, pero el formulario del panel no lo pide. Definir si se carga desde el panel (el front agrega el campo). |
 | Feriados | Hoy están fijos en el front. Si conviene administrarlos, `GET /api/feriados` → `[{ fecha, nombre }]`. |
 | Permiso `farmacia` | Hoy no entra al panel. En la Etapa 2 podría entrar a contestar consultas: definir qué ve. |
 | Geocodificación | Qué servicio usa el backend para pasar de dirección a `lat`/`lng`. |

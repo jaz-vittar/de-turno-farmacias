@@ -31,7 +31,7 @@ import { desplazarA } from '../../utils/rutas.js'
 import { horaCorta } from '../../utils/turnos.js'
 import './Hoy.css'
 
-const formatoHora = new Intl.DateTimeFormat('es-AR', { hour: '2-digit', minute: '2-digit' })
+const formatoHora = new Intl.DateTimeFormat('es-AR', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
 
 // En el celular estas secciones tienen su propia pestaña
 const seccionesConPagina = { mapa: rutas.paginaMapa, calendario: rutas.paginaCalendario, consultar: rutas.consultar }

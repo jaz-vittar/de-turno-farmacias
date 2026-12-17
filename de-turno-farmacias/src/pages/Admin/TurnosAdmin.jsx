@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import {
   Aviso,
   AvisoFlotante,
@@ -123,7 +124,8 @@ export default function TurnosAdmin() {
     const nuevosErrores = {}
     if (!formulario.fecha) nuevosErrores.fecha = 'Elegí la fecha.'
     if (!formulario.farmaciaId) nuevosErrores.farmaciaId = 'Elegí la farmacia.'
-    setErrores(nuevosErrores)
+    // Se dibujan los errores ya, para poder llevar el cursor al primero
+    flushSync(() => setErrores(nuevosErrores))
     if (Object.keys(nuevosErrores).length) {
       evento.currentTarget.querySelector('[aria-invalid="true"]')?.focus()
       return

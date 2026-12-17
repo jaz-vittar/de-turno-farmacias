@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { flushSync } from 'react-dom'
 import { Link, useLocation } from 'react-router'
 import { Aviso, Boton, Campo } from '../../components'
 import { rutas } from '../../datos/navegacion.js'
@@ -16,9 +17,9 @@ export default function RecuperarAcceso() {
     evento.preventDefault()
     const limpio = email.trim()
     if (!limpio) {
-      setError('Escribí tu email del equipo.')
+      flushSync(() => setError('Escribí tu email del equipo.'))
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(limpio)) {
-      setError('Revisá el email: parece que le falta algo.')
+      flushSync(() => setError('Revisá el email: parece que le falta algo.'))
     } else {
       setError('')
       setEstado('enviando')

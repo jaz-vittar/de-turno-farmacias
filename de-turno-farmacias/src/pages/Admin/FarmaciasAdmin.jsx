@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import {
   Aviso,
   AvisoFlotante,
@@ -16,6 +17,7 @@ import useAlmacen from '../../hooks/useAlmacen.js'
 import usePaginacion from '../../hooks/usePaginacion.js'
 import { eliminarFarmacia, guardarFarmacia } from '../../servicios/admin.js'
 import { llevarA, zonaDe } from '../../utils/admin.js'
+import { mostrarWhatsapp, normalizarWhatsapp } from '../../utils/formato.js'
 
 const vacia = {
   id: null,
@@ -23,6 +25,7 @@ const vacia = {
   direccion: '',
   zona: '',
   telefono: '',
+  whatsapp: '',
   horarioHabitual: 'Lun a sáb · 8:00 a 21:00',
   verificada: false,
 }
@@ -33,6 +36,8 @@ function validar(datos) {
   if (!datos.direccion.trim()) errores.direccion = 'Escribí la dirección (calle y número).'
   if (!datos.zona) errores.zona = 'Elegí la zona.'
   if (datos.telefono.replace(/\D/g, '').length < 7) errores.telefono = 'Revisá el teléfono: parece que le faltan números.'
+  if (datos.whatsapp.trim() && !normalizarWhatsapp(datos.whatsapp))
+    errores.whatsapp = 'Revisá el WhatsApp: escribilo con la característica, ej: 381 555-0101.'
   return errores
 }
 
@@ -86,7 +91,8 @@ export default function FarmaciasAdmin() {
   async function guardar(evento) {
     evento.preventDefault()
     const nuevosErrores = validar(formulario)
-    setErrores(nuevosErrores)
+    // Se dibujan los errores ya, para poder llevar el cursor al primero
+    flushSync(() => setErrores(nuevosErrores))
     if (Object.keys(nuevosErrores).length) {
       evento.currentTarget.querySelector('[aria-invalid="true"]')?.focus()
       return
@@ -101,6 +107,7 @@ export default function FarmaciasAdmin() {
         nombre: datos.nombre.trim(),
         direccion: datos.direccion.trim(),
         telefono: datos.telefono.trim(),
+        whatsapp: datos.whatsapp.trim() ? normalizarWhatsapp(datos.whatsapp) : null,
         horarioHabitual: datos.horarioHabitual.trim(),
       })
       setAviso(id ? `Guardamos los cambios de ${guardada.nombre}.` : `Agregaste ${guardada.nombre}.`)
@@ -198,13 +205,23 @@ export default function FarmaciasAdmin() {
               ))}
             </Campo>
             <Campo
-              etiqueta="Teléfono o WhatsApp"
+              etiqueta="Teléfono"
               type="tel"
               inputMode="tel"
               placeholder="0381 555-0103"
               value={formulario.telefono}
               onChange={(e) => cambiar('telefono', e.target.value)}
               error={errores.telefono}
+            />
+            <Campo
+              etiqueta="WhatsApp (opcional)"
+              type="tel"
+              inputMode="tel"
+              placeholder="381 555-0103"
+              value={formulario.whatsapp}
+              onChange={(e) => cambiar('whatsapp', e.target.value)}
+              error={errores.whatsapp}
+              ayuda="Si atiende por WhatsApp. Con característica, sin 0 ni 15. Si no tiene, dejalo vacío."
             />
             <Campo
               etiqueta="Horario habitual"
@@ -302,7 +319,7 @@ export default function FarmaciasAdmin() {
                           <button
                             type="button"
                             className="admin-tabla__accion"
-                            onClick={() => abrir({ ...vacia, ...farmacia })}
+                            onClick={() => abrir({ ...vacia, ...farmacia, whatsapp: farmacia.whatsapp ? mostrarWhatsapp(farmacia.whatsapp) : '' })}
                             aria-label={`Editar ${farmacia.nombre}`}
                           >
                             Editar

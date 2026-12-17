@@ -6,6 +6,7 @@ import { accionEncabezado, columnasPie, enlacesEncabezado, itemsNavInferior, rut
 import useEnLinea from '../../hooks/useEnLinea.js'
 import useGuardadas from '../../hooks/useGuardadas.js'
 import useReferencia from '../../hooks/useReferencia.js'
+import useTurnos from '../../hooks/useTurnos.js'
 import Ventanas from './Ventanas.jsx'
 import './Plantilla.css'
 
@@ -15,6 +16,7 @@ import './Plantilla.css'
  */
 export default function Plantilla() {
   const enLinea = useEnLinea()
+  const { datos } = useTurnos() // para decir de cuándo son los turnos guardados si no hay señal
   const { guardadas } = useGuardadas()
   const { pathname } = useLocation()
   const referencia = useReferencia()
@@ -31,7 +33,7 @@ export default function Plantilla() {
   return (
     <div className="plantilla">
       <SaltarContenido />
-      {!enLinea && <BarraConexion />}
+      {!enLinea && <BarraConexion guardadoEn={datos?.guardadoEn} />}
       <Encabezado
         enlaces={enlacesEncabezado}
         guardadas={{ ruta: rutas.guardadas, cantidad: guardadas.length }}

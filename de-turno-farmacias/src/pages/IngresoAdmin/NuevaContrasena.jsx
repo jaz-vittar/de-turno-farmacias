@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { flushSync } from 'react-dom'
 import { Link, useSearchParams } from 'react-router'
 import { Aviso, Boton, Campo } from '../../components'
 import { rutas } from '../../datos/navegacion.js'
@@ -35,7 +36,8 @@ export default function NuevaContrasena() {
   async function guardar(evento) {
     evento.preventDefault()
     const nuevosErrores = validar(valores)
-    setErrores(nuevosErrores)
+    // Se dibujan los errores ya, para poder llevar el cursor al primero
+    flushSync(() => setErrores(nuevosErrores))
     if (Object.keys(nuevosErrores).length) {
       evento.currentTarget.querySelector('[aria-invalid="true"]')?.focus()
       return

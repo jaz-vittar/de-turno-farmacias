@@ -1,4 +1,5 @@
 import { useId, useState, useSyncExternalStore } from 'react'
+import { flushSync } from 'react-dom'
 import { useNavigate } from 'react-router'
 import { Aviso, AvisoFlotante, Boton, Campo, Insignia, Interruptor, Paginacion } from '../../components'
 import { rutas } from '../../datos/navegacion.js'
@@ -132,7 +133,8 @@ function DatosPersonales({ sesion, onAviso }) {
     if (limpios.telefono && limpios.telefono.replace(/\D/g, '').length < 7) {
       nuevosErrores.telefono = 'Revisá el teléfono: parece que le faltan números.'
     }
-    setErrores(nuevosErrores)
+    // Se dibujan los errores ya, para poder llevar el cursor al primero
+    flushSync(() => setErrores(nuevosErrores))
     if (Object.keys(nuevosErrores).length) {
       evento.currentTarget.querySelector('[aria-invalid="true"]')?.focus()
       return
@@ -212,7 +214,8 @@ function Contrasena({ onAviso }) {
     if (valores.nueva.length < 8) nuevosErrores.nueva = 'Tiene que tener al menos 8 caracteres.'
     else if (valores.nueva === valores.actual) nuevosErrores.nueva = 'Tiene que ser distinta de la actual.'
     if (!nuevosErrores.nueva && valores.repetida !== valores.nueva) nuevosErrores.repetida = 'No coincide con la nueva.'
-    setErrores(nuevosErrores)
+    // Se dibujan los errores ya, para poder llevar el cursor al primero
+    flushSync(() => setErrores(nuevosErrores))
     if (Object.keys(nuevosErrores).length) {
       formulario.querySelector('[aria-invalid="true"]')?.focus()
       return
