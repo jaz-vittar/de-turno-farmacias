@@ -2,8 +2,7 @@ import { Link } from 'react-router'
 import Logo from '../Logo/Logo.jsx'
 import './PiePagina.css'
 
-const avisoPorDefecto =
-  'Informamos qué farmacias están de turno según el cronograma oficial. No vendemos medicamentos ni indicamos tratamientos o dosis: ante cualquier duda, consultá a tu médico o farmacéutico.'
+const avisoPorDefecto = 'Las farmacias de turno del Gran Tucumán, en un solo lugar.'
 
 /**
  * columnas: [{ titulo, enlaces: [{ texto, ruta }] }]

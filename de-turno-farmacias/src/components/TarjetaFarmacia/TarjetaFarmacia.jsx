@@ -11,7 +11,7 @@ const textosEstado = {
 }
 
 /**
- * farmacia: { nombre, direccion, zona, telefono, whatsapp, horario, lat, lng }
+ * farmacia: { nombre, direccion, barrio (o zona), telefono, whatsapp, horario, lat, lng }
  * estado: abierta | abre | cerrada | null (sin insignia, ej: datos guardados sin conexión)
  * textoEstado: pisa el texto de la insignia (ej: "Abre 20:00")
  * distancia: en km
@@ -30,9 +30,11 @@ export default function TarjetaFarmacia({
   nota,
   atenuada = false,
   onSeleccionar,
+  id,
   className = '',
 }) {
-  const { nombre, direccion, zona, telefono, whatsapp, horario } = farmacia
+  const { nombre, direccion, barrio, zona, telefono, whatsapp, horario } = farmacia
+  const lugar = barrio ?? zona
 
   const clases = [
     'tarjeta-farmacia',
@@ -48,7 +50,7 @@ export default function TarjetaFarmacia({
   const hayCabecera = estado || distancia != null
 
   return (
-    <article className={clases}>
+    <article id={id} className={clases}>
       {hayCabecera && (
         <div className="tarjeta-farmacia__cabecera">
           {estado && <Insignia variante={estado}>{textoEstado ?? textosEstado[estado]}</Insignia>}
@@ -77,7 +79,7 @@ export default function TarjetaFarmacia({
         <Icono nombre="ubicacion" tamano={16} />
         <span>
           {direccion}
-          {zona && <span className="tarjeta-farmacia__zona"> · {zona}</span>}
+          {lugar && <span className="tarjeta-farmacia__zona"> · {lugar}</span>}
         </span>
       </p>
 

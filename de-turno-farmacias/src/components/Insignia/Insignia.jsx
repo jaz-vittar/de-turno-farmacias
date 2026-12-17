@@ -2,7 +2,7 @@ import './Insignia.css'
 
 /**
  * Etiqueta chica de estado.
- * variante: abierta | abre | cerrada | zona | horario | nueva
+ * variante: abierta | abre | cerrada | zona | horario | noche | nueva
  */
 export default function Insignia({ variante = 'zona', children, className = '' }) {
   return (

@@ -37,7 +37,7 @@
 
 .tabla-turnos__farmacia {
     font-weight: 600;
-    color: var(--texto) !important;
+    color: var(--verde-oscuro) !important;
 }
 
 .tabla-turnos__fecha {

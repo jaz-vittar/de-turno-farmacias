@@ -6,18 +6,23 @@ import './BannerConsulta.css'
 
 /**
  * Bloque "¿Quién tiene tu medicamento?" (Etapa 2).
- * zonas: [{ valor, etiqueta }]
+ * zonas: [{ valor, nombreCompleto }]
  * onConsultar: ({ medicamento, zona }) => void
  */
-export default function BannerConsulta({ zonas = [], onConsultar, insignia = 'Próximamente', className = '' }) {
+export default function BannerConsulta({ zonas = [], onConsultar, insignia = 'Prueba piloto', className = '' }) {
   const idTitulo = useId()
   const [medicamento, setMedicamento] = useState('')
   const [zona, setZona] = useState(zonas[0]?.valor ?? '')
+  const [error, setError] = useState('')
 
   function enviar(evento) {
     evento.preventDefault()
     const texto = medicamento.trim()
-    if (!texto) return
+    if (!texto) {
+      setError('Escribí qué medicamento buscás.')
+      return
+    }
+    setError('')
     onConsultar?.({ medicamento: texto, zona })
   }
 
@@ -29,34 +34,34 @@ export default function BannerConsulta({ zonas = [], onConsultar, insignia = 'Pr
           ¿Quién tiene <em>tu medicamento</em>?
         </h2>
         <p className="banner-consulta__descripcion">
-          Le preguntamos a las farmacias de turno y te mostramos cuál lo tiene, sin que tengas que salir a buscar.
+          Le preguntamos a las farmacias de turno y te contestan sí o no. No pedimos nombre ni DNI. Solo
+          informamos disponibilidad: no indicamos tratamientos ni dosis.
         </p>
       </div>
 
-      <form className="banner-consulta__formulario" onSubmit={enviar}>
+      <form className="banner-consulta__formulario" onSubmit={enviar} noValidate>
         <Campo
           etiqueta="Medicamento"
-          placeholder="Ej: amoxicilina 500"
+          etiquetaOculta
+          className="banner-consulta__medicamento"
+          placeholder="Ej: ibuprofeno 400 mg"
           value={medicamento}
           onChange={(e) => setMedicamento(e.target.value)}
           autoComplete="off"
-          required
+          error={error}
         />
         {zonas.length > 0 && (
-          <Campo etiqueta="Zona" como="select" value={zona} onChange={(e) => setZona(e.target.value)}>
+          <Campo etiqueta="Zona" etiquetaOculta como="select" value={zona} onChange={(e) => setZona(e.target.value)}>
             {zonas.map((z) => (
               <option key={z.valor} value={z.valor}>
-                {z.etiqueta}
+                {z.nombreCompleto ?? z.etiqueta}
               </option>
             ))}
           </Campo>
         )}
-        <Boton type="submit" variante="lima" icono="buscar" bloque>
+        <Boton type="submit" variante="lima">
           Consultar a las de turno
         </Boton>
-        <p className="banner-consulta__legal">
-          Solo informamos disponibilidad. No indicamos tratamientos ni dosis y no guardamos tu nombre ni tu DNI.
-        </p>
       </form>
     </section>
   )

@@ -1,3 +1,4 @@
+import { CRUZ } from '../../datos/marca.js'
 import './Logo.css'
 
 // Según la guía de identidad
@@ -7,9 +8,6 @@ const colores = {
   acento: { fondo: 'var(--tigre)', cruz: 'var(--superficie)' }, // solo en la página 404
   'una-tinta': { fondo: 'var(--superficie)', cruz: 'var(--texto)', borde: 'var(--texto)' }, // impresión y sellos
 }
-
-// Cruz rellena de puntas rectas: ocupa algo más de la mitad del cuadrado
-const CRUZ = 'M19.2 10h9.6v9.2h9.2v9.6h-9.2V38h-9.6v-9.2H10v-9.6h9.2z'
 
 /**
  * variante: color del isotipo (principal | oscuro | acento | una-tinta)

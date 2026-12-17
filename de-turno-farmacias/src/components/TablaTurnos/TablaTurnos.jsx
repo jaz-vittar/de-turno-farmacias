@@ -4,7 +4,8 @@ import { desdeISO, fechaCorta } from '../../utils/fechas.js'
 import './TablaTurnos.css'
 
 /**
- * turnos: [{ id, fecha: '2026-12-16', farmacia, direccion, zona, horario }]
+ * turnos: [{ id, fecha: '2026-12-16', farmacia, direccion, zona, horario, nocturno }]
+ *   nocturno: pinta el horario en naranja claro (turno solo de noche) en vez de verde
  * mostrarFecha: agrega la columna Fecha (vista de administración)
  * onEditar: si viene, agrega el botón "Editar" en cada fila
  * En celular las filas se muestran como tarjetas.
@@ -53,7 +54,7 @@ export default function TablaTurnos({
                 <Insignia variante="zona">{turno.zona}</Insignia>
               </td>
               <td data-etiqueta="Horario">
-                <Insignia variante="horario">{turno.horario}</Insignia>
+                <Insignia variante={turno.nocturno ? 'noche' : 'horario'}>{turno.horario}</Insignia>
               </td>
               {onEditar && (
                 <td className="tabla-turnos__acciones">

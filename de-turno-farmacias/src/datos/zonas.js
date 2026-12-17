@@ -3,7 +3,7 @@ export const zonas = [
   { valor: 'capital', etiqueta: 'Capital', nombreCompleto: 'San Miguel de Tucumán' },
   { valor: 'yerba-buena', etiqueta: 'Yerba Buena', nombreCompleto: 'Yerba Buena' },
   { valor: 'tafi-viejo', etiqueta: 'Tafí Viejo', nombreCompleto: 'Tafí Viejo' },
-  { valor: 'banda', etiqueta: 'La Banda', nombreCompleto: 'Banda del Río Salí' },
+  { valor: 'banda', etiqueta: 'Banda del Río Salí', nombreCompleto: 'Banda del Río Salí' },
 ]
 
 /** Clave de localStorage donde se guarda la zona elegida a mano. */

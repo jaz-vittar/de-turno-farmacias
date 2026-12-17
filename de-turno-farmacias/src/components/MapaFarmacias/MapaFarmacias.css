@@ -1,0 +1,81 @@
+.mapa-farmacias {
+    position: relative;
+    isolation: isolate; /* que las capas de Leaflet no tapen avisos ni menús */
+    height: 100%;
+    min-height: 320px;
+    border-radius: var(--radio-tarjeta);
+    overflow: hidden;
+    background: var(--superficie-2);
+}
+
+.mapa-farmacias__lienzo {
+    width: 100%;
+    height: 100%;
+    font-family: var(--font-texto);
+    background: var(--superficie-2);
+}
+
+/* Mapa en tonos apagados para que resalten los pines */
+.mapa-farmacias .leaflet-tile-pane {
+    filter: saturate(0.35) sepia(0.12) brightness(1.03);
+}
+
+.mapa-farmacias .leaflet-control-attribution {
+    font-size: 10px;
+    background: rgb(255 254 248 / 0.8);
+}
+
+.mapa-farmacias .leaflet-bar a {
+    color: var(--texto);
+}
+
+/* Pines */
+.mapa-farmacias__marcador {
+    background: none;
+    border: none;
+}
+
+.mapa-farmacias__pin {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    border: 2px solid var(--superficie);
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgb(31 42 34 / 0.3);
+    background: var(--verde);
+    cursor: pointer;
+}
+
+.mapa-farmacias__pin svg {
+    width: 70%;
+    height: 70%;
+    fill: var(--superficie);
+}
+
+.mapa-farmacias__pin--abre,
+.mapa-farmacias__pin--cerrada {
+    background: var(--ceniza);
+}
+
+.mapa-farmacias__pin--seleccionada {
+    background: var(--tigre);
+    box-shadow: 0 0 0 5px rgb(218 101 59 / 0.25), 0 3px 8px rgb(31 42 34 / 0.3);
+}
+
+.leaflet-marker-icon:focus-visible {
+    outline: none;
+}
+
+.leaflet-marker-icon:focus-visible .mapa-farmacias__pin {
+    outline: 2px solid var(--tigre);
+    outline-offset: 3px;
+}
+
+.mapa-farmacias__superpuesto {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    z-index: 1000;
+    width: min(320px, calc(100% - 32px));
+}

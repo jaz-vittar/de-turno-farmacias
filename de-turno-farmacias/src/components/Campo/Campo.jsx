@@ -5,10 +5,12 @@ import './Campo.css'
  * Campo de formulario con etiqueta, ayuda y error.
  * como: input | select | textarea  (para select, las <option> van como children)
  * error: texto del error (pinta el campo en rojo)  ·  valido: borde verde (ej: "Teléfono verificado.")
+ * etiquetaOculta: la etiqueta no se ve pero la leen los lectores de pantalla
  * El resto de las props (value, onChange, placeholder, type...) pasan al control.
  */
 export default function Campo({
   etiqueta,
+  etiquetaOculta = false,
   ayuda,
   error,
   valido = false,
@@ -26,7 +28,7 @@ export default function Campo({
 
   return (
     <div className={['campo', error && 'campo--error', valido && !error && 'campo--valido', className].filter(Boolean).join(' ')}>
-      <label htmlFor={idCampo} className="campo__etiqueta">
+      <label htmlFor={idCampo} className={`campo__etiqueta${etiquetaOculta ? ' campo__etiqueta--oculta' : ''}`}>
         {etiqueta}
       </label>
 

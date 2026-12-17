@@ -1,0 +1,111 @@
+.ficha-farmacia {
+    padding: 16px;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-tarjeta);
+    background: var(--superficie);
+    box-shadow: 0 10px 30px rgb(31 42 34 / 0.14);
+}
+
+.ficha-farmacia__cabecera {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.ficha-farmacia__nombre {
+    margin: 8px 0 0;
+    font-size: 22px;
+    line-height: 1.15;
+}
+
+.ficha-farmacia__direccion {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--tigre-texto);
+}
+
+.ficha-farmacia__guardar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid var(--borde-input);
+    border-radius: 50%;
+    background: var(--superficie);
+    color: var(--texto-2);
+    cursor: pointer;
+}
+
+.ficha-farmacia__guardar:hover {
+    color: var(--tigre);
+    border-color: var(--tigre);
+}
+
+.ficha-farmacia__guardar:focus-visible {
+    outline: 2px solid var(--tigre);
+    outline-offset: 2px;
+}
+
+.ficha-farmacia__guardar--activa {
+    border-color: var(--tigre);
+    color: var(--tigre);
+}
+
+.ficha-farmacia__guardar--activa svg {
+    fill: currentColor;
+}
+
+.ficha-farmacia__datos {
+    display: grid;
+    gap: 3px;
+    margin: 12px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--borde);
+    font-size: 13px;
+    color: var(--texto-2);
+}
+
+.ficha-farmacia__datos div {
+    display: flex;
+    gap: 4px;
+}
+
+.ficha-farmacia__datos dt {
+    color: var(--texto-3);
+}
+
+.ficha-farmacia__datos dd {
+    margin: 0;
+}
+
+.ficha-farmacia__datos div:first-child dd {
+    color: var(--verde-oscuro);
+    font-weight: 500;
+}
+
+.ficha-farmacia__datos a {
+    color: var(--verde);
+}
+
+.ficha-farmacia__oculto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.ficha-farmacia__acciones {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.ficha-farmacia__acciones .boton {
+    padding: 0 10px;
+}

@@ -5,9 +5,17 @@ export const rutas = {
   calendario: '/calendario',
   consultar: '/consultar',
   guardadas: '/guardadas',
-  sumarFarmacia: '/sumar-farmacia',
   elegirZona: '/elegir-zona',
+  contacto: '/contacto',
+  legal: '/legal',
+  admin: '/admin',
+  muestrario: '/muestrario', // TEMPORAL
+  // No es una página: abre la ventana "Sumá tu farmacia" encima de la página actual
+  sumarFarmacia: '?sumar=1',
 }
+
+/** Parámetro de la URL que abre la ventana "Sumá tu farmacia". */
+export const PARAM_SUMAR = 'sumar'
 
 export const enlacesEncabezado = [
   { texto: 'Turnos de hoy', ruta: rutas.hoy },
@@ -28,15 +36,17 @@ export const itemsNavInferior = [
 
 export const columnasPie = [
   {
-    titulo: 'Turnos',
+    titulo: 'Ayuda',
     enlaces: [
-      { texto: 'Turnos de hoy', ruta: rutas.hoy },
-      { texto: 'Calendario', ruta: rutas.calendario },
-      { texto: 'Mapa', ruta: rutas.mapa },
+      { texto: 'Contacto', ruta: rutas.contacto },
+      { texto: 'Aviso legal y privacidad', ruta: rutas.legal },
     ],
   },
   {
     titulo: 'Farmacias',
-    enlaces: [{ texto: 'Sumá tu farmacia', ruta: rutas.sumarFarmacia }],
+    enlaces: [
+      { texto: 'Sumá tu farmacia', ruta: rutas.sumarFarmacia },
+      { texto: 'Acceso administradores', ruta: rutas.admin },
+    ],
   },
 ]
