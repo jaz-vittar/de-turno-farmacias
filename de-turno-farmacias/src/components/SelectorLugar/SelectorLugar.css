@@ -38,3 +38,11 @@
     outline: 2px solid var(--tigre);
     outline-offset: 2px;
 }
+
+/* Celulares muy angostos: el chip se ajusta para entrar junto al logo */
+@media (max-width: 360px) {
+    .selector-lugar {
+        gap: 6px;
+        padding: 0 10px;
+    }
+}

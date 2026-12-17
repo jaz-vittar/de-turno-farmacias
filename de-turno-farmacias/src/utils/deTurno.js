@@ -1,5 +1,7 @@
 // Armado de las listas de farmacias de turno que comparten Turnos, Mapa, Calendario y Consultar.
+import { feriados } from '../datos/feriados.js'
 import { CLAVE_ZONA, zonas } from '../datos/zonas.js'
+import { aISO } from './fechas.js'
 import { distanciaKm } from './geo.js'
 import { esNocturno, estadoTurno, textoHorarioCorto, textoTurnoLargo, turnosVigentes } from './turnos.js'
 
@@ -79,4 +81,17 @@ export function filasDelDia(datos, dia) {
       horario: textoHorarioCorto(turno),
       nocturno: esNocturno(turno),
     }))
+}
+
+/** Cuántos días muestra el calendario (en computadora y en el celular). */
+export const DIAS_CALENDARIO = 14
+
+/** Días del calendario desde hoy, con el nombre del feriado si lo hay. */
+export function diasCalendario(ahora) {
+  return Array.from({ length: DIAS_CALENDARIO }, (_, i) => {
+    const fecha = new Date(ahora)
+    fecha.setDate(fecha.getDate() + i)
+    const iso = aISO(fecha)
+    return { fecha: iso, feriado: feriados.find((f) => f.fecha === iso)?.nombre }
+  })
 }

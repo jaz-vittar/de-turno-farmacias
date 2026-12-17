@@ -5,11 +5,10 @@ import { feriados } from '../../datos/feriados.js'
 import { rutaFarmaciaEnMapa, rutas } from '../../datos/navegacion.js'
 import useAhora from '../../hooks/useAhora.js'
 import useTurnos from '../../hooks/useTurnos.js'
-import { filasDelDia, opcionesZona, zonaInicial } from '../../utils/deTurno.js'
+import { DIAS_CALENDARIO, diasCalendario, filasDelDia, opcionesZona, zonaInicial } from '../../utils/deTurno.js'
 import { aISO, desdeISO, fechaLarga } from '../../utils/fechas.js'
 import './Calendario.css'
 
-const DIAS = 14
 const formatoTitulo = new Intl.DateTimeFormat('es-AR', { day: 'numeric', month: 'long' })
 const mayuscula = (texto) => texto.charAt(0).toUpperCase() + texto.slice(1)
 
@@ -26,12 +25,7 @@ export default function Calendario() {
   })
   const [aviso, setAviso] = useState(null)
 
-  const dias = Array.from({ length: DIAS }, (_, i) => {
-    const fecha = new Date(ahora)
-    fecha.setDate(fecha.getDate() + i)
-    const iso = aISO(fecha)
-    return { fecha: iso, feriado: feriados.find((f) => f.fecha === iso)?.nombre }
-  })
+  const dias = diasCalendario(ahora)
   const feriado = feriados.find((f) => f.fecha === dia)
   const fecha = desdeISO(dia)
   const titulo = dia === hoy ? `Hoy, ${formatoTitulo.format(fecha)}` : mayuscula(fechaLarga(fecha).replace(',', ''))
@@ -60,7 +54,7 @@ export default function Calendario() {
     <div className="calendario">
       <title>Calendario de turnos · de turno</title>
 
-      <Titular antetitulo={`Próximos ${DIAS} días`} descripcion="Planificá el fin de semana o un feriado.">
+      <Titular antetitulo={`Próximos ${DIAS_CALENDARIO} días`} descripcion="Planificá el fin de semana o un feriado.">
         Calendario de <em>turnos</em>
       </Titular>
 

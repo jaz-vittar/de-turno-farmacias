@@ -58,8 +58,12 @@
         padding: 36px 40px;
     }
 
+}
+
+/* Zona y botón lado a lado solo cuando entran completos; en tablets van uno debajo del otro */
+@media (min-width: 1000px) {
     .banner-consulta__formulario {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }
 
     .banner-consulta__medicamento {

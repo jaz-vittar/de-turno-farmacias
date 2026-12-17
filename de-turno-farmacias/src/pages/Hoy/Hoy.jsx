@@ -17,7 +17,6 @@ import {
   TarjetaFarmacia,
   Titular,
 } from '../../components'
-import { feriados } from '../../datos/feriados.js'
 import { lugares, MI_UBICACION } from '../../datos/lugares.js'
 import { rutaFarmaciaEnMapa, rutas } from '../../datos/navegacion.js'
 import { zonas } from '../../datos/zonas.js'
@@ -26,7 +25,7 @@ import useGuardadas from '../../hooks/useGuardadas.js'
 import useMediaQuery from '../../hooks/useMediaQuery.js'
 import useReferencia from '../../hooks/useReferencia.js'
 import useTurnos from '../../hooks/useTurnos.js'
-import { armarFarmaciasDeTurno, filasDelDia, opcionesZona, zonaInicial } from '../../utils/deTurno.js'
+import { armarFarmaciasDeTurno, diasCalendario, filasDelDia, opcionesZona, zonaInicial } from '../../utils/deTurno.js'
 import { aISO, desdeISO, fechaLarga } from '../../utils/fechas.js'
 import { desplazarA } from '../../utils/rutas.js'
 import { horaCorta } from '../../utils/turnos.js'
@@ -109,12 +108,7 @@ export default function Hoy() {
   if (!esEscritorio && paginaDeSeccion) return <Navigate to={paginaDeSeccion} replace />
 
   // Calendario (solo computadora; en el celular es la pestaña Calendario)
-  const dias = Array.from({ length: 7 }, (_, i) => {
-    const fecha = new Date(ahora)
-    fecha.setDate(fecha.getDate() + i)
-    const iso = aISO(fecha)
-    return { fecha: iso, feriado: feriados.find((f) => f.fecha === iso)?.nombre }
-  })
+  const dias = diasCalendario(ahora)
   const filasCalendario = filasDelDia(datos, dia)
 
   function seleccionar(id) {

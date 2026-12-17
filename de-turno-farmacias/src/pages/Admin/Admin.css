@@ -297,7 +297,8 @@
 
 @media (max-width: 1100px) {
     .admin-columnas {
-        grid-template-columns: 1fr;
+        /* minmax(0, 1fr): la tabla se desplaza adentro de su tarjeta en vez de ensanchar la página */
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
@@ -349,6 +350,8 @@
 
 /* Tablas */
 .admin-tabla__contenedor {
+    /* relative: los textos ocultos de las celdas quedan adentro y no ensanchan la página */
+    position: relative;
     overflow-x: auto;
     margin: 0 -22px;
     padding: 0 22px;

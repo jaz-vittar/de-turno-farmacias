@@ -3,3 +3,32 @@
     flex-direction: column;
     gap: 16px;
 }
+
+/* Tira de días: una fila que se desplaza; las flechas avanzan una semana */
+.calendario-turnos__tira {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.calendario-turnos__dias {
+    flex: 1;
+    min-width: 0;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+}
+
+/* Entran 7 días justos (una semana) y el resto se ve al desplazar */
+.calendario-turnos__dias .selector-dias__dia {
+    flex: 0 0 calc((100% - 6 * 8px) / 7);
+    scroll-snap-align: start;
+}
+
+.calendario-turnos__flecha {
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+
+.calendario-turnos__feriado {
+    align-self: flex-start;
+}
