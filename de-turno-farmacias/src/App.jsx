@@ -17,7 +17,8 @@ const MasSobre = lazy(() => import('./pages/Mas/MasSobre.jsx'))
 const MasSumar = lazy(() => import('./pages/Mas/MasSumar.jsx'))
 const IngresoAdmin = lazy(() => import('./pages/IngresoAdmin/IngresoAdmin.jsx'))
 const RecuperarAcceso = lazy(() => import('./pages/IngresoAdmin/RecuperarAcceso.jsx'))
-const PanelAdmin = lazy(() => import('./pages/Admin/PanelAdmin.jsx'))
+const NuevaContrasena = lazy(() => import('./pages/IngresoAdmin/NuevaContrasena.jsx'))
+const PanelAdmin =lazy(() => import('./pages/Admin/PanelAdmin.jsx'))
 const TurnosAdmin = lazy(() => import('./pages/Admin/TurnosAdmin.jsx'))
 const FarmaciasAdmin = lazy(() => import('./pages/Admin/FarmaciasAdmin.jsx'))
 const ImportarPdf = lazy(() => import('./pages/Admin/ImportarPdf.jsx'))
@@ -32,6 +33,7 @@ function App() {
           {/* Sin encabezado ni pie del sitio */}
           <Route path={rutas.admin} element={<IngresoAdmin />} />
           <Route path={rutas.recuperarAcceso} element={<RecuperarAcceso />} />
+          <Route path={rutas.nuevaContrasena} element={<NuevaContrasena />} />
 
           {/* Panel de administración: barra lateral propia y solo con sesión iniciada */}
           <Route element={<PanelAdmin />}>

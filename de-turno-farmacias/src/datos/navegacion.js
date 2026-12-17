@@ -16,6 +16,8 @@ export const rutas = {
   elegirZona: '/elegir-zona',
   admin: '/admin',
   recuperarAcceso: '/admin/recuperar',
+  // A esta la lleva el link del email: /admin/nueva-contrasena?token=… (&invitacion=1 si es una invitación)
+  nuevaContrasena: '/admin/nueva-contrasena',
   // Panel de administración (piden sesión iniciada)
   adminTurnos: '/admin/turnos',
   adminFarmacias: '/admin/farmacias',

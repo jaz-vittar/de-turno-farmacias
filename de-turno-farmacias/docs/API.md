@@ -218,8 +218,8 @@ Cierra la sesión actual. `204`.
 Manda un email con un link para crear una contraseña nueva, que **vence en 30 minutos** (así lo dice la pantalla).
 Responde **siempre** `200`, exista o no la cuenta, para no revelar qué emails son del equipo.
 
-El link tiene que apuntar a: `https://<sitio>/admin/nueva-contrasena?token=<token>` (ver pendientes: esa pantalla
-la agrega el front).
+El link tiene que apuntar a: `https://<sitio>/admin/nueva-contrasena?token=<token>`. Esa página ya está en el front:
+pide la contraseña nueva dos veces y la manda con `POST /api/auth/restablecer`.
 
 ### `POST /api/auth/restablecer`
 
@@ -227,8 +227,13 @@ la agrega el front).
 { "token": "…", "nueva": "…" }
 ```
 
-`200` si se cambió; `400 { "motivo": "token-vencido" | "token-invalido" }`. Se usa también para aceptar una
-invitación al equipo (mismo link, mismo pedido).
+`200` si se cambió; `400 { "motivo": "token-vencido" | "token-invalido" }`. El token sirve **una sola vez**
+(usado = `token-invalido`). Reemplaza `restablecerContrasena()` en `src/servicios/auth.js`.
+
+Se usa también para aceptar una invitación al equipo: mismo pedido, con el link
+`https://<sitio>/admin/nueva-contrasena?token=<token>&invitacion=1` (el `invitacion=1` solo cambia los textos:
+"Creá tu contraseña" en vez de "Contraseña nueva"). Para una invitación conviene que el token dure más
+(ej: 7 días).
 
 ### `POST /api/auth/contrasena` · con sesión
 
@@ -363,7 +368,6 @@ Sin permiso `admin`: `403`.
 
 | Tema | Detalle |
 |---|---|
-| Pantalla "Crear contraseña nueva" | **Front.** Falta la pantalla a la que lleva el link del email (`/admin/nueva-contrasena?token=…`), para recuperar acceso y para aceptar invitaciones. Usa `POST /api/auth/restablecer`. |
 | WhatsApp de la farmacia | El sitio lo muestra si viene, pero el formulario del panel no lo pide. Definir si se carga desde el panel (el front agrega el campo). |
 | Feriados | Hoy están fijos en el front. Si conviene administrarlos, `GET /api/feriados` → `[{ fecha, nombre }]`. |
 | Permiso `farmacia` | Hoy no entra al panel. En la Etapa 2 podría entrar a contestar consultas: definir qué ve. |

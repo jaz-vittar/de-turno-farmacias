@@ -6,7 +6,7 @@ import './IngresoAdmin.css'
 
 /**
  * Pantalla partida del acceso de administradores: columna verde a la izquierda
- * y el formulario a la derecha. La usan "Ingresá" y "Recuperar acceso".
+ * y el formulario a la derecha. La usan "Ingresá", "Recuperar acceso" y "Contraseña nueva".
  */
 export default function MarcoAdmin({ titulo, subtitulo, tituloPestana, children }) {
   const idTitulo = useId()

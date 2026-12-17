@@ -49,6 +49,15 @@ Desde el panel se pueden cargar y quitar turnos, agregar y editar farmacias, imp
 (simulado) y editar el perfil y el equipo. Los cambios se ven enseguida en el sitio, pero **se pierden al
 recargar la página**: viven en memoria hasta que esté el backend.
 
+Para probar la página a la que lleva el link del email (el prototipo no manda mails):
+
+| Link | Qué muestra |
+|---|---|
+| [`/admin/nueva-contrasena?token=prueba`](http://localhost:5173/admin/nueva-contrasena?token=prueba) | Crear una contraseña nueva (después se ingresa con esa) |
+| [`/admin/nueva-contrasena?token=prueba&invitacion=1`](http://localhost:5173/admin/nueva-contrasena?token=prueba&invitacion=1) | Lo mismo, con los textos de una invitación al equipo |
+| [`/admin/nueva-contrasena?token=vencido`](http://localhost:5173/admin/nueva-contrasena?token=vencido) | Link vencido (el aviso aparece al tocar "Guardar contraseña") |
+| [`/admin/nueva-contrasena`](http://localhost:5173/admin/nueva-contrasena) | Link incompleto |
+
 Estas cuentas son solo del prototipo y están escritas en `src/servicios/auth.js`. **Hay que borrarlas al
 conectar el backend.**
 
@@ -70,7 +79,7 @@ Las pantallas no se tocan.
 | `/consultar` | Consultar un medicamento (prueba piloto) |
 | `/elegir-zona` | Elegir zona cuando no hay permiso de ubicación |
 | `/mas` | Más: contacto, sumar una farmacia, sobre el proyecto, legales, instalar la app |
-| `/admin` · `/admin/recuperar` | Ingreso y recuperar acceso |
+| `/admin` · `/admin/recuperar` · `/admin/nueva-contrasena` | Ingreso, recuperar acceso y crear contraseña nueva |
 | `/admin/turnos` · `/admin/farmacias` · `/admin/importar` · `/admin/perfil` | Panel |
 
 Cualquier otra dirección muestra la página 404.

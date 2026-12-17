@@ -57,6 +57,20 @@ export async function pedirRecuperacion({ email }) {
   return { ok: true, email: email.trim().toLowerCase() }
 }
 
+/**
+ * Crea la contraseña nueva con el token del link del email (recuperar acceso o invitación al equipo).
+ * Devuelve { ok: true } o { ok: false, motivo: 'token-vencido' | 'token-invalido' }.
+ * Prototipo: cualquier token sirve, salvo "vencido" e "invalido", que simulan esos errores.
+ * TODO: POST /api/auth/restablecer
+ */
+export async function restablecerContrasena({ token, nueva }) {
+  await esperar(500)
+  if (token === 'vencido') return { ok: false, motivo: 'token-vencido' }
+  if (!token || token === 'invalido') return { ok: false, motivo: 'token-invalido' }
+  contrasenaDePrueba = nueva
+  return { ok: true }
+}
+
 // ---- Sesión ----------------------------------------------------------------
 // "Recordarme" guarda la sesión en localStorage (queda al cerrar el navegador);
 // si no, en sessionStorage (se borra al cerrar la pestaña).
